@@ -25,4 +25,4 @@
 
 - **B25** · [제작 자료](mechanical/revisions/b25/) · [B25 웹 화면](web/b25/index.html) · [초도 제작 태그](https://github.com/ckh7488/head/tree/r5-b25-a5-prototype)
 - **B26** · [제작 자료](mechanical/revisions/b26/) · [오프라인 3D 조립](web/b26/R5-B26-assembly.html)
-- **B24** · [B24 기구와 검토 자료](mechanical/revisions/b24/) · [기구 이력](mechanical/revisions/)
+- **B24** · [B24·A1 검토 안내](REVIEW.md) · [B24 기구 자료](mechanical/revisions/b24/) · [기구 이력](mechanical/revisions/)
