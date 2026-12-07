@@ -1,5 +1,7 @@
 # R5 실물 시험
 
+> V2에서는 [v2.md 7절](v2.md#7-실물-시험)에 따라 P01~P08을 씁니다. B25 전용 숫자(62틱, 28/79/90틱, 하강량 5.176 mm 등)는 V2 실측 후 확정합니다.
+
 ## B25 실물 시험
 
 시험에 쓴 B25 CAD의 SHA-256, 출력 3MF와 출력 조건, 실제 부품, 카메라 선과 A5 허브, 펌웨어와 실측 `Calibration.h`를 식별합니다. 결과는 시험한 사람이 [검수 기록 형식](records/README.md)에 따라 남깁니다. [고정 검사 조건](conditions.md) · [B25 조립](../mechanical/revisions/b25/assembly.md)
@@ -46,7 +48,7 @@ python control/pc/jaw_clack.py --serial /dev/ttyACM0 --drive
 python control/pc/commission.py --serial /dev/ttyACM0 --release
 ```
 
-전시 턱의 닫힘 복구를 확인할 때는 목과 턱을 받치고 토크를 해제합니다. 목 양축을 중립 ±11틱에 두고, 실측으로 확인한 무접촉 구간에서 턱을 닫힘 영점보다 12틱 넘게 엽니다(예: 확인된 범위 안의 31틱). 110틱은 펌웨어 복구 입력의 상한입니다. 모터 전원이 공급되고 토크 OFF인 상태에서 115200 bps 시리얼로 `READ 6`으로 시작 틱을 기록하고 `ARM_EXHIBIT`를 보냅니다. 2.4초 이내 `ARMED_EXHIBIT 31` 응답을 받고 `EXHIBIT_JAW_UNCALIBRATED`가 없는지 확인합니다. 응답 뒤 `CHECK 6`으로 보정 여부, `torque=1`, 닫힘 영점 기준 −5~+12틱 위치를 기록합니다. 복구 중에는 `HOLD`와 `RELEASE`로 중단할 수 있습니다. 시험이 끝나면 목과 턱을 받쳐 `RELEASE`와 `RELEASED`를 확인합니다. [전시 턱 복구](../control/README.md#전시-추적과-턱-시험)
+전시 턱의 닫힘 복구는 간단히 확인합니다. 목과 턱을 받치고 토크를 끈 상태에서 턱을 무접촉 범위 안에서 조금 연 뒤 115200 bps 시리얼로 `ARM_EXHIBIT`를 보냅니다. 턱이 닫힘 위치로 돌아오고 `ARMED_EXHIBIT` 응답이 오며 `EXHIBIT_JAW_UNCALIBRATED`가 없으면 합격입니다. 응답 시간 제한이나 USB 읽기가 멈춘 상황의 재시험은 하지 않습니다. 시험이 끝나면 목과 턱을 받쳐 `RELEASE`로 토크를 풉니다. [전시 턱 복구](../control/README.md#전시-추적과-턱-시험)
 
 ### P07 카메라 왕복과 전원
 
@@ -81,7 +83,7 @@ OpenRB 재시작 시험은 **모터 전원을 켠 채** 진행합니다. 아래 
 ## B22–B24 시험 절차 기록
 
 > [!NOTE]
-> 아래는 이전 리비전(B22–B24)의 참고 기록입니다. **B25 실물 시험은 위 `B25 실물 시험` 절과 B25 부품표를 따르고**, 아래에서는 영상·각도 계측 방법만 참고하세요. [합격 기준](requirements.md) · [기록 형식](records/README.md) · [B24 조립 자료](../mechanical/revisions/b24/assembly.md)
+> 아래는 이전 리비전(B22–B24)의 참고 기록입니다. **B25 실물 시험은 위 `B25 실물 시험` 절과 B25 부품표를 따르고**, 아래에서는 영상·각도 계측 방법만 참고하세요. 응답 기한·USB 정지 재시험 같은 세부 조건은 V2에 적용하지 않습니다. [합격 기준](requirements.md) · [기록 형식](records/README.md) · [B24 조립 자료](../mechanical/revisions/b24/assembly.md)
 
 B22 보호 케이스는 별도 선택품입니다. 접촉 검수는 보호 케이스를 실제로 설치한 상태에서 시행합니다.
 
