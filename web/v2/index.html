@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>R5 V2 제작과 장면</title>
+  <link rel="stylesheet" href="release.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-nav"><a href="../index.html">R5 프로젝트</a><a href="#scenes">장면 영상</a></header>
+    <section class="hero" aria-labelledby="release-title">
+      <div>
+        <p class="status">설계 완료 · 시험 출력 1차 대기</p>
+        <h1 id="release-title">R5 V2 제작 자료</h1>
+        <p class="lede">좌우로 분할한 FrameA·FrameB는 외피 안에서 M3로 결합합니다. 3D 뷰어에서 조립 순서와 여섯 동작을 재생할 수 있습니다.</p>
+        <div class="actions">
+          <a class="button primary" href="../../mechanical/revisions/v2/release/viewer.html">3D 뷰어 열기</a>
+          <a class="button" href="../../mechanical/revisions/v2/release/review/FINAL-3.md">통합 검사</a>
+        </div>
+      </div>
+      <img class="hero-image" src="../../mechanical/revisions/v2/release/review/views/01-front.png" width="830" height="778" alt="R5 V2 최종 CAD 정면">
+    </section>
+    <section aria-labelledby="build-title">
+      <h2 id="build-title">제작 순서</h2>
+      <ol class="steps">
+        <li><a href="../../mechanical/revisions/v2/release/print/PLATES.md">출력판</a><span>STL과 3MF</span></li>
+        <li><a href="../../mechanical/revisions/v2/release/print/ASSEMBLY.md">그림 조립 순서</a><span>반입과 체결 절차</span></li>
+        <li><a href="../../mechanical/revisions/v2/release/firmware/firmware-table.md">펌웨어</a><span>6축 영점과 환산</span></li>
+        <li><a href="../../mechanical/revisions/v2/release/print/TRIALS.md">벤치 시험</a><span>턱, 결합부, 오른쪽 크래들</span></li>
+      </ol>
+    </section>
+    <section id="scenes" aria-labelledby="scenes-title">
+      <h2 id="scenes-title">동작 장면</h2>
+      <p><a href="../../mechanical/revisions/v2/release/design/scenes-v3/STATUS.md">장면별 합격표</a></p>
+      <div class="clips">
+        <figure><figcaption id="clip-s01">S01 보행 추적</figcaption><video controls playsinline preload="metadata" aria-labelledby="clip-s01" src="../../mechanical/revisions/v2/release/review/scenes-v3/S01.mp4"></video></figure>
+        <figure><figcaption id="clip-s01b">S01b 40° 회전</figcaption><video controls playsinline preload="metadata" aria-labelledby="clip-s01b" src="../../mechanical/revisions/v2/release/review/scenes-v3/S01b.mp4"></video></figure>
+        <figure><figcaption id="clip-s02">S02 올려보기</figcaption><video controls playsinline preload="metadata" aria-labelledby="clip-s02" src="../../mechanical/revisions/v2/release/review/scenes-v3/S02.mp4"></video></figure>
+        <figure><figcaption id="clip-s03">S03 깜빡임 50회</figcaption><video controls playsinline preload="metadata" aria-labelledby="clip-s03" src="../../mechanical/revisions/v2/release/review/scenes-v3/S03.mp4"></video></figure>
+        <figure><figcaption id="clip-s04">S04 턱 개폐</figcaption><video controls playsinline preload="metadata" aria-labelledby="clip-s04" src="../../mechanical/revisions/v2/release/review/scenes-v3/S04.mp4"></video></figure>
+        <figure><figcaption id="clip-worst">최악 동시 동작</figcaption><video controls playsinline preload="metadata" aria-labelledby="clip-worst" src="../../mechanical/revisions/v2/release/review/scenes-v3/worst.mp4"></video></figure>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

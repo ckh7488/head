@@ -37,6 +37,7 @@ for (const id of partIds) {
 }
 const docs = `https://github.com/ckh7488/head/blob/${revision}/`;
 const html = (await readFile(join(here, "index.html"), "utf8"))
+  .replace(/href="[^"]+" data-hosted-href="([^"]+)"/g, 'href="$1"')
   .replace(/data-doc="([^"]+)"/g, (_, path) => `href="${docs}${path}"`);
 await Promise.all([
   packageDiagram(join(output, "diagram"), revision),

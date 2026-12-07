@@ -27,7 +27,8 @@ await Promise.all([
   ...sources.map(path => copy(path, path)),
   ...vendor.map(path => copy(`node_modules/three/${path}`, `vendor/three/${path}`)),
 ]);
-const html = (await readFile(join(web, "index.html"), "utf8"))
+const html = (await readFile(join(web, "b26-demo.html"), "utf8"))
+  .replace(/href="[^"]+" data-hosted-href="([^"]+)"/g, 'href="$1"')
   .replaceAll("./node_modules/three/", "./vendor/three/")
   .replace("/three.module.js", "/three.module.min.js");
 await writeFile(join(output, "index.html"), html);

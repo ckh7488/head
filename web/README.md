@@ -1,10 +1,14 @@
 # 웹 뷰어
 
+## V2 제작 자료와 장면
+
+[V2 웹 화면](v2/index.html)에서 출력·조립 자료와 여섯 장면을 본다. [최종 3D 뷰어](../mechanical/revisions/v2/release/viewer.html)는 HTML 하나를 내려받아 브라우저에서 연다. 제작 페이지를 서버에서 확인할 때는 저장소 루트에서 `python -m http.server 8000`을 실행하고 주소창에서 `http://127.0.0.1:8000/web/`을 연다.
+
 ## B26 웹 화면
 
 [B26 168단계 오프라인 조립 HTML](b26/R5-B26-assembly.html)을 GitHub에서 다운로드한 뒤 브라우저로 엽니다. 3D 형상과 조립 절차가 파일에 포함됩니다. [B26 조립 절차](../mechanical/revisions/b26/assembly.md) · [CAD에서 다시 생성](../mechanical/revisions/b26/README.md#다시-만들기)
 
-구동 화면은 `npm ci --prefix web` 뒤 `python -m http.server 8000 --directory web`으로 실행하고 주소창에 `http://127.0.0.1:8000/`을 입력합니다. 배선 화면은 같은 주소에 `?view=wiring`을 붙입니다.
+구동 화면은 `npm ci --prefix web` 뒤 `python -m http.server 8000`으로 실행하고 주소창에 `http://127.0.0.1:8000/web/b26-demo.html`을 입력합니다. 배선 화면은 같은 주소에 `?view=wiring`을 붙입니다.
 
 ## B25 웹 화면
 
@@ -104,7 +108,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory build/b23-review
 
 ## 이전 뷰어의 로컬 실행
 
-저장소 루트에서 실행합니다. 기본 주소는 B25 구동 화면을 열고, `?view=wiring`은 **배선·체결** 화면을 엽니다. `/assembly/`와 `/assembly/#complete`는 각각 이전 B15의 단계별 조립과 조립 완료 화면입니다. B15의 배선 자료는 Phoenix J2의 기록입니다. B25 A5의 XT30 J2는 **패드 2가 +, 패드 1이 GND**입니다. [A5 배선과 첫 통전](../electronics/README.md#전원과-배선)
+저장소 루트에서 실행합니다. 아래 명령으로 연 서버의 `/b26-demo.html`이 이전 구동 화면이고, `?view=wiring`을 붙이면 배선·체결을 봅니다. `/assembly/`와 `/assembly/#complete`는 각각 이전 B15의 단계별 조립과 조립 완료 화면입니다. B15의 배선 자료는 Phoenix J2의 기록입니다. B25 A5의 XT30 J2는 **패드 2가 +, 패드 1이 GND**입니다. [A5 배선과 첫 통전](../electronics/README.md#전원과-배선)
 
 ```sh
 npm ci --prefix web

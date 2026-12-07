@@ -28,6 +28,7 @@ export async function packageDiagram(output, revision) {
   const source = join(here, "diagram");
   const docs = `https://github.com/ckh7488/head/blob/${revision}/`;
   const html = (await readFile(join(source, "index.html"), "utf8"))
+    .replace(/href="[^"]+" data-hosted-href="([^"]+)"/g, 'href="$1"')
     .replace(/data-doc="([^"]+)"/g, (_, path) => `href="${docs}${path}"`);
   await mkdir(output, { recursive: true });
   await Promise.all([

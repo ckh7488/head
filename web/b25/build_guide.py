@@ -111,8 +111,10 @@ def sheet(title, body, prefix, ref, current=""):
 
 def build(output, poster, ref, offline=None):
     output.mkdir(parents=True, exist_ok=True)
-    for name in ("index.html", "review.css"):
-        copyfile(HERE / name, output / name)
+    index = (HERE / "index.html").read_text(encoding="utf-8")
+    index = re.sub(r'\b(href|src)="[^"]+" data-hosted-\1="([^"]+)"', r'\1="\2"', index)
+    (output / "index.html").write_text(index, encoding="utf-8")
+    copyfile(HERE / "review.css", output / "review.css")
     copyfile(poster, output / "r5-b25.webp")
     (output / "a5").mkdir(exist_ok=True)
     copyfile(A5_VIEWER, output / "a5" / "index.html")
