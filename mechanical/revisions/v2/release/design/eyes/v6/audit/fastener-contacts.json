@@ -1,0 +1,35 @@
+{
+  "eyes_manifest_sha256": "e6b94107a935b6cb69215e4a2a5fa22fda01a4d2573db0dec841d5a87a0e9259",
+  "contacts": [
+    {
+      "parts": [
+        "PitchCradleBridge",
+        "PitchCradle_L"
+      ],
+      "actor": "pitch_frame",
+      "center_xyz_mm": [
+        -32.15,
+        -87.4,
+        171.1
+      ],
+      "radius_mm": 4.1,
+      "hardware": "M3",
+      "registered_stl_overlap_mm3": 0.0
+    },
+    {
+      "parts": [
+        "PitchCradleBridge",
+        "PitchCradle_R"
+      ],
+      "actor": "pitch_frame",
+      "center_xyz_mm": [
+        32.15,
+        -87.4,
+        171.1
+      ],
+      "radius_mm": 4.1,
+      "hardware": "M3",
+      "registered_stl_overlap_mm3": 0.0
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "dynamic_pass": false,
+  "mujoco_version": "4.0.1",
+  "settle_time_s": 0.05,
+  "equality_limit_mm": 0.5,
+  "timestep_s": 0.001,
+  "controller": "affine position/velocity feedback integrated implicitly, rotor force capped at stall torque",
+  "motor_output_limit_Nm": 0.52,
+  "continuous_evaluation_Nm": 0.104,
+  "speed_limit_deg_s": 432.59999999999997,
+  "pushrod_mass_kg": 0.0028892536740900455,
+  "base_xml_sha256": "03d2b5781e0cf06ef48692b0dde74b0db368984f9930c86a4b5f6320500129ca",
+  "firmware": {
+    "closed_deg": -0.803192138671875,
+    "closed_pwm_register_value": 100,
+    "goal_pwm_register_address": 100,
+    "degrees_per_tick": 0.087890625,
+    "operating_open_ticks": 158,
+    "reserve_test_ticks": 169,
+    "operating_open_cmd_deg": 13.083526611328125,
+    "reserve_test_cmd_deg": 14.050323486328125,
+    "reference_source": "../../../../../../../control/openrb/R5B1/R5B1.ino",
+    "reference_sha256": "524c2a1cab50e44c7cd5585ca4e4d405844b4fd31c0b9b3da055407bb2deede9"
+  },
+  "poses": [
+    {
+      "neck_pitch_deg": -15.0,
+      "pass": false,
+      "equality_valid": false,
+      "opening_deg": null,
+      "reserve_deg": null,
+      "error_first_50_ms_mm": 0.4044209092605153,
+      "max_error_after_50_ms": {
+        "neck_pitch_deg": -15.0,
+        "phase": "closed",
+        "time_s": 0.057000000000000044,
+        "motor_deg": -1.157412051345634,
+        "jaw_deg": 4.793523131071309,
+        "target_deg": -0.803192138671875,
+        "gap_mm": 0.5058746080592711,
+        "torque_Nm": -0.04768634516259121,
+        "motor_speed_deg_s": 6.487659720093988
+      },
+      "peak_torque_Nm": null,
+      "peak_speed_deg_s": null,
+      "actual_jaw_min_max_deg": [
+        3.7496915516631693,
+        4.793523131071309
+      ]
+    },
+    {
+      "neck_pitch_deg": 0.0,
+      "pass": false,
+      "equality_valid": false,
+      "opening_deg": null,
+      "reserve_deg": null,
+      "error_first_50_ms_mm": 0.38900153175148783,
+      "max_error_after_50_ms": {
+        "neck_pitch_deg": 0.0,
+        "phase": "closed",
+        "time_s": 0.058000000000000045,
+        "motor_deg": -1.1357125761917692,
+        "jaw_deg": 4.749293819578302,
+        "target_deg": -0.803192138671875,
+        "gap_mm": 0.500144936694651,
+        "torque_Nm": -0.0472936069719883,
+        "motor_speed_deg_s": 6.869393184952291
+      },
+      "peak_torque_Nm": null,
+      "peak_speed_deg_s": null,
+      "actual_jaw_min_max_deg": [
+        3.578756168633516,
+        4.749293819578302
+      ]
+    },
+    {
+      "neck_pitch_deg": 4.0,
+      "pass": false,
+      "equality_valid": false,
+      "opening_deg": null,
+      "reserve_deg": null,
+      "error_first_50_ms_mm": 0.38034343824432487,
+      "max_error_after_50_ms": {
+        "neck_pitch_deg": 4.0,
+        "phase": "closed",
+        "time_s": 0.059000000000000045,
+        "motor_deg": -1.1212881224831996,
+        "jaw_deg": 4.792199956417243,
+        "target_deg": -0.803192138671875,
+        "gap_mm": 0.5025675116933959,
+        "torque_Nm": -0.04809278306944731,
+        "motor_speed_deg_s": 7.25494597639891
+      },
+      "peak_torque_Nm": null,
+      "peak_speed_deg_s": null,
+      "actual_jaw_min_max_deg": [
+        3.482455430512704,
+        4.792199956417243
+      ]
+    },
+    {
+      "neck_pitch_deg": 6.0,
+      "pass": false,
+      "equality_valid": false,
+      "opening_deg": null,
+      "reserve_deg": null,
+      "error_first_50_ms_mm": 0.37532179046293984,
+      "max_error_after_50_ms": {
+        "neck_pitch_deg": 6.0,
+        "phase": "closed",
+        "time_s": 0.060000000000000046,
+        "motor_deg": -1.1096203933772937,
+        "jaw_deg": 4.882116302239354,
+        "target_deg": -0.803192138671875,
+        "gap_mm": 0.5092988458469322,
+        "torque_Nm": -0.04950676329034549,
+        "motor_speed_deg_s": 7.710308007251409
+      },
+      "peak_torque_Nm": null,
+      "peak_speed_deg_s": null,
+      "actual_jaw_min_max_deg": [
+        3.4265579744448775,
+        4.882116302239354
+      ]
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "floor": {
+    "grid_pitch_mm": 0.1,
+    "columns": 1363060,
+    "through_columns": 487481,
+    "through_area_sampled_mm2": 4874.810000000001,
+    "retained_floor_sample_count": 116207,
+    "retained_floor_minimum_mm": 1.273398099721561,
+    "retained_floor_minimum_at_xyz_mm": [
+      -35.950651977542506,
+      -65.28015213612558,
+      -57.72660190027844
+    ],
+    "retained_floor_below_1p2": 0
+  },
+  "kinematic_clearance": {
+    "full_range_sample_count": 575,
+    "full_range_sample_min": {
+      "jaw_deg": 14.0,
+      "pitch_deg": 6.0,
+      "yaw_deg": -55.0,
+      "distance_mm": 1.5929816091710793,
+      "witness_xyz_mm": [
+        [
+          -49.48993596407445,
+          -2.7381138896498793,
+          -59.544045467688434
+        ],
+        [
+          -49.14343159463627,
+          -2.0662224052206053,
+          -60.94621769757639
+        ]
+      ]
+    },
+    "full_range_subthreshold_count": 0,
+    "at_pitch_positive_stop": {
+      "13": {
+        "closest_sample": {
+          "jaw_deg": 13.0,
+          "pitch_deg": 6.0,
+          "yaw_deg": 55.0,
+          "distance_mm": 1.6425522784883382,
+          "witness_xyz_mm": [
+            [
+              41.997738388137684,
+              -2.450054993177389,
+              -55.9659182548479
+            ],
+            [
+              42.85554471308553,
+              -1.5698790106715634,
+              -57.05561387118605
+            ]
+          ]
+        },
+        "samples": 441,
+        "step_deg": 0.25,
+        "all_yaw_lower_bound_mm": 1.6313271933313769,
+        "radius_mm": 87.05776693908231,
+        "yaw_zero_sample": {
+          "jaw_deg": 13.0,
+          "pitch_deg": 6.0,
+          "yaw_deg": 0.0,
+          "distance_mm": 16.184443807856585,
+          "witness_xyz_mm": [
+            [
+              -8.036124854511552,
+              -56.8109443975666,
+              -53.11039182979943
+            ],
+            [
+              -9.275875488116473,
+              -72.27442160934909,
+              -57.72342903502838
+            ]
+          ]
+        }
+      },
+      "14": {
+        "closest_sample": {
+          "jaw_deg": 14.0,
+          "pitch_deg": 6.0,
+          "yaw_deg": -55.0,
+          "distance_mm": 1.5929816091710793,
+          "witness_xyz_mm": [
+            [
+              -49.48993596407445,
+              -2.7381138896498793,
+              -59.544045467688434
+            ],
+            [
+              -49.14343159463627,
+              -2.0662224052206053,
+              -60.94621769757639
+            ]
+          ]
+        },
+        "samples": 441,
+        "step_deg": 0.25,
+        "all_yaw_lower_bound_mm": 1.5818434747054417,
+        "radius_mm": 85.40706416272711,
+        "yaw_zero_sample": {
+          "jaw_deg": 14.0,
+          "pitch_deg": 6.0,
+          "yaw_deg": 0.0,
+          "distance_mm": 18.16381456801807,
+          "witness_xyz_mm": [
+            [
+              -8.191330962004006,
+              -54.67704158889215,
+              -53.3432519051544
+            ],
+            [
+              -9.600122917924448,
+              -72.24842074011909,
+              -57.72344592027602
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "screw_lands": [
+    {
+      "xyz_mm": [
+        -4.0,
+        -83.0,
+        -55.80000305175781
+      ],
+      "radius_mm": 3.5,
+      "proposed_removed_mm3": 0.0,
+      "removed_at_guard_mm3": 0.0
+    },
+    {
+      "xyz_mm": [
+        -77.6121593216773,
+        44.5,
+        -55.80000305175781
+      ],
+      "radius_mm": 3.5,
+      "proposed_removed_mm3": 0.0,
+      "removed_at_guard_mm3": 0.0
+    },
+    {
+      "xyz_mm": [
+        69.6121593216773,
+        44.5,
+        -55.80000305175781
+      ],
+      "radius_mm": 3.5,
+      "proposed_removed_mm3": 0.0,
+      "removed_at_guard_mm3": 0.0
+    }
+  ],
+  "electronics": {
+    "upper_z_mm": {
+      "HubA5": -102.5,
+      "OpenRB": -88.80000305175781,
+      "OpenRBUSB": -94.30000305175781,
+      "A5J1": -97.5,
+      "A5J2": -97.5,
+      "A5J3": -96.30000305175781,
+      "A5J4": -96.30000305175781,
+      "A5J5": -96.30000305175781,
+      "A5J6": -96.30000305175781,
+      "A5J7": -96.30000305175781,
+      "A5J8": -96.30000305175781,
+      "A5Plug5V": -97.05000305175781,
+      "A5Plug12V": -97.05000305175781
+    },
+    "cut_to_electronics_vertical_lower_mm": 26.350006103515625,
+    "swept_jaw_to_electronics_vertical_lower_mm": 24.280365176573852
+  },
+  "added_to_stock_volume_mm3": 1.2366642763102432e-05,
+  "stock_minus_result_volume_mm3": 18481.280432952943,
+  "stl_closed_single_solid": true
+}

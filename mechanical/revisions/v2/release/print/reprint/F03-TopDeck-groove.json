@@ -1,0 +1,44 @@
+{
+  "parts": [
+    {
+      "source": "../../parts/TopDeck.stl",
+      "sha256": "10f87f6371daa53b63d9f5078d8c025b622f5bc91c1185ce5cfada54154a5126",
+      "rotation_xyz_deg": [
+        180,
+        0,
+        0
+      ]
+    }
+  ],
+  "plates": [
+    {
+      "id": 1,
+      "seconds": 3990.854248046875,
+      "warning": "",
+      "objects": [
+        "R5-V2-review.stl"
+      ],
+      "grams": 40.027870178222656
+    }
+  ],
+  "printer": "Bambu Lab P2S 0.4 nozzle",
+  "material": [
+    "Bambu PETG HF @BBL P2S 0.4 nozzle"
+  ],
+  "layer_mm": 0.20000000298023224,
+  "profile": {
+    "wall_loops": "2",
+    "sparse_infill_density": "15%",
+    "support_type": "tree(auto)",
+    "enable_support": "1",
+    "support_on_build_plate_only": "1"
+  },
+  "project": "F03-TopDeck-groove.3mf",
+  "project_sha256": "810cf11e44b8a8ff323f2626d268c15212e0c789bd08e2a3275bc0ce199235c2",
+  "limit_seconds": 54000,
+  "support_review": null,
+  "stage7_names": [
+    "TopDeck"
+  ],
+  "verified_receipt": "archive:r5-v2-motion/base/print/fixed/F03-TopDeck-groove.json"
+}

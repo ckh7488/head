@@ -1,0 +1,84 @@
+{
+  "parts": [
+    {
+      "source": "../../parts/BossLeft.stl",
+      "sha256": "0817510091af94ff978b3e0a5131be375d1695011995f50fdb4546c869b11ec5",
+      "rotation_xyz_deg": [
+        0,
+        0,
+        0
+      ],
+      "extents_mm": [
+        21.3629,
+        21.8,
+        12.65
+      ],
+      "placed_name": "BossLeft.stl"
+    },
+    {
+      "source": "../../parts/BossRight.stl",
+      "sha256": "52fe71612f16a9ba12187d92bdda03d18b52e112de2d72f02828792e014ebfbd",
+      "rotation_xyz_deg": [
+        0,
+        0,
+        0
+      ],
+      "extents_mm": [
+        18.4538,
+        21.8,
+        12.65
+      ],
+      "placed_name": "BossRight.stl"
+    },
+    {
+      "source": "../../parts/BossRear.stl",
+      "sha256": "d202b21b0512515f2eec94c2fb15478e4248a99c9531b264eb8a4b4df6e9424b",
+      "rotation_xyz_deg": [
+        0,
+        0,
+        0
+      ],
+      "extents_mm": [
+        18.0,
+        32.3895,
+        10.5
+      ],
+      "placed_name": "BossRear.stl"
+    }
+  ],
+  "plates": [
+    {
+      "id": 1,
+      "seconds": 1777.8067626953125,
+      "warning": "",
+      "objects": [
+        "BossRear.stl",
+        "BossLeft.stl",
+        "BossRight.stl"
+      ],
+      "grams": 10.510114669799805
+    }
+  ],
+  "printer": "Bambu Lab P2S 0.4 nozzle",
+  "material": [
+    "Bambu PETG HF @BBL P2S 0.4 nozzle"
+  ],
+  "layer_mm": 0.20000000298023224,
+  "profile": {
+    "wall_loops": "5",
+    "sparse_infill_density": "25%",
+    "support_type": "tree(auto)",
+    "enable_support": "1",
+    "support_on_build_plate_only": "0"
+  },
+  "project": "S03-shell-bosses.3mf",
+  "project_sha256": "81d04c6576e450e46c63eae0f261b3e1509d0be5fe7b41b4c5fc9c04a17d4298",
+  "limit_seconds": 54000,
+  "support_review": null,
+  "stage7_names": [
+    "BossLeft",
+    "BossRight",
+    "BossRear"
+  ],
+  "verified_receipt": "archive:r5-v2-motion/base/print/full/S03-shell-bosses.json"
+}

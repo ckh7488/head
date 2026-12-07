@@ -1,0 +1,84 @@
+{
+  "parts": [
+    {
+      "source": "../../parts/BearingSeat.stl",
+      "sha256": "e216f2d503e247135dee3d0d45f386767839b4f56fcbb4768c6f8cd35bd343a0",
+      "rotation_xyz_deg": [
+        0,
+        0,
+        0
+      ],
+      "extents_mm": [
+        138.0,
+        137.9571,
+        12.0
+      ],
+      "placed_name": "BearingSeat.stl"
+    },
+    {
+      "source": "../../parts/YawBracketL.stl",
+      "sha256": "63e4efc3cb6743b2fa96691ae6b43dd476155f45e5fa9a8c68639259cddb9eaa",
+      "rotation_xyz_deg": [
+        0,
+        0,
+        0
+      ],
+      "extents_mm": [
+        11.695,
+        37.0,
+        22.5
+      ],
+      "placed_name": "YawBracketL.stl"
+    },
+    {
+      "source": "../../parts/YawBracketR.stl",
+      "sha256": "6b8ca22a78b14efd2f48819fa78751978cb12771c305d211314febf182b606b5",
+      "rotation_xyz_deg": [
+        0,
+        0,
+        0
+      ],
+      "extents_mm": [
+        11.695,
+        37.0,
+        22.5
+      ],
+      "placed_name": "YawBracketR.stl"
+    }
+  ],
+  "plates": [
+    {
+      "id": 1,
+      "seconds": 8028.5068359375,
+      "warning": "",
+      "objects": [
+        "BearingSeat.stl",
+        "YawBracketL.stl",
+        "YawBracketR.stl"
+      ],
+      "grams": 62.02439880371094
+    }
+  ],
+  "printer": "Bambu Lab P2S 0.4 nozzle",
+  "material": [
+    "Bambu PETG HF @BBL P2S 0.4 nozzle"
+  ],
+  "layer_mm": 0.20000000298023224,
+  "profile": {
+    "wall_loops": "5",
+    "sparse_infill_density": "25%",
+    "support_type": "tree(auto)",
+    "enable_support": "1",
+    "support_on_build_plate_only": "0"
+  },
+  "project": "F05-neck-yaw-fixed.3mf",
+  "project_sha256": "6ffd3f857473c4d38887ecc3d78c443e5fbd99f57f373e1b520b8b90646f29e1",
+  "limit_seconds": 54000,
+  "support_review": null,
+  "stage7_names": [
+    "BearingSeat",
+    "YawBracketL",
+    "YawBracketR"
+  ],
+  "verified_receipt": "archive:r5-v2-motion/base/print/fixed/F05-neck-yaw-fixed.json"
+}

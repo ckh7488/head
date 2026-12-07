@@ -1,0 +1,59 @@
+## 교차와 미확인 간격
+
+- `PitchCradleBridge` ↔ `PitchCradle_L` · uncertified · 하한 미확인 · 표본 0.000 mm · S01-00 0 s · (-33.60, -88.01, 171.10) mm
+- `ID6_case` ↔ `FrameA` · uncertified · 하한 미확인 · 표본 0.000 mm · S01-00 0 s · (-4.43, 22.71, 165.93) mm
+
+## 실물에서 확인할 간격
+
+- `Yoke07` ↔ `FrameA` · measure · 하한 0.224 mm · 표본 미확인
+- `CraniumCap` ↔ `PitchCradleBridge` · measure · 하한 0.315 mm · 표본 미확인
+- `ID3_oemRotor` ↔ `ID3_MotorMount` · measure · 하한 0.402 mm · 표본 미확인
+- `ID1_Horn` ↔ `BlinkCentralLink` · measure · 하한 0.201 mm · 표본 0.471 mm · worst-03 4.30556 s · (8.94, -42.34, 172.55) mm
+- `ID2_Horn` ↔ `ID2_MotorMount` · measure · 하한 0.200 mm · 표본 0.496 mm · S01-02 0.389286 s · (20.80, -21.44, 185.55) mm
+- `ID2_MotorMount` ↔ `PitchLink` · measure · 하한 0.411 mm · 표본 미확인
+- `TMJLowerCrank` ↔ `JawPinSeatR` · measure · 하한 0.252 mm · 표본 미확인
+- `MandibleArmL` ↔ `JawPinSeatL` · measure · 하한 0.283 mm · 표본 미확인
+- `Yoke07` ↔ `FrameB` · measure · 하한 0.234 mm · 표본 미확인
+- `PitchCradle_R` ↔ `FrameA` · measure · 하한 0.435 mm · 표본 미확인
+- `GlobeYawArm_L` ↔ `FrameA` · measure · 하한 0.223 mm · 표본 미확인
+- `ID3_Horn` ↔ `ID3_MotorMount` · measure · 하한 0.200 mm · 표본 0.496 mm · S03-00 6.15682 s · (-11.78, -22.24, 188.57) mm
+- `YawTie` ↔ `FrameA` · measure · 하한 0.200 mm · 표본 0.338 mm · S01-02 0.5875 s · (-32.94, -73.15, 152.76) mm
+- `TMJLowerCrank` ↔ `JawBentPushrod` · measure · 하한 0.200 mm · 표본 0.433 mm · worst-00 0.547 s · (32.15, 13.01, 73.10) mm
+- `ID5Pitch` ↔ `JawBentPushrod` · measure · 하한 0.200 mm · 표본 0.204 mm · S04-02 1.75 s · (29.86, 11.89, 79.73) mm
+- `Cranium` ↔ `MandibleArmR` · measure · 하한 0.243 mm · 표본 미확인
+- `BlinkLink_L` ↔ `LidCrank_L` · measure · 하한 0.200 mm · 표본 미확인
+- `BlinkLink_R` ↔ `FrameA` · measure · 하한 0.276 mm · 표본 미확인
+- `PitchCradle_L` ↔ `YawTie` · measure · 하한 0.214 mm · 표본 미확인
+- `GlobeYawArm_R` ↔ `FrameA` · measure · 하한 0.351 mm · 표본 미확인
+- `ID5Pitch` ↔ `FrameA` · measure · 하한 0.240 mm · 표본 미확인
+- `Cranium` ↔ `BlinkLink_L` · measure · 하한 0.002 mm · 표본 0.484 mm · S03-00 15.1 s · (-17.65, -101.62, 112.05) mm
+- `BlinkLink_L` ↔ `LidPinSeat_L` · measure · 하한 0.203 mm · 표본 미확인
+- `TMJLowerCrank` ↔ `FrameB` · measure · 하한 0.201 mm · 표본 0.201 mm · S01-00 0 s · (32.44, 0.08, 73.78) mm
+- `MandibleArmR` ↔ `JawPinSeatR` · measure · 하한 0.234 mm · 표본 미확인
+- `ID5Pitch` ↔ `FrameB` · measure · 하한 0.216 mm · 표본 미확인
+- `Cranium` ↔ `BlinkLink_R` · measure · 하한 0.014 mm · 표본 미확인
+- `BlinkLink_L` ↔ `C3Crank_L` · measure · 하한 0.211 mm · 표본 미확인
+- `BlinkLink_L` ↔ `FrameA` · measure · 하한 0.211 mm · 표본 미확인
+- `PitchCradle_L` ↔ `LidCrank_L` · measure · 하한 0.308 mm · 표본 미확인
+- `PitchGuide_R` ↔ `PitchCradle_R` · measure · 하한 0.201 mm · 표본 0.290 mm · worst-00 0.675 s · (25.33, -81.77, 160.57) mm
+- `PitchCradle_R` ↔ `LidCrank_R` · measure · 하한 0.366 mm · 표본 미확인
+- `ID3_Horn` ↔ `BlinkCentralLink` · measure · 하한 0.200 mm · 표본 0.300 mm · worst-00 0.5315 s · (9.07, -31.64, 183.76) mm
+- `ID3_MotorMount` ↔ `YawTie` · measure · 하한 0.352 mm · 표본 미확인
+- `ID5Pitch` ↔ `TMJLowerCrank` · measure · 하한 0.279 mm · 표본 0.496 mm · S04-02 1.6 s · (32.62, 11.55, 80.02) mm
+- `ID1_oemRotor` ↔ `PitchCradleBridge` · measure · 하한 0.397 mm · 표본 미확인
+- `BlinkLink_R` ↔ `LidCrank_R` · measure · 하한 0.200 mm · 표본 미확인
+- `PitchGuide_L` ↔ `PitchCradle_L` · measure · 하한 0.201 mm · 표본 0.290 mm · worst-00 0.672222 s · (-25.33, -82.07, 160.70) mm
+- `PitchCradle_R` ↔ `YawTie` · measure · 하한 0.265 mm · 표본 미확인
+- `GlobeYawArm_R` ↔ `LidCrank_R` · measure · 하한 0.200 mm · 표본 0.491 mm · S01-00 10.525 s · (26.54, -98.05, 118.56) mm
+- `ID1_case` ↔ `PitchGuide_L` · measure · 하한 0.206 mm · 표본 0.429 mm · worst-00 0.675 s · (-23.67, -65.47, 153.19) mm
+- `ID2_oemRotor` ↔ `ID2_MotorMount` · measure · 하한 0.391 mm · 표본 미확인
+- `BlinkLink_R` ↔ `LidPinSeat_R` · measure · 하한 0.208 mm · 표본 미확인
+- `PitchCradleBridge` ↔ `ID1_Horn` · measure · 하한 0.203 mm · 표본 0.496 mm · S01-00 8.595 s · (0.70, -80.90, 175.71) mm
+- `PitchCradle_L` ↔ `FrameA` · measure · 하한 0.203 mm · 표본 미확인
+- `ID1_Horn` ↔ `YawTie` · measure · 하한 0.215 mm · 표본 미확인
+- `ID6UpperCrank` ↔ `JawBentPushrod` · measure · 하한 0.202 mm · 표본 0.470 mm · S04-00 0.825 s · (28.55, 43.17, 161.28) mm
+- `Yoke07` ↔ `JawBentPushrod` · measure · 하한 0.200 mm · 표본 0.224 mm · S04-02 1.275 s · (36.45, 24.57, 91.38) mm
+- `Cranium` ↔ `PitchCradle_L` · measure · 하한 0.008 mm · 표본 미확인
+- `BlinkLink_R` ↔ `C3Crank_R` · measure · 하한 0.214 mm · 표본 미확인
+- `GlobeYawArm_L` ↔ `LidCrank_L` · measure · 하한 0.298 mm · 표본 미확인
+- `YawTie` ↔ `BlinkCentralLink` · measure · 하한 0.208 mm · 표본 0.481 mm · worst-03 4.30278 s · (9.00, -40.89, 175.77) mm

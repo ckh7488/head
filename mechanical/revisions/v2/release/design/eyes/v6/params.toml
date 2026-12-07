@@ -1,0 +1,17 @@
+# V6 shape and mounting data over the unchanged v4 kinematics.
+schema = 1
+revision = "v6"
+base_params = "../v4/params.toml"
+base_params_sha256 = "0b331394f3cf969406158c368e1ef85155fa3ab14c8d9d5a2ea45d8ccc55be11"
+coordinate_frame = "round4-1 assembly XYZ, mm"
+profile = "profile.json"
+
+[motor_case_axial_mm]
+ID3 = -12.0
+
+[yaw_dowels_mm]
+EyeYawPinL = [107.0, 131.0]
+EyeYawPinR = [107.0, 131.0]
+
+[stock_mount_offsets_mm]
+ID3_case = [-12.0, 0.0, 0.0]

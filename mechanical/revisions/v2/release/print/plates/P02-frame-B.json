@@ -1,0 +1,46 @@
+{
+  "parts": [
+    {
+      "source": "../../parts/FrameB.stl",
+      "sha256": "43a88ca4d18db1601757db86e7f2316689a1d6bb34b366680da7cf4ca9d2cd04",
+      "rotation_xyz_deg": [
+        0,
+        0,
+        0
+      ],
+      "extents_mm": [
+        57.9554,
+        67.2999,
+        88.7753
+      ],
+      "placed_name": "FrameB.stl"
+    }
+  ],
+  "plates": [
+    {
+      "id": 1,
+      "seconds": 4552.63671875,
+      "warning": "",
+      "objects": [
+        "FrameB.stl"
+      ],
+      "grams": 12.009349822998047
+    }
+  ],
+  "printer": "Bambu Lab P2S 0.4 nozzle",
+  "material": [
+    "Bambu PETG HF @BBL P2S 0.4 nozzle"
+  ],
+  "layer_mm": 0.20000000298023224,
+  "profile": {
+    "wall_loops": "5",
+    "sparse_infill_density": "25%",
+    "support_type": "tree(auto)",
+    "enable_support": "1",
+    "support_on_build_plate_only": "0"
+  },
+  "project": "P02-frame-B.3mf",
+  "project_sha256": "9507a15289ac0c9748e7f92d7a710dd3f1cf8a368d56560c695fb91005c5f9a6",
+  "limit_seconds": 54000,
+  "support_review": null
+}

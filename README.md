@@ -1,23 +1,28 @@
-# R5 로봇 헤드
+# R5 V2 로봇 헤드
 
-코의 USB 카메라로 사람을 보고 눈·목·눈꺼풀·턱을 움직이는 6축 전시용 로봇입니다. PC가 얼굴을 찾고 OpenRB-150이 모터를 제어합니다.
+**설계 완료, 시험 출력 1차 대기.** R5 V2는 원본 해골을 1.30배로 키운 외형 안에서 눈·눈꺼풀·목·턱을 움직이는 6축 전시 로봇입니다. 코의 USB 카메라로 사람을 보고 OpenRB-150이 모터를 제어합니다.
 
 **[ATLAS에서 R5 조립·구동·배선·회로 열기](https://ckh7488.github.io/showcase/reports/r5-head/)**
 
-## 초도 제작 기준
+<img src="mechanical/revisions/v2/release/review/views/01-front.png" width="420" alt="R5 V2 최종 CAD 전시 시점 정면">
 
-**B25 기구 · A5 서보 허브 · P2S PETG HF 18판·57개.** CAD, 출력·발주 파일, 조립·검수 문서는 `r5-b25-a5-prototype` 태그에 모았습니다. 시험 출력은 15번 링크와 13번 턱부터 진행하고, 완성품은 P01–P08 실물 시험으로 확인합니다. [초도 제작 태그](https://github.com/ckh7488/head/tree/r5-b25-a5-prototype) · [제작 안내](https://github.com/ckh7488/head/tree/r5-b25-a5-prototype/mechanical/revisions/b25)
+[3D 뷰어와 조립 순서](mechanical/revisions/v2/release/viewer.html) · [장면 영상](web/v2/index.html#scenes) · [최종 통합 검사](mechanical/revisions/v2/release/review/FINAL-3.md)
 
-## 이전 B24 검토 기록
+## 제작 순서
 
-아래는 독립 검토에 사용한 B24 기구·펌웨어와 A1 PCB 원본입니다.
-
-| 확인할 내용 | 시작 파일 |
+| 단계 | 확인할 자료 |
 | --- | --- |
-| 검토 대상 커밋, 다시 실행할 명령, 발견한 문제 | [B24·A1 검토 안내](REVIEW.md) |
-| FreeCAD 조립본, P2S 출력판, 조립 순서 | [B24 기구 파일](https://github.com/ckh7488/head/tree/2157cbfafac76ff17a58f86f65da18d7d153c68a/mechanical/revisions/b24) |
-| 당시 3D 조립·구동 화면 만들기 | [브라우저용 모델 만들기](https://github.com/ckh7488/head/blob/2157cbfafac76ff17a58f86f65da18d7d153c68a/web/README.md#b24-조립-순서) |
-| A1 회로도·PCB 원본 | [서보 허브](https://github.com/ckh7488/head/tree/2157cbfafac76ff17a58f86f65da18d7d153c68a/electronics/servo-hub) · [ESP32-C3](https://github.com/ckh7488/head/tree/2157cbfafac76ff17a58f86f65da18d7d153c68a/electronics/c3-rf) |
-| 펌웨어, 얼굴 추적, 실물 판정 | [제어](https://github.com/ckh7488/head/blob/2157cbfafac76ff17a58f86f65da18d7d153c68a/control/README.md) · [B24 실물 검수](https://github.com/ckh7488/head/blob/2157cbfafac76ff17a58f86f65da18d7d153c68a/mechanical/revisions/b24/README.md#실물-검수) |
+| 1. 출력 | [출력판과 3MF](mechanical/revisions/v2/release/print/PLATES.md) · [부품 파일과 해시](mechanical/revisions/v2/release/manifest.json) |
+| 2. 조립 | [그림 조립 순서](mechanical/revisions/v2/release/print/ASSEMBLY.md) · [체결재와 보유품](mechanical/revisions/v2/release/print/HARDWARE.md) |
+| 3. 펌웨어 | [6축 환산표](mechanical/revisions/v2/release/firmware/firmware-table.md) · [OpenRB 변경안과 실측 가드](mechanical/revisions/v2/release/firmware/openrb-calibration-changes.md) |
+| 4. 벤치 시험 | [1차 출력과 작업대 시험](mechanical/revisions/v2/release/print/TRIALS.md) |
 
-[더 이전 제작 자료](https://github.com/ckh7488/head/blob/aea5a97dc126997b99470e445302394d638795f6/README.md)
+1차 시험은 **턱 구동부와 아래턱**, **FrameA/B 내부 M3 결합부**, **오른쪽 크래들 반입부**를 확인합니다. 최종 CAD 검사에는 실패 0쌍과 **판정 미확인 2쌍**이 기록돼 있습니다. [시험 절차](mechanical/revisions/v2/release/print/TRIALS.md) · [실측 위치](mechanical/revisions/v2/release/review/remaining-details.md)
+
+[제작 자료 전체](mechanical/revisions/v2/release/README.md) · [V2 완료 기준](spec/v2.md) · [설계 입력과 모델](mechanical/revisions/v2/release/design/README.md)
+
+## 이전 판
+
+- **B25** · [제작 자료](mechanical/revisions/b25/) · [B25 웹 화면](web/b25/index.html) · [초도 제작 태그](https://github.com/ckh7488/head/tree/r5-b25-a5-prototype)
+- **B26** · [제작 자료](mechanical/revisions/b26/) · [오프라인 3D 조립](web/b26/R5-B26-assembly.html)
+- **B24** · [B24·A1 검토 안내](REVIEW.md) · [B24 기구 자료](mechanical/revisions/b24/) · [기구 이력](mechanical/revisions/)

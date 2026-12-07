@@ -2,7 +2,7 @@
 
 from argparse import ArgumentParser
 from itertools import product
-from math import cos, radians, sin
+from math import atan2, cos, radians, sin
 from pathlib import Path
 import json
 
@@ -13,7 +13,8 @@ from trimesh.collision import mesh_to_BVH
 
 AXES_BY_MOTION = {'fixed':(), 'head':(), 'pan':(0,), 'tilt':(1,), 'tilt_link':(1,), 'tilt_horn':(1,), 'look1':(1,2),
        'look2':(1,2), 'look_link':(1,2), 'look_horn':(1,2), 'lid1':(3,), 'lid2':(3,),
-       'blink_motor_horn':(3,), 'blink_shaft_crank':(3,), 'blink_drive_link':(3,), 'blink_lid_link':(3,), 'jaw':(4,)}
+       'blink_motor_horn':(3,), 'blink_shaft_crank':(3,), 'blink_drive_link':(3,), 'blink_lid_link':(3,), 'jaw':(4,),
+       'pitch_link':(0,)}
 
 PAIRS_BY_INTERFACE = {
     'links':(['Part057','Part060'],['Part011','Part012','Part013','Part014','Part015','Part016','Part019','Part024','Part025','Part027','Part029','Part033','Part041','Part042','Part044','Part048','Part063','Part064','Part073','Part074','Part076','Part077','Part078','Part079','Jaw_36_left_jaw_servo_stay','Jaw_37_right_jaw_bearing_stay','Jaw_38_left_jaw_drive_arm','Jaw_39_right_jaw_pivot_arm','Jaw_30_moving_jaw']),
@@ -50,6 +51,23 @@ MEASURE_GAP = {
 }
 
 
+def sweep_angles(layout, jaw_limit=None, pitch_range=None):
+    geometry = layout['motion_geometry']
+    angles = list(ANGLES)
+    stop = geometry.get('jaw_stop')
+    if jaw_limit is None and stop is not None:
+        jaw_limit = float(stop['verified_clear_deg'])
+    if jaw_limit is not None:
+        angles[-1] = tuple(np.linspace(0., jaw_limit, len(ANGLES[-1])))
+    pitch_stop = geometry.get('pitch_stop')
+    if pitch_range is None and pitch_stop is not None:
+        pitch_range = pitch_stop['powered_deg']
+    if pitch_range is not None:
+        low, high = pitch_range
+        angles[0] = (low, *ANGLES[0][1:-1], high)
+    return angles
+
+
 def translation(offset):
     matrix = np.eye(4)
     matrix[:3, 3] = offset
@@ -58,6 +76,18 @@ def translation(offset):
 
 def rotation(angle, axis, pivot):
     return tr.transformations.rotation_matrix(radians(angle), axis, pivot)
+
+
+def pitch_link_pose(pitch, layout):
+    """Rotate the steel link about its fixed pivot so the head pin stays on its slot axis."""
+    link = layout['motion_geometry']['pitch_stop']['link']
+    lower = np.asarray(link['pan_pin_mm'])
+    upper = np.asarray(link['head_pin_mm'])
+    moved = tr.transform_points([upper], rotation(pitch, (1, 0, 0), (0, 0, 112)))[0]
+    y0, z0 = (upper-lower)[1:]
+    y1, z1 = (moved-lower)[1:]
+    angle = atan2(y0*z1-z0*y1, y0*y1+z0*z1)
+    return tr.transformations.rotation_matrix(angle, (1, 0, 0), lower)
 
 
 def offset(angle, phase, radius):
@@ -69,11 +99,14 @@ def offset(angle, phase, radius):
 def pose(kind, angles, layout):
     neck, eye_pitch, eye_yaw, blink, jaw = angles
     x_axis, z_axis = (1, 0, 0), (0, 0, 1)
-    eye_pivot = (0, -39, 119)
     rig = layout['motion_geometry']
     eye_yaw_rig = rig['eye_yaw']
+    eye_pitch_rig = rig.get('eye_pitch', {})
+    eye_pivot = eye_pitch_rig.get('cradle_axis_mm', (0, -39, 119))
     if kind == 'pan':
         return rotation(-neck, x_axis, (0, 0, 112))
+    if kind == 'pitch_link':
+        return rotation(-neck, x_axis, (0, 0, 112)) @ pitch_link_pose(neck, layout)
     if kind == 'jaw':
         return rotation(jaw, x_axis, layout['jaw_pivot_mm'])
     if kind in ('look1', 'look2', 'look_horn'):
@@ -86,9 +119,12 @@ def pose(kind, angles, layout):
     if kind == 'tilt':
         return rotation(eye_pitch, x_axis, eye_pivot)
     if kind == 'tilt_horn':
-        return rotation(eye_pitch, x_axis, (58.65, 10., 151.))
+        pivot = eye_pitch_rig.get('servo_axis_mm', (58.65, 10., 151.))
+        return rotation(eye_pitch, x_axis, pivot)
     if kind == 'tilt_link':
-        return translation((0., *offset(eye_pitch, 0., 10.)))
+        phase = eye_pitch_rig.get('phase_deg', 0.)
+        radius = eye_pitch_rig.get('crank_radius_mm', 10.)
+        return translation((0., *offset(eye_pitch, phase, radius)))
     mechanism = rig['blink']
     pivots = {'lid1': eye_pivot, 'lid2': eye_pivot,
               'blink_motor_horn': (0., *mechanism['servo_yz_mm']),
@@ -101,8 +137,9 @@ def pose(kind, angles, layout):
     return np.eye(4)
 
 
-def sweep(directory):
+def sweep(directory, *, jaw_limit=None, pitch_range=None):
     layout = json.loads((directory/'cad_parts.json').read_text())
+    sampled_angles = sweep_angles(layout, jaw_limit, pitch_range)
     kinds = layout['world_motion']
     pairs = dict(PAIRS_BY_INTERFACE)
     if 'BallastTray' in kinds:
@@ -129,7 +166,7 @@ def sweep(directory):
             x.setTransform(fcl.Transform())
             measure = pair in MEASURE_GAP
             best = float('inf')
-            for values in product(*(ANGLES[i] for i in axes)):
+            for values in product(*(sampled_angles[i] for i in axes)):
                 angles = np.zeros(len(ANGLES))
                 angles[axes] = values
                 tx = np.linalg.solve(pose(mode_a, angles, layout), pose(mode_b, angles, layout))
@@ -161,8 +198,10 @@ if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('cad', type=Path)
     parser.add_argument('report', type=Path)
+    parser.add_argument('--jaw-limit', type=float)
+    parser.add_argument('--pitch-range', type=float, nargs=2, metavar=('LOW', 'HIGH'))
     args = parser.parse_args()
-    result = sweep(args.cad)
+    result = sweep(args.cad, jaw_limit=args.jaw_limit, pitch_range=args.pitch_range)
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(result, indent=2))
     print(f"{result['pose_samples']} pose samples, {len(result['collisions'])} colliding pairs")

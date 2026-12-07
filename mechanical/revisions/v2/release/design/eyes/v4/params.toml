@@ -1,0 +1,86 @@
+# R5 V2 eyes, frozen dimensions. XYZ is in assembly mm and angles are in degrees.
+# ID3 side_r_mm and side_branch define the retained rigid rods at their v3 reference pose.
+# Use ID3.cranks.L and ID3.cranks.R for all operating motion and angle conversions.
+
+schema_version = 2
+verdict = "Dimensions frozen per section 15 from the v3 common layout and v4 selected cranks"
+coordinate_frame = "round4-1 assembly XYZ, mm"
+pitch_axis_xyz_mm = [0.0, -99.0, 119.0]
+eye_centers_mm = [[-42.0, -99.0, 119.0], [42.0, -99.0, 119.0]]
+
+[ID1]
+motor_xyz_mm = [0.8289377335458994, -72.22190263494849, 175.90379245206714]
+roll_deg = 180.0
+crank_r_mm = 21.721305278129876
+phase_deg = 89.54899923875928
+rear_arm_z_mm = 38.13338914513588
+tie_top_z_mm = 177.26875196024776
+back_elbow_mm = 24.661311675794423
+route_yaw_arm_L_xyz_mm = [[-42.0, -85.5, 111.55], [-42.0, -76.0, 118.0], [-42.0, -82.0, 144.0], [-41.82902363601205, -77.27936764114197, 157.13338914513588]]
+route_yaw_arm_R_xyz_mm = [[42.0, -85.5, 111.55], [34.0, -80.0, 122.0], [34.0, -84.0, 134.0], [40.0, -84.0, 134.0], [40.0, -84.0, 152.0], [42.17097636398795, -77.27936764114197, 157.13338914513588]]
+
+[ID2]
+motor_xyz_mm = [23.474807551130652, -25.397544216364622, 177.68737890571356]
+roll_deg = 180.0
+input_vector_yz_mm = [4.841956316808214, -11.15324006342053]
+output_vector_yz_mm = [12.731332469939872, 34.90589275944996]
+guide_radius_mm = 46.47067855671048
+guide_angle_deg = 66.65144991315901
+guide_x_mm = 24.699949838221073
+route_pitch_fork_L_xyz_mm = [[-42.0, -96.0, 129.05], [-40.0, -82.0, 120.0], [-36.0, -80.0, 122.0], [-36.0, -82.0, 148.0], [-36.0, -82.0, 152.0], [-24.699949838221073, -80.58257272234624, 161.66523570769823]]
+route_pitch_fork_R_xyz_mm = [[42.0, -96.0, 129.05], [40.0, -82.0, 120.0], [36.0, -80.0, 122.0], [34.0, -80.0, 154.0], [24.699949838221073, -80.58257272234624, 161.66523570769823]]
+
+[ID3]
+motor_xyz_mm = [0.21857630461454391, -27.412699710577726, 181.45505467336625]
+roll_deg = 90.0
+input_r_mm = 8.215970915742218
+side_r_mm = 6.975088872015476
+c3_yz_mm = [-42.016885303892195, 151.6639991439879]
+central_link_x_mm = 10.618361404165626
+lid_crank_x_mm = [-19.252390335742383, 19.945321700153873]
+waist_x_mm = [-39.712916016578674, 28.35039220750332]
+side_branch = [1, 1]
+lid_link_elbow_z_mm = 134.04932873882353
+
+[ID3.cranks]
+
+[ID3.cranks.L]
+c3_radius_mm = 18.214642154052854
+lid_radius_mm = 4.027378061786294
+c3_phase_deg = -76.79560006391297
+lid_phase_deg = -117.83261876553297
+
+[ID3.cranks.R]
+c3_radius_mm = 18.214642154052854
+lid_radius_mm = 4.027378061786294
+c3_phase_deg = -76.79560006391297
+lid_phase_deg = -117.83261876553297
+
+[firmware]
+ticks_per_revolution = 4096
+absolute_zero_ticks_calibrated = false
+
+[firmware.ID1]
+zero_output_deg = 0.0
+model_to_register_sign = 1
+software_output_range_deg = [-15.0, 15.0]
+design_output_range_deg = [-17.0, 17.0]
+
+[firmware.ID2]
+zero_output_deg = 0.0
+model_to_register_sign = -1
+software_output_range_deg = [-8.0, 8.0]
+design_output_range_deg = [-10.0, 10.0]
+
+[firmware.ID3]
+zero_output_deg = 0.0
+model_to_register_sign = 1
+software_output_range_deg = [0.0, 90.0]
+design_output_range_deg = [-2.0, 92.0]
+s03_output_deg = [5, 85]
+
+[sources]
+common_dimensions = "../v3/nearest.toml"
+common_dimensions_sha256 = "1d72c95b1631f23785997408f7613557af012ef6723416db92f3a3a039adc1ad"
+side_cranks = "crank-search.json"
+side_cranks_sha256 = "617f47c439c8a09f8b116ee3f1944c2cb152f5ab25be718354293e85aad33ba4"

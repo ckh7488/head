@@ -1,0 +1,27 @@
+{
+  "source": "Cranium",
+  "stl": "../../parts/CraniumBodyB-relieved-v2.stl",
+  "sha256": "80505b7fc55c33f8f716d16289a6ac1531bdb260734c8074cad94c91d033f51c",
+  "center_xyz_mm": [
+    19.25,
+    -51.957679748535156,
+    73.24494171142578
+  ],
+  "cut_box_xyz_mm": [
+    43,
+    40,
+    38
+  ],
+  "surface_witness_xyz_mm": [
+    19.25,
+    -51.957679748535156,
+    73.24494171142578
+  ],
+  "local_to_assembly_translation_mm": [
+    19.25,
+    -51.957679748535156,
+    73.24494171142578
+  ],
+  "coupon_sha256": "d53de65a6535c1373e9c3623d51de22da62de7281a0d6d032bfc876fe54a9c9e",
+  "volume_mm3": 1699.6979847686232
+}

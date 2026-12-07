@@ -1,0 +1,128 @@
+{
+  "inputs": {
+    "archive:r5-v2-motion/model/meshes/TopDeck.stl": "dddd8542f7671da5a794d903d1f69e4ad57b3a1bbdb7f58a869a588d66cbe066",
+    "../../../parts/MandibleMountedCandidate.stl": "22c1057e7e436715b6b371c762e72c7ebd7364ee7924409bcb0e1b1e93fcf22e"
+  },
+  "measured_original_mm3": 66719.48674603688,
+  "candidate_mm3": 48238.20635117264,
+  "removed_mm3": 18481.280394864247,
+  "cut_vertices": 2763,
+  "cut_faces": 5538,
+  "protected_screw_lands": [
+    {
+      "xyz_mm": [
+        -4.0,
+        -83.0,
+        -55.80000305175781
+      ],
+      "radius_mm": 3.5,
+      "proposed_removed_mm3": 0.0
+    },
+    {
+      "xyz_mm": [
+        -77.6121593216773,
+        44.5,
+        -55.80000305175781
+      ],
+      "radius_mm": 3.5,
+      "proposed_removed_mm3": 0.0
+    },
+    {
+      "xyz_mm": [
+        69.6121593216773,
+        44.5,
+        -55.80000305175781
+      ],
+      "radius_mm": 3.5,
+      "proposed_removed_mm3": 0.0
+    }
+  ],
+  "isolated_sub_nozzle_slivers_removed_mm3": [],
+  "output_to_assembly_translation_mm": [
+    -4.0,
+    -34.0,
+    35.0
+  ],
+  "kinematics": {
+    "yaw": [
+      -4.0,
+      2.0,
+      -73.0
+    ],
+    "pitch": [
+      0.0,
+      -7.5,
+      110.0
+    ],
+    "jaw": [
+      0.0,
+      -8.0,
+      79.5
+    ],
+    "axis": [
+      0.9975243809780757,
+      0.018821007188186314,
+      -0.06775602587762349
+    ],
+    "yaw_range": [
+      -55.0,
+      55.0
+    ]
+  },
+  "sweep": {
+    "jaw_step_deg": 0.1,
+    "pitch_step_deg": 0.1,
+    "yaw_step_deg": 0.125,
+    "yaw_range_deg": [
+      -55.0,
+      55.0
+    ],
+    "range_deg": {
+      "jaw": [
+        0,
+        14
+      ],
+      "neck_pitch": [
+        -15,
+        6
+      ]
+    },
+    "active_jaw_pitch_poses": 11441,
+    "calculated_jaw_lower_z_bound_mm": -64.51963787518396,
+    "nominal_offset_mm": 1.5,
+    "isosurface_with_discretization_bound_mm": 1.6271741944780589,
+    "radii_bound_mm": [
+      149.7208420966293,
+      178.38492585681718,
+      138.11785027429215
+    ],
+    "polar_spacings": [
+      0.2,
+      0.125,
+      0.2
+    ],
+    "cartesian_spacing_mm": 0.2,
+    "pose_nearest_point_displacement_bound_mm": 0.4369894999700414
+  },
+  "groove_floor": {
+    "minimum_requested_floor_mm": 1.2,
+    "floor_computation_margin_mm": 0.06,
+    "through_outline_tolerance_mm": 0.04,
+    "underside_footprints": [
+      {
+        "underside_z_mm": -62.45,
+        "through_footprint_mm2": 503.8048995734898
+      },
+      {
+        "underside_z_mm": -59.0,
+        "through_footprint_mm2": 4386.591750372545
+      },
+      {
+        "underside_z_mm": -58.0,
+        "through_footprint_mm2": 0.0
+      }
+    ],
+    "upper_edge_break_mm": 0.18,
+    "upper_edge_break_depth_mm": 0.46
+  }
+}

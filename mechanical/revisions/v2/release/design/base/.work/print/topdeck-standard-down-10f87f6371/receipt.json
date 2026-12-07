@@ -1,0 +1,69 @@
+{
+  "source": "archive:r5-v2-motion/base/.work/TopDeck-verified-input.stl",
+  "source_sha256": "10f87f6371daa53b63d9f5078d8c025b622f5bc91c1185ce5cfada54154a5126",
+  "template_sha256": "5b2fe035ba99074dc97cf1fe6e984fb4add3cfc08a43d393f4e8a8ac8cafa98e",
+  "input_project": "archive:r5-v2-motion/base/.work/print/topdeck-standard-down-10f87f6371/input.3mf",
+  "input_project_sha256": "e952ce12e576efbde453b34df2b674cb161725db683d955f8c96d0e7174155fd",
+  "return_code": 0,
+  "reported_return_code": 0,
+  "plates": [
+    {
+      "id": 1,
+      "seconds": 3990.854248046875,
+      "warning": "",
+      "faces": 5538
+    }
+  ],
+  "geometry": {
+    "assembly_to_plate": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        127.99999618530273
+      ],
+      [
+        0.0,
+        -1.0,
+        -1.2246467991473532e-16,
+        164.00000381469727
+      ],
+      [
+        -0.0,
+        1.2246467991473532e-16,
+        -1.0,
+        -90.80000305175781
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "bounds_mm": [
+      [
+        35.40000534057617,
+        35.39999771118164,
+        0.0
+      ],
+      [
+        220.59999465942383,
+        220.60000228881836,
+        6.649993896484389
+      ]
+    ],
+    "faces": 5538,
+    "plate_placement_sha256": "3c73a442824c01a483192d637135d6edde700a8da6f5dd22bdf8041c8b4ee8a5",
+    "support_paint_copied": false
+  },
+  "printer": "Bambu Lab P2S 0.4 nozzle",
+  "material": [
+    "Bambu PETG HF @BBL P2S 0.4 nozzle"
+  ],
+  "layer_height_mm": 0.20000000298023224,
+  "support_enabled": "1",
+  "under_15h_no_plate_warning": true,
+  "exported_project_sha256": "810cf11e44b8a8ff323f2626d268c15212e0c789bd08e2a3275bc0ce199235c2",
+  "scope": "Review plate only. Support removal, unsupported extrusion starts, fit and strength remain separate checks."
+}

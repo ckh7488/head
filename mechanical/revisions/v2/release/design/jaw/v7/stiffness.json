@@ -1,0 +1,165 @@
+{
+  "torque_Nm": 0.1,
+  "radius_mm": 16.96,
+  "pin_deflection_limit_mm": 0.3392,
+  "load_peak_deg": 12.995635986328,
+  "load_force_N": 6.1925407424596814,
+  "line_of_action_moment_arm_mm": 16.148460568751936,
+  "young_modulus_MPa": 1410.0,
+  "mandrel_basis": "rigid Ø4 pins; the PETG link pin is measured at the bore centre",
+  "pin_deflection_mm": 1.4808534858351352,
+  "pin_deflection_percent_radius": 8.731447440065654,
+  "governing_pin_part": "JawBentPushrod",
+  "link_pin_deflection_mm": 1.4808534858351352,
+  "mesh_change_at_link_pin_mm": 0.0009801671076181684,
+  "passed": false,
+  "results": {
+    "coarse": {
+      "link": {
+        "mesh": "JawBentPushrod-coarse.msh",
+        "nodes": 7065,
+        "elements": 3520,
+        "pin_surface_nodes": [
+          72,
+          110
+        ],
+        "loaded_pin_displacement_mm": 1.5477202191750317,
+        "along_force_mm": 0.8907431017701397,
+        "maximum_rod_displacement_mm": 1.5568472603298267,
+        "maximum_at_xyz_mm": [
+          26.09876950221035,
+          40.55520797921157,
+          165.0719729025206
+        ],
+        "relative_linear_residual": 5.317739091919632e-09
+      },
+      "ID6UpperCrank": {
+        "pin_displacement_xyz_mm": [
+          -0.00116307191848518,
+          0.02993546672428266,
+          0.07604047262218394
+        ],
+        "pin_displacement_mm": 0.08172905469227763,
+        "nodes": 7318,
+        "elements": 3725,
+        "support_nodes": 332,
+        "pin_nodes": 234,
+        "relative_residual": 1.2217298954321823e-12
+      },
+      "TMJLowerCrank": {
+        "pin_displacement_xyz_mm": [
+          0.00459768071355658,
+          0.19073586314999988,
+          0.5065514873505162
+        ],
+        "pin_displacement_mm": 0.5412907882982487,
+        "nodes": 5745,
+        "elements": 2920,
+        "support_nodes": 223,
+        "pin_nodes": 230,
+        "relative_residual": 6.356120968027705e-12
+      },
+      "loaded_link_pin_displacement_mm": 1.5477202191750317,
+      "pin_displacement_limit_mm": 0.3392
+    },
+    "fine": {
+      "link": {
+        "mesh": "JawBentPushrod-fine.msh",
+        "nodes": 12225,
+        "elements": 6142,
+        "pin_surface_nodes": [
+          108,
+          150
+        ],
+        "loaded_pin_displacement_mm": 1.4818336529427534,
+        "along_force_mm": 0.892170475684944,
+        "maximum_rod_displacement_mm": 1.4907996488648287,
+        "maximum_at_xyz_mm": [
+          26.17154764308108,
+          40.85551682773489,
+          166.2268529874133
+        ],
+        "relative_linear_residual": 2.3694105036289937e-09
+      },
+      "ID6UpperCrank": {
+        "pin_displacement_xyz_mm": [
+          -0.001164178131397186,
+          0.029908627199246713,
+          0.07598833529094226
+        ],
+        "pin_displacement_mm": 0.08167073155025492,
+        "nodes": 15754,
+        "elements": 8761,
+        "support_nodes": 484,
+        "pin_nodes": 402,
+        "relative_residual": 3.6277186469909474e-12
+      },
+      "TMJLowerCrank": {
+        "pin_displacement_xyz_mm": [
+          0.004567167039311911,
+          0.1911919695499136,
+          0.5080280769291757
+        ],
+        "pin_displacement_mm": 0.5428330822485827,
+        "nodes": 12435,
+        "elements": 6917,
+        "support_nodes": 329,
+        "pin_nodes": 402,
+        "relative_residual": 2.9568944363183625e-11
+      },
+      "loaded_link_pin_displacement_mm": 1.4818336529427534,
+      "pin_displacement_limit_mm": 0.3392
+    },
+    "refined_link": {
+      "link": {
+        "mesh": "JawBentPushrod-refined.msh",
+        "nodes": 25442,
+        "elements": 13569,
+        "pin_surface_nodes": [
+          229,
+          240
+        ],
+        "loaded_pin_displacement_mm": 1.4808534858351352,
+        "along_force_mm": 0.8933321132687827,
+        "maximum_rod_displacement_mm": 1.4904279337564024,
+        "maximum_at_xyz_mm": [
+          26.16032219097356,
+          40.78212985244598,
+          166.0412033895915
+        ],
+        "relative_linear_residual": 1.516787270239703e-09,
+        "nominal_max_edge_mm": 1.06
+      },
+      "ID6UpperCrank": {
+        "pin_displacement_xyz_mm": [
+          -0.001164178131397186,
+          0.029908627199246713,
+          0.07598833529094226
+        ],
+        "pin_displacement_mm": 0.08167073155025492,
+        "nodes": 15754,
+        "elements": 8761,
+        "support_nodes": 484,
+        "pin_nodes": 402,
+        "relative_residual": 3.6277186469909474e-12
+      },
+      "TMJLowerCrank": {
+        "pin_displacement_xyz_mm": [
+          0.004567167039311911,
+          0.1911919695499136,
+          0.5080280769291757
+        ],
+        "pin_displacement_mm": 0.5428330822485827,
+        "nodes": 12435,
+        "elements": 6917,
+        "support_nodes": 329,
+        "pin_nodes": 402,
+        "relative_residual": 2.9568944363183625e-11
+      },
+      "loaded_link_pin_displacement_mm": 1.4808534858351352,
+      "pin_displacement_limit_mm": 0.3392
+    }
+  },
+  "source_manifest_sha256": "f429e0c396156d5bee5d6901268c93a6643c8491b043d7db21eb5a8a7f672727",
+  "coarse_to_fine_link_pin_difference_mm": 0.06588656623227829
+}

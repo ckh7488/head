@@ -1,0 +1,55 @@
+{
+  "parts": [
+    {
+      "source": "../../parts/IrisL.stl",
+      "sha256": "1f68d7b03f6414706120701127eca228ebe8dbce499a274113a343685f8dcd1c",
+      "rotation_xyz_deg": [
+        -90,
+        0,
+        0
+      ]
+    },
+    {
+      "source": "../../parts/IrisR.stl",
+      "sha256": "784c29fd0e4991c98a8ec9ea0179728108c5ff9633938d03951367102c76f216",
+      "rotation_xyz_deg": [
+        -90,
+        0,
+        0
+      ]
+    }
+  ],
+  "plates": [
+    {
+      "id": 1,
+      "seconds": 542.7123413085938,
+      "warning": "",
+      "objects": [
+        "IrisL.stl",
+        "IrisR.stl"
+      ],
+      "grams": 0.17489680647850037
+    }
+  ],
+  "printer": "Bambu Lab P2S 0.4 nozzle",
+  "material": [
+    "Bambu PETG HF @BBL P2S 0.4 nozzle"
+  ],
+  "layer_mm": 0.20000000298023224,
+  "profile": {
+    "wall_loops": "5",
+    "sparse_infill_density": "25%",
+    "support_type": "tree(auto)",
+    "enable_support": "1",
+    "support_on_build_plate_only": "0"
+  },
+  "project": "O02-irises.3mf",
+  "project_sha256": "7f31b67648d88403c80fa9ae6ce977426940151ab4d5e64be8c310476e245236",
+  "limit_seconds": 54000,
+  "support_review": null,
+  "stage7_names": [
+    "IrisL",
+    "IrisR"
+  ],
+  "verified_receipt": "archive:r5-v2-motion/base/print/full/O02-irises.json"
+}

@@ -1,0 +1,142 @@
+{
+  "parts": [
+    {
+      "source": "../../parts/GlobeYawArm_L.stl",
+      "sha256": "d46b5018d56fea5b8063b73dbe57115aed092ebc3e986b0bf4cbac74b353d0f3",
+      "rotation_xyz_deg": [
+        0,
+        0,
+        0
+      ],
+      "extents_mm": [
+        30.9943,
+        40.5068,
+        54.6071
+      ],
+      "placed_name": "GlobeYawArm_L.stl"
+    },
+    {
+      "source": "../../parts/GlobeYawArm_R.stl",
+      "sha256": "ff91a1a950ab5aab510799104fb8ea701eb2a1c04ff210172bca821e006513dd",
+      "rotation_xyz_deg": [
+        0,
+        0,
+        0
+      ],
+      "extents_mm": [
+        30.9943,
+        40.2883,
+        54.6071
+      ],
+      "placed_name": "GlobeYawArm_R.stl"
+    },
+    {
+      "source": "../../parts/YawTie.stl",
+      "sha256": "bdea78866b9ebf41cf55ddad99acc5b9881c5e578157c768750d47a23cb2b502",
+      "rotation_xyz_deg": [
+        90,
+        0,
+        0
+      ],
+      "extents_mm": [
+        90.55,
+        31.9466,
+        33.1271
+      ],
+      "placed_name": "YawTie.stl"
+    },
+    {
+      "source": "../../parts/ID1_Horn.stl",
+      "sha256": "210538c9c4fef91d17e4f7fa95774b0b54bde1874a63db5113fa4bd61ee3f118",
+      "rotation_xyz_deg": [
+        0,
+        0,
+        0
+      ],
+      "extents_mm": [
+        17.5961,
+        33.0391,
+        6.65
+      ],
+      "placed_name": "ID1_Horn.stl"
+    },
+    {
+      "source": "../../parts/ID2_Horn.stl",
+      "sha256": "ae447d87a78f589412db6aed04347f9caa59453ef028e7ca9745042acd66d9a4",
+      "rotation_xyz_deg": [
+        0,
+        -90,
+        0
+      ],
+      "extents_mm": [
+        23.025,
+        17.5984,
+        2.4
+      ],
+      "placed_name": "ID2_Horn.stl"
+    },
+    {
+      "source": "../../parts/ID2_MotorMount.stl",
+      "sha256": "def6e06abd4f7bef572bb992fcdcda43129eb78372b2ca487fcdde7694a364f3",
+      "rotation_xyz_deg": [
+        0,
+        90,
+        0
+      ],
+      "extents_mm": [
+        46.85,
+        33.1991,
+        3.0
+      ],
+      "placed_name": "ID2_MotorMount.stl"
+    },
+    {
+      "source": "../../parts/PitchLink.stl",
+      "sha256": "cecb56974640d87da285a77a6932a6c2383babdc7af602784a839a86bfbabc6c",
+      "rotation_xyz_deg": [
+        0,
+        -90,
+        0
+      ],
+      "extents_mm": [
+        18.777,
+        71.8623,
+        2.5
+      ],
+      "placed_name": "PitchLink.stl"
+    }
+  ],
+  "plates": [
+    {
+      "id": 1,
+      "seconds": 6262.34814453125,
+      "warning": "",
+      "objects": [
+        "GlobeYawArm_R.stl",
+        "GlobeYawArm_L.stl",
+        "YawTie.stl",
+        "ID2_MotorMount.stl",
+        "PitchLink.stl",
+        "ID1_Horn.stl",
+        "ID2_Horn.stl"
+      ],
+      "grams": 23.684120178222656
+    }
+  ],
+  "printer": "Bambu Lab P2S 0.4 nozzle",
+  "material": [
+    "Bambu PETG HF @BBL P2S 0.4 nozzle"
+  ],
+  "layer_mm": 0.20000000298023224,
+  "profile": {
+    "wall_loops": "5",
+    "sparse_infill_density": "25%",
+    "support_type": "tree(auto)",
+    "enable_support": "1",
+    "support_on_build_plate_only": "0"
+  },
+  "project": "P04-eye-drive.3mf",
+  "project_sha256": "6d9d53a61dad050805d09c81969fe3427d72ccc9efd415b29dcc258b34139c3a",
+  "limit_seconds": 54000,
+  "support_review": null
+}

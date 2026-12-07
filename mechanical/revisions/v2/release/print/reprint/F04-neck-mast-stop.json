@@ -1,0 +1,55 @@
+{
+  "parts": [
+    {
+      "source": "../../parts/Mast.stl",
+      "sha256": "b29a8780a405fc4cd30f134a26637e625de1ae81058ba8a087efa6da116d8aeb",
+      "rotation_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "source": "../../parts/StopFixed.stl",
+      "sha256": "8b4272da5d8325cf5244377374cd220a23dfd0a07e23c49c854b841f8f9d565f",
+      "rotation_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "plates": [
+    {
+      "id": 1,
+      "seconds": 21789.3828125,
+      "warning": "",
+      "objects": [
+        "Mast.stl",
+        "StopFixed.stl"
+      ],
+      "grams": 168.72193908691406
+    }
+  ],
+  "printer": "Bambu Lab P2S 0.4 nozzle",
+  "material": [
+    "Bambu PETG HF @BBL P2S 0.4 nozzle"
+  ],
+  "layer_mm": 0.20000000298023224,
+  "profile": {
+    "wall_loops": "5",
+    "sparse_infill_density": "25%",
+    "support_type": "tree(auto)",
+    "enable_support": "1",
+    "support_on_build_plate_only": "0"
+  },
+  "project": "F04-neck-mast-stop.3mf",
+  "project_sha256": "44e6564ad08bbe1f7b53588f3899c699d4075e0c42f234d9307e9a223097630a",
+  "limit_seconds": 54000,
+  "support_review": null,
+  "stage7_names": [
+    "Mast",
+    "StopFixed"
+  ],
+  "verified_receipt": "archive:r5-v2-motion/base/print/fixed/F04-neck-mast-stop.json"
+}

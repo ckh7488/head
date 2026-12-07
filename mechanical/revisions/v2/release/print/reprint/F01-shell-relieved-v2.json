@@ -1,0 +1,45 @@
+{
+  "parts": [
+    {
+      "source": "../../parts/CraniumBodyB-relieved-v2.stl",
+      "sha256": "80505b7fc55c33f8f716d16289a6ac1531bdb260734c8074cad94c91d033f51c",
+      "rotation_xyz_deg": [
+        -20.0,
+        10.0,
+        138.0
+      ]
+    }
+  ],
+  "plates": [
+    {
+      "id": 1,
+      "seconds": 52474.6640625,
+      "warning": "",
+      "objects": [
+        "R5-V2-review.stl"
+      ],
+      "grams": 297.96270751953125
+    }
+  ],
+  "printer": "Bambu Lab P2S 0.4 nozzle",
+  "material": [
+    "Bambu PETG HF @BBL P2S 0.4 nozzle"
+  ],
+  "layer_mm": 0.20000000298023224,
+  "profile": {
+    "wall_loops": "2",
+    "sparse_infill_density": "15%",
+    "support_type": "tree(auto)",
+    "enable_support": "1",
+    "support_on_build_plate_only": "0"
+  },
+  "project_omitted": "F01-shell-relieved-v2.3mf",
+  "project": null,
+  "project_sha256": "eab89fad08106f2ed544a05c537a4be3a8da85f1dae09ec38551b72e5499d588",
+  "limit_seconds": 54000,
+  "support_review": "Reused the approved 4-1 orientation and settings. New final mesh resliced.",
+  "stage7_names": [
+    "Cranium"
+  ],
+  "verified_receipt": "archive:r5-v2-motion/base/print/fixed/F01-shell-relieved-v2.json"
+}

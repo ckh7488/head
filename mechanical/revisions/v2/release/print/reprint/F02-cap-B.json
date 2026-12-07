@@ -1,0 +1,42 @@
+{
+  "parts": [
+    {
+      "source": "../../parts/CraniumCapB.stl",
+      "sha256": "7c3115953c78e1e662be52e1638193855e19cfbb9723fd47e156fcff299695de",
+      "rotation_xyz_deg": [
+        0,
+        0,
+        45
+      ]
+    }
+  ],
+  "plates": [
+    {
+      "id": 1,
+      "seconds": 35198.69140625,
+      "warning": "",
+      "objects": [],
+      "grams": 212.12734985351562
+    }
+  ],
+  "printer": "Bambu Lab P2S 0.4 nozzle",
+  "material": [
+    "Bambu PETG HF @BBL P2S 0.4 nozzle"
+  ],
+  "layer_mm": 0.20000000298023224,
+  "profile": {
+    "wall_loops": "2",
+    "sparse_infill_density": "15%",
+    "support_type": "tree(auto)",
+    "enable_support": "1",
+    "support_on_build_plate_only": "1"
+  },
+  "project": "F02-cap-B.3mf",
+  "project_sha256": "06bf5cf9a2cc61b01885a92f63461fbc58b1ff03676a6c7bd82b6ffbd92b2e99",
+  "limit_seconds": 54000,
+  "support_review": null,
+  "stage7_names": [
+    "CraniumCap"
+  ],
+  "verified_receipt": "archive:r5-v2-motion/base/print/fixed/F02-cap-B.json"
+}

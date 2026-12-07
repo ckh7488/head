@@ -1,0 +1,45 @@
+schema_version = 1
+continuous_fraction_of_stall = 0.2
+peak_fraction_of_stall = 0.5
+curve_basis = "Straight line between published stall/no-load endpoints for preliminary screening. Not a measured loaded ROBOTIS performance curve."
+curve_equation = "torque_Nm = stall_torque_Nm * max(0, 1 - abs(speed_rpm) / no_load_speed_rpm)"
+source_access_date_kst = "2026-12-04"
+
+[motors."XL330-M077-T"]
+ids = [1, 2, 3]
+voltage_V = 5.0
+mass_g = 18
+stall_torque_Nm = 0.215
+no_load_speed_rpm = 383
+no_load_speed_deg_s = 2298
+continuous_torque_limit_Nm = 0.043
+peak_torque_limit_Nm = 0.1075
+curve_speed_rpm = [0, 383]
+curve_torque_Nm = [0.215, 0]
+source = "https://emanual.robotis.com/docs/en/dxl/x/xl330-m077/#specifications"
+
+[motors."XL430-W250-T"]
+ids = [4, 5]
+voltage_V = 11.1
+mass_g = 57.2
+stall_torque_Nm = 1.4
+no_load_speed_rpm = 57
+no_load_speed_deg_s = 342
+continuous_torque_limit_Nm = 0.28
+peak_torque_limit_Nm = 0.7
+curve_speed_rpm = [0, 57]
+curve_torque_Nm = [1.4, 0]
+source = "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/#specifications"
+
+[motors."XL330-M288-T"]
+ids = [6]
+voltage_V = 5.0
+mass_g = 18
+stall_torque_Nm = 0.52
+no_load_speed_rpm = 103
+no_load_speed_deg_s = 618
+continuous_torque_limit_Nm = 0.104
+peak_torque_limit_Nm = 0.26
+curve_speed_rpm = [0, 103]
+curve_torque_Nm = [0.52, 0]
+source = "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/#specifications"

@@ -1,0 +1,46 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  --paper: #f5f7f7;
+  --ink: #17252a;
+  --muted: #4c6166;
+  --rule: #cddbdc;
+  --accent: #165859;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.6; }
+a { color: var(--accent); text-underline-offset: .22em; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.page { max-width: 1080px; padding: 36px 32px 64px; margin: 0 auto; }
+.page > section + section { margin-top: 54px; }
+.page-nav { display: flex; gap: 22px; margin-bottom: 24px; }
+.hero { display: grid; grid-template-columns: 1.14fr 1fr; gap: clamp(24px, 5vw, 72px); align-items: center; }
+.hero-image { width: 100%; height: auto; display: block; border: 1px solid var(--rule); border-radius: 20px; }
+.status { margin: 0 0 14px; color: var(--accent); font-weight: 700; }
+h1 { font-size: clamp(2.3rem, 5vw, 4rem); line-height: 1.1; letter-spacing: -.045em; margin: 0; }
+h2 { margin: 0 0 14px; font-size: 1.59rem; line-height: 1.25; letter-spacing: -.02em; }
+.lede { max-width: 32ch; color: var(--muted); font-size: 1.075rem; margin: 18px 0 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.button { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 15px; border: 1px solid var(--rule); border-radius: 8px; text-decoration: none; font-weight: 700; }
+.button:hover { background: #e9efef; }
+.button.primary { color: white; background: var(--accent); border-color: var(--accent); }
+.button.primary:hover { background: #104445; }
+.archive { border-top: 1px solid var(--rule); padding-top: 20px; }
+.archive a { display: inline-block; margin: 0 18px 10px 0; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px 20px; padding: 0; list-style: none; }
+.steps li { border-top: 2px solid var(--rule); padding-top: 9px; }
+.steps a { display: block; font-weight: 700; }
+.steps span { color: var(--muted); font-size: .92rem; }
+.clips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.clips figure { margin: 0; }
+.clips video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #1d272a; border-radius: 8px; }
+.clips figcaption { margin-bottom: 6px; font-weight: 700; }
+
+@media (max-width: 620px) {
+  .page { padding: 24px 18px 52px; }
+  .page > section + section { margin-top: 38px; }
+  .hero { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .clips { grid-template-columns: 1fr; }
+}
