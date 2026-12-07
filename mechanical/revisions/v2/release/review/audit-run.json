@@ -1,0 +1,67 @@
+{
+  "started": "2026-12-07T13:18:29.487278+09:00",
+  "jaw_done_file": "archive:r5-v2-motion/jaw/v7/DONE",
+  "jaw_done_sha256": "be62a1f37a52e285f00d45893041a73a9c03020836ae3dc81bc61afac1825a3e",
+  "jaw_cad_sha256": "f429e0c396156d5bee5d6901268c93a6643c8491b043d7db21eb5a8a7f672727",
+  "frame_sha256": "94262501b74ec9213133b2a7cf6acfee29bd2e3e40cd3284f446f9dd62504bfa",
+  "assembly_plan_sha256": "d5c640c4ffb272b171344575c2a327e9f3895864703dd7073cc8188ab856ffc2",
+  "cad_shards": 8,
+  "ended": "2026-12-07T13:21:12.251170+09:00",
+  "tasks": [
+    {
+      "name": "cad-00",
+      "exit_code": 0,
+      "log": "archive:r5-v2-motion/integration/stage7/cad-00.log"
+    },
+    {
+      "name": "cad-01",
+      "exit_code": 0,
+      "log": "archive:r5-v2-motion/integration/stage7/cad-01.log"
+    },
+    {
+      "name": "cad-02",
+      "exit_code": 0,
+      "log": "archive:r5-v2-motion/integration/stage7/cad-02.log"
+    },
+    {
+      "name": "cad-03",
+      "exit_code": 0,
+      "log": "archive:r5-v2-motion/integration/stage7/cad-03.log"
+    },
+    {
+      "name": "cad-04",
+      "exit_code": 0,
+      "log": "archive:r5-v2-motion/integration/stage7/cad-04.log"
+    },
+    {
+      "name": "cad-05",
+      "exit_code": 0,
+      "log": "archive:r5-v2-motion/integration/stage7/cad-05.log"
+    },
+    {
+      "name": "cad-06",
+      "exit_code": 0,
+      "log": "archive:r5-v2-motion/integration/stage7/cad-06.log"
+    },
+    {
+      "name": "cad-07",
+      "exit_code": 0,
+      "log": "archive:r5-v2-motion/integration/stage7/cad-07.log"
+    },
+    {
+      "name": "views",
+      "exit_code": 0,
+      "log": "archive:r5-v2-motion/integration/stage7/views.log"
+    },
+    {
+      "name": "assembly",
+      "exit_code": 0,
+      "log": "archive:r5-v2-motion/integration/stage7/assembly.log"
+    },
+    {
+      "name": "inventory",
+      "exit_code": 0,
+      "log": "archive:r5-v2-motion/integration/stage7/inventory.log"
+    }
+  ]
+}

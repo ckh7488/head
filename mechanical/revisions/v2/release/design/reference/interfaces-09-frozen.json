@@ -1,0 +1,568 @@
+{
+  "schema_version": 1,
+  "revision": "r5-v2-int-chassis-09",
+  "status": "assembly_review_on_hold",
+  "interface_freeze": {
+    "state": "frozen",
+    "round": 4,
+    "rule": "instruction-internal-robot.md section 6",
+    "change_condition": "verified assembly blocker",
+    "mechanical_scope": [
+      "coordinate_system",
+      "modules",
+      "shell_to_chassis",
+      "alignment_targets"
+    ],
+    "round_four_verification": "ROUND-4.md",
+    "final_pass": "4-1",
+    "round_four_one_verification": "ROUND-4-1.md"
+  },
+  "owner": "chassis",
+  "units": "mm",
+  "coordinate_system": {
+    "origin_assembly_xyz_mm": [
+      0,
+      -7.5,
+      110
+    ],
+    "pitch_axis": [
+      1,
+      0,
+      0
+    ],
+    "positive_x": "R5 right",
+    "positive_y": "rear",
+    "positive_z": "up",
+    "state": "neutral head and closed jaw",
+    "conversion": "local_xyz = assembly_xyz - origin_assembly_xyz_mm",
+    "coordinate_encoding": "fields ending in _mm below use the existing STL assembly frame unless marked local"
+  },
+  "visibility_reference": {
+    "status": "Z110 688 bearing exposure accepted by owner in round three",
+    "bearing_visibility_review": {
+      "user_accepted": true,
+      "round_two_after_orbital_wall_exposed_viewpoints_L_R": [
+        35,
+        34
+      ],
+      "basis": "trial-10/bearing-views.json"
+    },
+    "reference_scope": "Shell and map published when the mechanical interface was frozen",
+    "body": "../shell/work/round3-exposure/experimental-current/CraniumBodyB.stl",
+    "body_sha256": "52ed456c99a658c6c73ec9d879084d3cc7ef9616b0f9b1d00fea7a031c95319f",
+    "lid": "../shell/work/round3-exposure/experimental-current/CraniumCapB.stl",
+    "lid_sha256": "7c3115953c78e1e662be52e1638193855e19cfbb9723fd47e156fcff299695de",
+    "space_map": "../shell/work/round3-exposure/experimental-current/space-map.npz",
+    "space_map_sha256": "17cf04085694d10700fdb9657973a3b1106627056c052df5354e7067101f5b6c",
+    "pre_orbital_body": "../shell/work/r2/CraniumBodyB.stl",
+    "pre_orbital_body_sha256": "33c2070d52eafa8977ae13998e8c784065302379a0c37d89f4f118bf86344b54",
+    "pre_orbital_space_map": "../shell/work/r2/space-map.npz",
+    "pre_orbital_space_map_sha256": "da9d480ccdcf6451ee015a072d7fd2973af7b62df49dac40d58113637c940351",
+    "orbital_candidate_body": "../shell/work/orbit-wall-r2/candidate/CraniumBodyB.stl",
+    "orbital_candidate_body_sha256": "e34c8e7013285c569570a578a6854bad23d2e376f4ac1f3c82ad04ddd5b740e3",
+    "orbital_candidate_map": "../shell/work/orbit-wall-r2/candidate/space-map.npz",
+    "orbital_candidate_map_sha256": "bf35d803f7d3e785ffc62b9987d362b1d8ab179aa4c93bef97688da0893cb6e7",
+    "lid_split_z_mm": 160,
+    "shell_gap_floor_mm": 0.5
+  },
+  "modules": {
+    "neck": {
+      "round_two_decision": "Z110 retained; Z145 option deferred by owner",
+      "prior_stopper_review": {
+        "user_accepted_deg": 0.513,
+        "scope": "First-round configuration and its measured-mass linear estimate"
+      },
+      "current_stopper_review": {
+        "prescribed_test_torque_Nm": 0.1764,
+        "maximum_elastic_angle_deg": 0.4960753351204072,
+        "digital_model_pass": true
+      },
+      "round_three_stopper_acceptance": {
+        "user_accepted_deg": 0.564,
+        "scope": "Round-two linear estimate at twice the provisional model torque"
+      },
+      "blocks": [
+        {
+          "name": "mast_below_and_rear",
+          "min_xyz_mm": [
+            -32,
+            4,
+            -63
+          ],
+          "max_xyz_mm": [
+            24,
+            76,
+            120
+          ]
+        },
+        {
+          "name": "yoke_id5_c1_c2",
+          "min_xyz_mm": [
+            -67,
+            -28,
+            73
+          ],
+          "max_xyz_mm": [
+            67,
+            48,
+            131
+          ]
+        },
+        {
+          "name": "existing_rear_stop_zone",
+          "min_xyz_mm": [
+            -39,
+            45,
+            112
+          ],
+          "max_xyz_mm": [
+            -4,
+            75,
+            130
+          ]
+        }
+      ],
+      "install": "mast +Z from below; yoke/ID5 -Z through crown; C1/C2 on X axis",
+      "motion": {
+        "screened_operating_pitch_deg": [
+          -15,
+          4
+        ],
+        "positive_stop_contact_deg": 6,
+        "positive_software_design_margin_deg": 2,
+        "firmware_calibration": "verify on assembled hardware"
+      },
+      "attachment": {
+        "axes": [
+          {
+            "name": "C1",
+            "shaft_diameter_mm": 8,
+            "bearing": "688",
+            "bearing_center_xyz_mm": [
+              -51.5,
+              -7.5,
+              110
+            ]
+          },
+          {
+            "name": "C2",
+            "shaft_diameter_mm": 8,
+            "bearing": "688",
+            "bearing_center_xyz_mm": [
+              51.5,
+              -7.5,
+              110
+            ]
+          }
+        ],
+        "interface": "C1/C2 rotate in fixed-yoke 688 bearings; stock shaft cross-pins key the chassis",
+        "fastener": "existing diameter 3 x 12 cross-pins; pitch shaft hardware retained"
+      }
+    },
+    "eyes": {
+      "blocks": [
+        {
+          "name": "moving_globes_and_cradle",
+          "min_xyz_mm": [
+            -61,
+            -118,
+            100
+          ],
+          "max_xyz_mm": [
+            61,
+            -47,
+            143
+          ]
+        },
+        {
+          "name": "ID1",
+          "min_xyz_mm": [
+            -17,
+            -87,
+            148
+          ],
+          "max_xyz_mm": [
+            20,
+            -63,
+            181
+          ]
+        },
+        {
+          "name": "ID2_top_service_position",
+          "min_xyz_mm": [
+            15,
+            -36,
+            142
+          ],
+          "max_xyz_mm": [
+            58.7,
+            -2.9,
+            181
+          ]
+        }
+      ],
+      "service_blocks": [
+        {
+          "name": "ID2 vertical extraction reservation",
+          "min_xyz_mm": [
+            15,
+            -36,
+            142
+          ],
+          "max_xyz_mm": [
+            58.7,
+            -2.9,
+            241
+          ],
+          "clearance_case": "crown removed, +60 mm ID2 travel; union of starting and terminating envelopes"
+        }
+      ],
+      "install": "-Z through crown; ID2 service +Z",
+      "attachment": {
+        "status": "proposal",
+        "face": "+Z",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "fastener": "M3 ISO 4762, through hole 3.6 mm and captured hex nut",
+        "points_xyz_mm": [
+          [
+            -30,
+            -54,
+            150
+          ],
+          [
+            30,
+            -54,
+            150
+          ]
+        ],
+        "why_changed": "Z140 pad and camera branches intersected the reconstructed CT inner temple. Lift the two chassis feet 10 mm. Keep eye centers and insertion direction."
+      }
+    },
+    "eyelids": {
+      "blocks": [
+        {
+          "name": "lids_and_links",
+          "min_xyz_mm": [
+            -68,
+            -116,
+            104
+          ],
+          "max_xyz_mm": [
+            68,
+            -39,
+            152
+          ]
+        },
+        {
+          "name": "C3_and_three_cranks",
+          "min_xyz_mm": [
+            -60,
+            -54,
+            139
+          ],
+          "max_xyz_mm": [
+            60,
+            -26,
+            169
+          ]
+        },
+        {
+          "name": "ID3_XL330_M077",
+          "min_xyz_mm": [
+            -30,
+            -42,
+            158
+          ],
+          "max_xyz_mm": [
+            4,
+            -18,
+            197
+          ]
+        }
+      ],
+      "c3_crank_x_mm": [
+        -53.9,
+        10.2,
+        54.15
+      ],
+      "install": "-Z through crown, optionally with eyes",
+      "attachment": {
+        "status": "proposal",
+        "face": "+Z",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "fastener": "M3 ISO 4762, through hole 3.6 mm and captured hex nut",
+        "points_xyz_mm": [
+          [
+            -44,
+            -22,
+            142
+          ],
+          [
+            60,
+            -22,
+            142
+          ]
+        ],
+        "why_changed": "Eye owner round-two request. The right-hand shaft now has 6.888 mm nominal spacing to the ID2 service screw."
+      }
+    },
+    "jaw": {
+      "blocks": [
+        {
+          "name": "mounts_and_hinge_window",
+          "min_xyz_mm": [
+            -69,
+            -33,
+            47
+          ],
+          "max_xyz_mm": [
+            65,
+            34,
+            158
+          ]
+        },
+        {
+          "name": "ID6_and_drive",
+          "min_xyz_mm": [
+            -42,
+            -36,
+            26
+          ],
+          "max_xyz_mm": [
+            -5,
+            -8,
+            83
+          ]
+        }
+      ],
+      "install": "Jaw-stay seating is checked separately from the insertion path. Fasten the stays before lowering the motor bridge.",
+      "attachment": {
+        "status": "separate jaw stay mounts",
+        "face": "+Z",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "fastener": "M3 ISO 4762, through hole 3.6 mm and captured hex nut",
+        "points_xyz_mm": [
+          [
+            -43,
+            27,
+            144
+          ],
+          [
+            43,
+            27,
+            144
+          ]
+        ],
+        "why_changed": "The revised upper-stay route moves inboard to clear the temporal shell restoration.",
+        "verification": "round4-1/jaw-mount-separate-review.json"
+      },
+      "motor_bridge_attachment": {
+        "status": "independent of the jaw stays",
+        "face": "+Z",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "fastener": "M3 ISO 4762, through hole 3.6 mm and original captured hex nut",
+        "points_xyz_mm": [
+          [
+            -46,
+            17,
+            151.5
+          ],
+          [
+            46,
+            17,
+            151.5
+          ]
+        ],
+        "chassis_post_diameter_mm": 9.6,
+        "installation": "Fasten the jaw stays before the motor bridge.",
+        "verification": "round4-1/bridge-and-stay-seats.json"
+      }
+    },
+    "camera": {
+      "blocks": [
+        {
+          "name": "U20CAM_lens_pcb_and_plug",
+          "min_xyz_mm": [
+            -20,
+            -103,
+            73
+          ],
+          "max_xyz_mm": [
+            20,
+            -61,
+            113
+          ]
+        }
+      ],
+      "install": "crown service blocked by the left frame pad and the mounted eye mechanism along the tested paths",
+      "attachment": {
+        "status": "both M3 passages and screw withdrawal verified; rigid camera extraction still blocked",
+        "face": "+Z",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "fastener": "M3 ISO 4762 to chassis; retain stock M2 board screws on carrier",
+        "points_xyz_mm": [
+          [
+            -12,
+            -62,
+            117
+          ],
+          [
+            12,
+            -62,
+            117
+          ]
+        ],
+        "module_keepout_above_seats_xyz_mm": [
+          [
+            -18.65,
+            -90,
+            117
+          ],
+          [
+            18.65,
+            -56.6,
+            126
+          ]
+        ],
+        "round_two_carrier_gusset_obstruction_z_mm": [
+          115.592,
+          116.9
+        ],
+        "round_three_carrier_bore_diameter_mm": 3.6,
+        "round_three_carrier_bore_min_z_mm": 115.2,
+        "round_three_carrier_shank_overlap_mm3": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "shell_to_chassis": {
+    "status": "positive mesh union and static mating checked for the referenced body",
+    "fastener": "3 x ISO 4762 M3 x 10 from crown with M3 flat washers; 6 mm chassis tab; blind 4.15 x 4.5 mm insert pilot in each boss",
+    "boss_seats_xyz_mm": [
+      [
+        -73.7,
+        18.5,
+        145
+      ],
+      [
+        73.7,
+        18.5,
+        145
+      ],
+      [
+        0,
+        104,
+        145
+      ]
+    ],
+    "alignment_pins": {
+      "diameter_mm": 3,
+      "straight_engagement_mm": 1.65,
+      "total_height_including_lead_mm": 2.15,
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "centers_xyz_mm": [
+        [
+          -73.7,
+          28.5,
+          145
+        ],
+        [
+          73.7,
+          28.5,
+          145
+        ]
+      ],
+      "fit": "pilot 3.3 mm left; 3.3 Y x 4.2 X mm relief right; two integral shell locator pins"
+    },
+    "force_path": [
+      "outer shell",
+      "3 blind bosses",
+      "chassis",
+      "C1/C2 and 688",
+      "yoke"
+    ]
+  },
+  "alignment_targets": {
+    "eye_diameter_mm": 31,
+    "eye_left_center_xyz_mm": [
+      -42,
+      -99,
+      119
+    ],
+    "eye_right_center_xyz_mm": [
+      42,
+      -99,
+      119
+    ],
+    "eye_orbit_center_max_offset_mm": 1,
+    "camera_lens_front_xyz_mm": [
+      0,
+      -101,
+      93
+    ],
+    "camera_optical_axis": [
+      0,
+      -1,
+      0
+    ]
+  },
+  "assembly_candidates": {
+    "frame": "round4-1/separate-jaw-and-bridge/Chassis.stl",
+    "frame_sha256": "05c86aab7cbf0d893528f6d57b9b4fd7115612a0bfeb7c506c9339954641b9ad",
+    "mast": "trial-13/Mast.stl",
+    "stop": "trial-13/StopFixed.stl",
+    "bosses": [
+      "trial-13/BossLeft.stl",
+      "trial-13/BossRight.stl",
+      "trial-13/BossRear.stl"
+    ],
+    "bossed_body_preview": "../shell/work/round3-exposure/experimental-current/CraniumBodyB-with-bosses-review.stl",
+    "visibility_result": "trial-10/space-check-orbital.json",
+    "pre_orbital_visibility_result": "trial-10/space-check-prior.json",
+    "neck_bearing_views": "trial-10/bearing-views.json",
+    "module_contact_result": "trial-13/module-contact-check.json",
+    "original_cradle_contact_result": "trial-10/module-contact-check-prior-eyes.json",
+    "assembly_fit_result": "trial-13/round3-mounts.json",
+    "crown_entry_result": "round4-1/separate-jaw-and-bridge/round3-entry.json",
+    "crown_entry_with_split_A": "round4-1/A-drop-separate-pre4-1-shell.json",
+    "stopper_elastic_review": "trial-10/stop-strength.json",
+    "shell_press_review": "trial-13/shell-press.json",
+    "neck_torque_review": "trial-10/neck-torque.json",
+    "paired_camera_carrier": "trial-13/camera/owner/CameraCarrier.stl",
+    "paired_camera_carrier_sha256": "599e29f82011ef94f7b8da9d712ad297f0be96d43dd8d2e888f064706a53b9d6",
+    "paired_camera_build_review": "trial-13/camera/owner/camera-build.json",
+    "camera_fastener_withdrawal": "trial-13/camera/screw-removal-route.json",
+    "camera_service_corridor_review": "trial-16/camera-bore-wall-witness.json"
+  },
+  "notes": [
+    "Round 4-1 imports the jaw owner seat request into the fixed assembly frame while retaining the round-four source receipts.",
+    "Record fit checks against later shell publications in the round-four verification report. Use interface-request.md for a verified assembly blocker that requires changing the frozen contract.",
+    "The trial-10 visibility and stopper receipts record the owner's accepted cases. The round-three assembly receipts retain their original input hashes."
+  ]
+}

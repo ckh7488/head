@@ -1,0 +1,55 @@
+{
+  "parts": [
+    {
+      "source": "../../parts/PupilL.stl",
+      "sha256": "09adfddede8149f428f186ef066f440b2dae89da866abb6ac36e3a61cf63cc2f",
+      "rotation_xyz_deg": [
+        -90,
+        0,
+        0
+      ]
+    },
+    {
+      "source": "../../parts/PupilR.stl",
+      "sha256": "8c6aaf05fb241242cbda2edc6a4fcce31d4cb566402296be314f3c21492e1a8e",
+      "rotation_xyz_deg": [
+        -90,
+        0,
+        0
+      ]
+    }
+  ],
+  "plates": [
+    {
+      "id": 1,
+      "seconds": 466.5809631347656,
+      "warning": "",
+      "objects": [
+        "PupilL.stl",
+        "PupilR.stl"
+      ],
+      "grams": 0.05051670968532562
+    }
+  ],
+  "printer": "Bambu Lab P2S 0.4 nozzle",
+  "material": [
+    "Bambu PETG HF @BBL P2S 0.4 nozzle"
+  ],
+  "layer_mm": 0.20000000298023224,
+  "profile": {
+    "wall_loops": "5",
+    "sparse_infill_density": "25%",
+    "support_type": "tree(auto)",
+    "enable_support": "1",
+    "support_on_build_plate_only": "0"
+  },
+  "project": "O03-pupils.3mf",
+  "project_sha256": "244189f0013dc65c2f887df017ca15e645a7ec5f6019cc69d409c0d882acb541",
+  "limit_seconds": 54000,
+  "support_review": null,
+  "stage7_names": [
+    "PupilL",
+    "PupilR"
+  ],
+  "verified_receipt": "archive:r5-v2-motion/base/print/full/O03-pupils.json"
+}

@@ -1,0 +1,206 @@
+[
+  {
+    "id": "eyes_pitch_guide_l_1",
+    "part": "PitchGuide_L",
+    "center_xyz_mm": [
+      -29.299949838221075,
+      -70.69532510378482,
+      149.51436157845328
+    ],
+    "into_chassis_xyz": [
+      -1.0,
+      -0.0,
+      -0.0
+    ],
+    "bore_diameter_mm": 2.15,
+    "depth_mm": 3.3,
+    "fit": "M2, outward-facing seat; the rail engages the shoe from its inboard staging position"
+  },
+  {
+    "id": "eyes_pitch_guide_l_2",
+    "part": "PitchGuide_L",
+    "center_xyz_mm": [
+      -29.299949838221075,
+      -99.47719406267527,
+      160.96796569214743
+    ],
+    "into_chassis_xyz": [
+      -1.0,
+      -0.0,
+      -0.0
+    ],
+    "bore_diameter_mm": 2.15,
+    "depth_mm": 3.3,
+    "fit": "M2, outward-facing seat; the rail engages the shoe from its inboard staging position"
+  },
+  {
+    "id": "eyes_pitch_guide_r_1",
+    "part": "PitchGuide_R",
+    "center_xyz_mm": [
+      29.299949838221075,
+      -70.69532510378482,
+      149.51436157845328
+    ],
+    "into_chassis_xyz": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "bore_diameter_mm": 2.15,
+    "depth_mm": 3.3,
+    "fit": "M2, outward-facing seat; the rail engages the shoe from its inboard staging position"
+  },
+  {
+    "id": "eyes_pitch_guide_r_2",
+    "part": "PitchGuide_R",
+    "center_xyz_mm": [
+      29.299949838221075,
+      -99.47719406267527,
+      160.96796569214743
+    ],
+    "into_chassis_xyz": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "bore_diameter_mm": 2.15,
+    "depth_mm": 3.3,
+    "fit": "M2, outward-facing seat; the rail engages the shoe from its inboard staging position"
+  },
+  {
+    "id": "eyes_lid_axis_l",
+    "part": "LidPinSeat_L",
+    "center_xyz_mm": [
+      -13.602390335742383,
+      -90.8,
+      114.7
+    ],
+    "into_chassis_xyz": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "bore_diameter_mm": 2.15,
+    "depth_mm": 6.0,
+    "fit": "M2, Ø2 × 8 mm axial pin seat; end float on assembly"
+  },
+  {
+    "id": "eyes_mr104seat_l_mount",
+    "part": "MR104Seat_L",
+    "center_xyz_mm": [
+      -31.6,
+      -31.516885303892195,
+      144.36399914398788
+    ],
+    "into_chassis_xyz": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "bore_diameter_mm": 2.15,
+    "depth_mm": 6.0,
+    "fit": "M2, MR104 Ø4 × Ø10 × 4 mm; Ø10.15 × 4.25 pocket, 1.85 mm axial lip"
+  },
+  {
+    "id": "eyes_lid_axis_r",
+    "part": "LidPinSeat_R",
+    "center_xyz_mm": [
+      14.295321700153872,
+      -90.8,
+      114.7
+    ],
+    "into_chassis_xyz": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "bore_diameter_mm": 2.15,
+    "depth_mm": 6.0,
+    "fit": "M2, Ø2 × 8 mm axial pin seat; end float on assembly"
+  },
+  {
+    "id": "eyes_mr104seat_r_mount",
+    "part": "MR104Seat_R",
+    "center_xyz_mm": [
+      17.0,
+      -31.516885303892195,
+      144.36399914398788
+    ],
+    "into_chassis_xyz": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "bore_diameter_mm": 2.15,
+    "depth_mm": 6.0,
+    "fit": "M2, MR104 Ø4 × Ø10 × 4 mm; Ø10.15 × 4.25 pocket, 1.85 mm axial lip"
+  },
+  {
+    "id": "eyes_id2_mount_1",
+    "part": "ID2_MotorMount",
+    "center_xyz_mm": [
+      20.474807551130652,
+      -8.397544216364619,
+      155.18737890571356
+    ],
+    "into_chassis_xyz": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "bore_diameter_mm": 2.15,
+    "depth_mm": 6.0,
+    "fit": "M2, flat shoulder"
+  },
+  {
+    "id": "eyes_id2_mount_2",
+    "part": "ID2_MotorMount",
+    "center_xyz_mm": [
+      20.474807551130652,
+      -22.64754421636462,
+      147.18737890571356
+    ],
+    "into_chassis_xyz": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "bore_diameter_mm": 2.15,
+    "depth_mm": 6.0,
+    "fit": "M2, flat shoulder"
+  },
+  {
+    "id": "eyes_id3_mount_1",
+    "part": "ID3_MotorMount",
+    "center_xyz_mm": [
+      -8.781423695385456,
+      -49.912699710577726,
+      198.45505467336625
+    ],
+    "into_chassis_xyz": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "bore_diameter_mm": 2.15,
+    "depth_mm": 6.0,
+    "fit": "M2, flat shoulder"
+  },
+  {
+    "id": "eyes_id3_mount_2",
+    "part": "ID3_MotorMount",
+    "center_xyz_mm": [
+      -8.781423695385456,
+      -49.912699710577726,
+      164.45505467336625
+    ],
+    "into_chassis_xyz": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "bore_diameter_mm": 2.15,
+    "depth_mm": 6.0,
+    "fit": "M2, flat shoulder"
+  }
+]

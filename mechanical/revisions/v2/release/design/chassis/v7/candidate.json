@@ -1,0 +1,202 @@
+{
+  "source": "archive:r5-v2-motion/chassis/v6/Chassis.stl",
+  "source_sha256": "f93071aade147df5ccac565e97502538edd388ac2053e2f8d2e485b15f2bc74a",
+  "normal": [
+    0.984807753012208,
+    0.17364817766693033,
+    0.0
+  ],
+  "angle_deg": 10,
+  "offset_mm": 25,
+  "split_gap_mm": 0.5,
+  "seam": [
+    {
+      "bounds_u_z_mm": [
+        [
+          -34.98037706301639,
+          127.51002470031324
+        ],
+        [
+          -13.495816035739374,
+          140.60512114840674
+        ]
+      ],
+      "center_xyz_mm": [
+        28.829095121219783,
+        -19.528660958412527,
+        134.05757292436
+      ],
+      "shared_section_mm2": 72.50079963346144
+    }
+  ],
+  "pieces": {
+    "FrameA": {
+      "stl": "../../../parts/FrameA.stl",
+      "stl_sha256": "75ca398ded1f0436d06eaeb8771cdfba95453729f1d3ad53405096eacbdcec63",
+      "volume_mm3": 25182.49735693661,
+      "triangles": 137934,
+      "point_separation_mm": 0.0,
+      "separated_vertices": 0,
+      "simplification_mm": 0.001,
+      "bounds_xyz_mm": [
+        [
+          -78.49748229980469,
+          -103.5516586303711,
+          69.53063201904297
+        ],
+        [
+          35.828338623046875,
+          108.79936981201172,
+          202.53005981445312
+        ]
+      ],
+      "solid_count": 1
+    },
+    "FrameB": {
+      "stl": "../../../parts/FrameB.stl",
+      "stl_sha256": "43a88ca4d18db1601757db86e7f2316689a1d6bb34b366680da7cf4ca9d2cd04",
+      "volume_mm3": 5837.081682150673,
+      "triangles": 27744,
+      "point_separation_mm": 0.0,
+      "separated_vertices": 0,
+      "simplification_mm": 0.001,
+      "bounds_xyz_mm": [
+        [
+          20.844562530517578,
+          -33.700599670410156,
+          64.024658203125
+        ],
+        [
+          78.80000305175781,
+          33.59933090209961,
+          152.8000030517578
+        ]
+      ],
+      "solid_count": 1
+    }
+  },
+  "join": {
+    "lower_piece": "FrameB",
+    "upper_piece": "FrameA",
+    "m3_axis_xyz": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "m3_bore_mm": 3.8,
+    "bolt_length_mm": 12.0,
+    "head_access_diameter_mm": 6.24,
+    "nut_lead_in_af_mm": 6.25,
+    "nut_recess_af_mm": 5.85,
+    "nut_recess_depth_mm": 2.65,
+    "centres_xyz_mm": [
+      [
+        29.378339886845378,
+        -27.250599198740073,
+        134.85757292436
+      ],
+      [
+        27.294561754842217,
+        -15.432906162593579,
+        134.85757292436
+      ]
+    ],
+    "joint_overlap_with_parent_mm3": [
+      161.99231359321357,
+      151.3689390796244
+    ],
+    "point_probe_bound_mm": 2.207660675048828,
+    "conservative_box_cover_mm": 1.0,
+    "hardware": {
+      "ChassisM3Screw1": {
+        "stl": "../../reference/stock/ChassisM3Screw1.stl",
+        "stl_sha256": "b7adaa2ca2e3cd5c26899b7ad91128d3d4d42d3dad1b2c8244b017d16ad19323",
+        "volume_mm3": 155.84716732550632,
+        "triangles": 508,
+        "point_separation_mm": 0.0,
+        "separated_vertices": 0,
+        "simplification_mm": 0.001,
+        "bounds_xyz_mm": [
+          [
+            26.628339767456055,
+            -30.000598907470703,
+            126.95757293701172
+          ],
+          [
+            32.12834167480469,
+            -24.500598907470703,
+            141.9575653076172
+          ]
+        ],
+        "solid_count": 1
+      },
+      "ChassisM3Nut1": {
+        "stl": "../../reference/stock/ChassisM3Nut1.stl",
+        "stl_sha256": "1fe27dd4332d5f7e29c95b6c5521767015b9f5ec6a02bed647c0618beed7db44",
+        "volume_mm3": 47.13731889765313,
+        "triangles": 280,
+        "point_separation_mm": 0.0,
+        "separated_vertices": 0,
+        "simplification_mm": 0.001,
+        "bounds_xyz_mm": [
+          [
+            26.202913284301758,
+            -30.000598907470703,
+            129.90757751464844
+          ],
+          [
+            32.553768157958984,
+            -24.500598907470703,
+            132.40757751464844
+          ]
+        ],
+        "solid_count": 1
+      },
+      "ChassisM3Screw2": {
+        "stl": "../../reference/stock/ChassisM3Screw2.stl",
+        "stl_sha256": "a4b8ad5c2c844f8d6c9ee7651397e7d5802d244ff39e729af8086ff63b37e32f",
+        "volume_mm3": 155.8472075467695,
+        "triangles": 508,
+        "point_separation_mm": 0.0,
+        "separated_vertices": 0,
+        "simplification_mm": 0.001,
+        "bounds_xyz_mm": [
+          [
+            24.5445613861084,
+            -18.182907104492188,
+            126.95757293701172
+          ],
+          [
+            30.0445613861084,
+            -12.682906150817871,
+            141.9575653076172
+          ]
+        ],
+        "solid_count": 1
+      },
+      "ChassisM3Nut2": {
+        "stl": "../../reference/stock/ChassisM3Nut2.stl",
+        "stl_sha256": "5dca4289df363ff35a2a7756230ec08fbe47b6fb99b86b41dc787d7b18e18e0c",
+        "volume_mm3": 47.13731585068217,
+        "triangles": 280,
+        "point_separation_mm": 0.0,
+        "separated_vertices": 0,
+        "simplification_mm": 0.001,
+        "bounds_xyz_mm": [
+          [
+            24.1191349029541,
+            -18.182907104492188,
+            129.90757751464844
+          ],
+          [
+            30.469987869262695,
+            -12.682906150817871,
+            132.40757751464844
+          ]
+        ],
+        "solid_count": 1
+      }
+    }
+  },
+  "split_source_receipt": "archive:r5-v2-motion/chassis/v7/.work/splits/lr-shaft-wing/candidate.json"
+}

@@ -1,0 +1,519 @@
+{
+  "revision": 3,
+  "rule": "instruction-motion-first.md §10-1",
+  "coordinate_system": "registered round 4-1, millimeters; +X right, +Y rear, +Z up; arrays [x,y,z]",
+  "domain": "Rectangular 2 mm center grid within frozen cranium/crown XY bounds and from the registered TopDeck upper surface to the highest crown vertex.",
+  "domain_xyz_bounds_mm": [
+    [
+      -90.96320343017578,
+      -133.6154327392578,
+      -55.80000305175781
+    ],
+    [
+      88.06073760986328,
+      133.04295349121094,
+      245.82534790039062
+    ]
+  ],
+  "origin_xyz_mm": [
+    -89.0,
+    -132.0,
+    -55.0
+  ],
+  "voxel_centers_shape_xyz": [
+    89,
+    133,
+    151
+  ],
+  "pitch_mm": 2.0,
+  "top_deck": {
+    "upper_z_mm": -55.80000305175781,
+    "path": "archive:r5-v2-shell-20261203/integration/shell-and-eye-layout/cad/TopDeck.stl",
+    "sha256": "dddd8542f7671da5a794d903d1f69e4ad57b3a1bbdb7f58a869a588d66cbe066",
+    "assembly_translation_mm": [
+      -4.0,
+      -34.0,
+      35.0
+    ]
+  },
+  "shell_gap_floor_mm": 0.5,
+  "shell_gap_target_mm": 1.5,
+  "minimum_allowed_closed_cell_clearance_mm": 0.5,
+  "shell_measurement": "The signed STL field uses winding-number solid classification and exact nearest surface distances. Threshold cells use an exact triangle-to-closed-box distance calculation near the threshold. Distances at or above 1.5 mm are stored as 1.5 in shell_cell_clearance_mm.",
+  "tight_rule": "Allowed with 0.5 mm <= shell_cell_clearance_mm < 1.5 mm.",
+  "allowed_volume_cm3": 2834.856,
+  "counts": {
+    "allowed": 354357,
+    "paint_black": 26852,
+    "tight": 12780,
+    "owner_orbit": 9308,
+    "owner_jaw": 34633,
+    "domain": 1787387,
+    "geometrically_eligible": 1474654,
+    "shell_gap": 131135,
+    "neck_swept": 176107,
+    "fixed_occupied": 6014,
+    "direct_view": 1120297,
+    "forbidden": 1433030,
+    "below_original_cranium": 26033
+  },
+  "forbidden_masks": [
+    "shell_gap_exclusion",
+    "neck_swept",
+    "fixed_occupied",
+    "direct_view_exclusion"
+  ],
+  "layers": {
+    "allowed": 1,
+    "paint_black": 2,
+    "tight": 4,
+    "owner_orbit": 8,
+    "owner_jaw": 16
+  },
+  "owner_values": {
+    "orbit": 1,
+    "jaw": 2
+  },
+  "owner_regions": {
+    "orbit": {
+      "orbit_left": {
+        "rim_origin_mm": [
+          -42.0,
+          -97.0,
+          120.0
+        ],
+        "inner_depth_mm": 28.0
+      },
+      "orbit_right": {
+        "rim_origin_mm": [
+          42.0,
+          -97.0,
+          120.0
+        ],
+        "inner_depth_mm": 28.0
+      }
+    },
+    "jaw": {
+      "cross_section_method": "Plan hulls of physical neutral mandible meshes at each Z.",
+      "cross_section_count": 67,
+      "ramus_min_max_z_mm": [
+        -42.91236114501953,
+        92.11272430419922
+      ],
+      "subcranial_x_mm": [
+        -43.89107276303533,
+        39.90097523912303
+      ],
+      "subcranial_y_mm": [
+        -33,
+        34
+      ],
+      "ramus_floor_z_mm": -10.273482322692871,
+      "upper_reference_z_mm": 110.0
+    }
+  },
+  "owner_rule": "Owner is a bitmask. Orbit uses the inner orbit-rim projection. Jaw uses the frozen neutral mandible section hull between the rami and the subcranial volume between hinge centers.",
+  "compatibility_fields": {
+    "ct_envelope": "Alias of domain for existing readers."
+  },
+  "paint_rule": "paint_black marks visible allowed cells on natural sightlines. CT class-A and direct outdoor views are excluded by direct_view_exclusion. The opening's owner can omit paint for its own opening.",
+  "opening_flags": {
+    "orbit": 2,
+    "under_arch": 4,
+    "nose": 8,
+    "teeth": 16,
+    "original_ct_background_in_named_cavity": 32
+  },
+  "apertures": [
+    "orbit_left",
+    "teeth_left",
+    "orbit_right",
+    "teeth_right",
+    "nose",
+    "teeth_center",
+    "under_arch_left",
+    "under_arch_right"
+  ],
+  "view_count": 3096,
+  "occluder_pose_count": 1,
+  "occluder_pose": "Frozen installed neutral, closed crown.",
+  "visibility_method": "Sample exhibition rays to eligible cell centers. A natural sightline crosses a registered rim in front of the cell, with original CT background or a deep CT hit. Original CT background also qualifies a ray from a measured orbit or jaw cavity; this accommodates the nonplanar natural window around the mandible. Any other unblocked ray excludes its cell.",
+  "occluders": {
+    "Cranium": {
+      "path": "archive:r5-v2-int/shell/CraniumBodyB.stl",
+      "sha256": "18ec0380d28699e972ce1e8ac038f89bf5befff8616514a3f1562ea10c28c479"
+    },
+    "CraniumCap": {
+      "path": "../../parts/CraniumCapB.stl",
+      "sha256": "7c3115953c78e1e662be52e1638193855e19cfbb9723fd47e156fcff299695de"
+    },
+    "Mandible": {
+      "path": "../../parts/MandibleMountedCandidate.stl",
+      "sha256": "22c1057e7e436715b6b371c762e72c7ebd7364ee7924409bcb0e1b1e93fcf22e"
+    },
+    "LidL": {
+      "path": "../scenes-v3/meshes/LidL.stl",
+      "sha256": "3aa34b1a5b1a19ea20ad5136014761aa1d5a3d9293432550a9f56963fc6544db"
+    },
+    "LidR": {
+      "path": "../scenes-v3/meshes/LidR.stl",
+      "sha256": "557d36dc277a11c15ea2f2584970ed5cd42e50c15c282b7e2376249470f98254"
+    },
+    "GlobeL": {
+      "path": "../scenes-v3/meshes/GlobeL.stl",
+      "sha256": "196bb3b244136cbdc54b8eb018296623b10a7101aa3069ad4a33b65ea0ab1152"
+    },
+    "GlobeR": {
+      "path": "../scenes-v3/meshes/GlobeR.stl",
+      "sha256": "65f3d63048e2087e49cd5f99f6235fc7ed4c80da8928b3dcbd2df67a7986fe02"
+    },
+    "IrisL": {
+      "path": "../../parts/IrisL.stl",
+      "sha256": "1f68d7b03f6414706120701127eca228ebe8dbce499a274113a343685f8dcd1c"
+    },
+    "IrisR": {
+      "path": "../../parts/IrisR.stl",
+      "sha256": "784c29fd0e4991c98a8ec9ea0179728108c5ff9633938d03951367102c76f216"
+    },
+    "PupilL": {
+      "path": "../../parts/PupilL.stl",
+      "sha256": "09adfddede8149f428f186ef066f440b2dae89da866abb6ac36e3a61cf63cc2f"
+    },
+    "PupilR": {
+      "path": "../../parts/PupilR.stl",
+      "sha256": "8c6aaf05fb241242cbda2edc6a4fcce31d4cb566402296be314f3c21492e1a8e"
+    }
+  },
+  "original_ct": {
+    "path": "archive:r5-v2/build/v2-layout/final-verified/cad/Cranium.stl",
+    "sha256": "443887f0d91abcc3e15d9f462d60043984cfb95e8ccb934ae8d475c74a682eb1"
+  },
+  "frozen_shell": {
+    "Cranium": {
+      "path": "archive:r5-v2-int/shell/CraniumBodyB.stl",
+      "sha256": "18ec0380d28699e972ce1e8ac038f89bf5befff8616514a3f1562ea10c28c479"
+    },
+    "CraniumCap": {
+      "path": "../../parts/CraniumCapB.stl",
+      "sha256": "7c3115953c78e1e662be52e1638193855e19cfbb9723fd47e156fcff299695de"
+    }
+  },
+  "previous_map": {
+    "path": "archive:r5-v2-motion/spec/v2/space-map.npz",
+    "sha256": "c61f3040c088aa661497202177972f947ed3fd8d7a293b17a1d1368a4cd63225"
+  },
+  "neck_design_envelope_deg": {
+    "pitch": [
+      -17.0,
+      6.5
+    ],
+    "yaw": [
+      -62.0,
+      62.0
+    ]
+  },
+  "neck_positive_physical_stop_deg": 6.0,
+  "neck_sweeps": {
+    "Base": {
+      "motion": "base",
+      "samples": 3024,
+      "pad_mm": 5.2006844866885595,
+      "envelope_fallback": false,
+      "voxel_count": 37368
+    },
+    "BearingSeat": {
+      "motion": "base",
+      "samples": 3024,
+      "pad_mm": 4.404429561237081,
+      "envelope_fallback": false,
+      "voxel_count": 11986
+    },
+    "YawBearing6816": {
+      "motion": "base",
+      "samples": 3024,
+      "pad_mm": 3.87934421586682,
+      "envelope_fallback": false,
+      "voxel_count": 4402
+    },
+    "YawBracketL": {
+      "motion": "base",
+      "samples": 3024,
+      "pad_mm": 3.4301261472262943,
+      "envelope_fallback": false,
+      "voxel_count": 361
+    },
+    "YawBracketR": {
+      "motion": "base",
+      "samples": 3024,
+      "pad_mm": 3.4301261472262943,
+      "envelope_fallback": false,
+      "voxel_count": 361
+    },
+    "ID4Yaw": {
+      "motion": "base",
+      "samples": 3024,
+      "pad_mm": 3.385262585946166,
+      "envelope_fallback": true,
+      "voxel_count": 2118
+    },
+    "HubA5": {
+      "motion": "base",
+      "samples": 3024,
+      "pad_mm": 4.250099462485871,
+      "envelope_fallback": false,
+      "voxel_count": 0
+    },
+    "OpenRB": {
+      "motion": "base",
+      "samples": 3024,
+      "pad_mm": 4.136855910998122,
+      "envelope_fallback": false,
+      "voxel_count": 0
+    },
+    "OpenRBUSB": {
+      "motion": "base",
+      "samples": 3024,
+      "pad_mm": 4.2552901457134755,
+      "envelope_fallback": false,
+      "voxel_count": 0
+    },
+    "A5J1": {
+      "motion": "base",
+      "samples": 3024,
+      "pad_mm": 4.093523573288369,
+      "envelope_fallback": false,
+      "voxel_count": 0
+    },
+    "A5J2": {
+      "motion": "base",
+      "samples": 3024,
+      "pad_mm": 3.962738899907568,
+      "envelope_fallback": false,
+      "voxel_count": 0
+    },
+    "A5J3": {
+      "motion": "base",
+      "samples": 3024,
+      "pad_mm": 4.0550334082198844,
+      "envelope_fallback": false,
+      "voxel_count": 0
+    },
+    "A5J4": {
+      "motion": "base",
+      "samples": 3024,
+      "pad_mm": 3.69780544253983,
+      "envelope_fallback": false,
+      "voxel_count": 0
+    },
+    "A5J5": {
+      "motion": "base",
+      "samples": 3024,
+      "pad_mm": 3.6220904455908225,
+      "envelope_fallback": false,
+      "voxel_count": 0
+    },
+    "A5J6": {
+      "motion": "base",
+      "samples": 3024,
+      "pad_mm": 3.5789956500972813,
+      "envelope_fallback": false,
+      "voxel_count": 0
+    },
+    "A5J7": {
+      "motion": "base",
+      "samples": 3024,
+      "pad_mm": 3.6030563936783606,
+      "envelope_fallback": false,
+      "voxel_count": 0
+    },
+    "A5J8": {
+      "motion": "base",
+      "samples": 3024,
+      "pad_mm": 3.687531002632662,
+      "envelope_fallback": false,
+      "voxel_count": 0
+    },
+    "A5Plug5V": {
+      "motion": "base",
+      "samples": 3024,
+      "pad_mm": 4.161793244618447,
+      "envelope_fallback": false,
+      "voxel_count": 0
+    },
+    "A5Plug12V": {
+      "motion": "base",
+      "samples": 3024,
+      "pad_mm": 4.026979791731799,
+      "envelope_fallback": false,
+      "voxel_count": 0
+    },
+    "TopDeck": {
+      "motion": "base",
+      "samples": 3024,
+      "pad_mm": 5.010350816943692,
+      "envelope_fallback": false,
+      "voxel_count": 62734
+    },
+    "YawRotor": {
+      "motion": "pan",
+      "samples": 48,
+      "pad_mm": 2.6033392142509295,
+      "envelope_fallback": false,
+      "voxel_count": 5742
+    },
+    "Yoke07": {
+      "motion": "pan",
+      "samples": 48,
+      "pad_mm": 2.0367316289467845,
+      "envelope_fallback": false,
+      "voxel_count": 22172
+    },
+    "PitchBearingL688": {
+      "motion": "pan",
+      "samples": 48,
+      "pad_mm": 1.8014134165918265,
+      "envelope_fallback": false,
+      "voxel_count": 282
+    },
+    "PitchBearingR688": {
+      "motion": "pan",
+      "samples": 48,
+      "pad_mm": 1.8014134165918265,
+      "envelope_fallback": false,
+      "voxel_count": 282
+    },
+    "ID5Pitch": {
+      "motion": "pan",
+      "samples": 48,
+      "pad_mm": 1.955889416361365,
+      "envelope_fallback": true,
+      "voxel_count": 9800
+    },
+    "ID5PlugGuide": {
+      "motion": "pan",
+      "samples": 48,
+      "pad_mm": 1.9412731373984078,
+      "envelope_fallback": false,
+      "voxel_count": 854
+    },
+    "PitchCoupling": {
+      "motion": "pan",
+      "samples": 48,
+      "pad_mm": 1.823626591977282,
+      "envelope_fallback": false,
+      "voxel_count": 810
+    },
+    "Mast": {
+      "motion": "pan",
+      "samples": 48,
+      "pad_mm": 2.587950790910198,
+      "envelope_fallback": false,
+      "voxel_count": 79316
+    },
+    "StopFixed": {
+      "motion": "pan",
+      "samples": 48,
+      "pad_mm": 2.1193046674069422,
+      "envelope_fallback": false,
+      "voxel_count": 4828
+    },
+    "PitchShaftL": {
+      "motion": "head",
+      "samples": 1,
+      "pad_mm": 1.7520508075688772,
+      "envelope_fallback": false,
+      "voxel_count": 350
+    },
+    "PitchShaftR": {
+      "motion": "head",
+      "samples": 1,
+      "pad_mm": 1.7520508075688772,
+      "envelope_fallback": false,
+      "voxel_count": 424
+    }
+  },
+  "fixed_occupation": {
+    "BossLeft": {
+      "motion": "head",
+      "samples": 1,
+      "pad_mm": 1.7520508075688772,
+      "envelope_fallback": false,
+      "voxel_count": 964
+    },
+    "BossRight": {
+      "motion": "head",
+      "samples": 1,
+      "pad_mm": 1.7520508075688772,
+      "envelope_fallback": false,
+      "voxel_count": 855
+    },
+    "BossRear": {
+      "motion": "head",
+      "samples": 1,
+      "pad_mm": 1.7520508075688772,
+      "envelope_fallback": false,
+      "voxel_count": 1080
+    },
+    "NoseCameraCarrier": {
+      "motion": "head",
+      "samples": 1,
+      "pad_mm": 1.7520508075688772,
+      "envelope_fallback": false,
+      "voxel_count": 1678
+    },
+    "CameraCableCover": {
+      "motion": "head",
+      "samples": 1,
+      "pad_mm": 1.7520508075688772,
+      "envelope_fallback": false,
+      "voxel_count": 446
+    },
+    "NoseCameraBoard": {
+      "motion": "head",
+      "samples": 1,
+      "pad_mm": 1.7520508075688772,
+      "envelope_fallback": false,
+      "voxel_count": 876
+    },
+    "NoseCameraLens": {
+      "motion": "head",
+      "samples": 1,
+      "pad_mm": 1.7520508075688772,
+      "envelope_fallback": false,
+      "voxel_count": 476
+    },
+    "NoseCameraPlug": {
+      "motion": "head",
+      "samples": 1,
+      "pad_mm": 1.7520508075688772,
+      "envelope_fallback": false,
+      "voxel_count": 117
+    },
+    "CameraHeadSplice": {
+      "motion": "head",
+      "samples": 1,
+      "pad_mm": 1.7520508075688772,
+      "envelope_fallback": false,
+      "voxel_count": 99
+    },
+    "CameraHeadFixedLeg": {
+      "motion": "head",
+      "samples": 1,
+      "pad_mm": 1.7520508075688772,
+      "envelope_fallback": false,
+      "voxel_count": 57
+    }
+  },
+  "clearance_for_moving_hardware": "Full cell plus bounded inter-angle travel; candidate adds its own joint clearance.",
+  "verification": {
+    "outside_previous_ct_allowed": 39683,
+    "fcl_samples": 21,
+    "fcl_max_difference_mm": 1.6315224105056814e-07,
+    "independent_solid_probes": 60,
+    "requested_slice_coordinates_mm": {
+      "front": -60.0,
+      "side": 1.0,
+      "top": 79.0
+    }
+  }
+}

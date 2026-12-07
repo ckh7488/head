@@ -1,0 +1,158 @@
+{
+  "parts": [
+    {
+      "source": "../../parts/ID6Horn.stl",
+      "sha256": "9c7eddf5b6966efab38f99b4b97901969571e469c7a2087428e7d9b9854f4f21",
+      "rotation_xyz_deg": [
+        -15.524023769514352,
+        85.96754831953392,
+        -15.524023769514352
+      ],
+      "extents_mm": [
+        11.5,
+        11.4998,
+        4.4
+      ],
+      "placed_name": "ID6Horn.stl"
+    },
+    {
+      "source": "../../parts/ID6UpperCrank.stl",
+      "sha256": "34bef3f19cdd8597b3e05e93ffcf616a6dbdc5d84b819f2ae34a40ecdb321e86",
+      "rotation_xyz_deg": [
+        -15.524023769514352,
+        85.96754831953392,
+        -15.524023769514352
+      ],
+      "extents_mm": [
+        14.4632,
+        25.5853,
+        2.2
+      ],
+      "placed_name": "ID6UpperCrank.stl"
+    },
+    {
+      "source": "../../parts/TMJLowerCrank.stl",
+      "sha256": "64354f84fca262e9fd01a6129a3a14ea5d0c6e614e37a6e32f003884907639a7",
+      "rotation_xyz_deg": [
+        -15.524023769514352,
+        85.96754831953392,
+        -15.524023769514352
+      ],
+      "extents_mm": [
+        14.1131,
+        25.2353,
+        2.2
+      ],
+      "placed_name": "TMJLowerCrank.stl"
+    },
+    {
+      "source": "../../parts/JawBentPushrod.stl",
+      "sha256": "9b20296a5ca6fcd0c1f22851ae88d789d59c8e7c82aa2c96238dc79f35cf9a10",
+      "rotation_xyz_deg": [
+        0,
+        90,
+        0
+      ],
+      "extents_mm": [
+        101.1591,
+        44.1205,
+        13.2378
+      ],
+      "placed_name": "JawBentPushrod.stl"
+    },
+    {
+      "source": "../../parts/MandibleArmL.stl",
+      "sha256": "a0280e90dd29089cf6679993694168ffc12863e7fcf05ac5a1a5fc40121cdc73",
+      "rotation_xyz_deg": [
+        0,
+        -90,
+        0
+      ],
+      "extents_mm": [
+        31.3857,
+        18.6398,
+        16.5721
+      ],
+      "placed_name": "MandibleArmL.stl"
+    },
+    {
+      "source": "../../parts/MandibleArmR.stl",
+      "sha256": "0a1c36a2dfe22038db0f9c7e760b09bd71881b8177f6f00509c49c001633848c",
+      "rotation_xyz_deg": [
+        0,
+        -90,
+        0
+      ],
+      "extents_mm": [
+        34.0908,
+        18.3736,
+        12.2412
+      ],
+      "placed_name": "MandibleArmR.stl"
+    },
+    {
+      "source": "../../parts/JawPinSeatL.stl",
+      "sha256": "bba33062ec87ea748a8d939584c1fdb734f4545af9ddee7400654063f567cda0",
+      "rotation_xyz_deg": [
+        0,
+        -90,
+        0
+      ],
+      "extents_mm": [
+        23.8031,
+        11.3189,
+        6.0421
+      ],
+      "placed_name": "JawPinSeatL.stl"
+    },
+    {
+      "source": "../../parts/JawPinSeatR.stl",
+      "sha256": "e105d84051b929142a8a1df3b3419966cdc453defc35ea73396905b322100bc5",
+      "rotation_xyz_deg": [
+        8,
+        82,
+        0
+      ],
+      "extents_mm": [
+        19.2288,
+        21.7502,
+        6.9906
+      ],
+      "placed_name": "JawPinSeatR.stl"
+    }
+  ],
+  "plates": [
+    {
+      "id": 1,
+      "seconds": 3473.22900390625,
+      "warning": "",
+      "objects": [
+        "JawBentPushrod.stl",
+        "MandibleArmR.stl",
+        "MandibleArmL.stl",
+        "JawPinSeatR.stl",
+        "ID6UpperCrank.stl",
+        "TMJLowerCrank.stl",
+        "JawPinSeatL.stl",
+        "ID6Horn.stl"
+      ],
+      "grams": 11.292795181274414
+    }
+  ],
+  "printer": "Bambu Lab P2S 0.4 nozzle",
+  "material": [
+    "Bambu PETG HF @BBL P2S 0.4 nozzle"
+  ],
+  "layer_mm": 0.20000000298023224,
+  "profile": {
+    "wall_loops": "5",
+    "sparse_infill_density": "25%",
+    "support_type": "tree(auto)",
+    "enable_support": "1",
+    "support_on_build_plate_only": "0"
+  },
+  "project": "P07-jaw-drive.3mf",
+  "project_sha256": "dc3f48d2a8807c98ff6f9837e8a282f504429ce18cae02bd13ba067d359d2ead",
+  "limit_seconds": 54000,
+  "support_review": null
+}

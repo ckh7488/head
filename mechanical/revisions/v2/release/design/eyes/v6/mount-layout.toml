@@ -1,0 +1,7 @@
+[motor_case_axial_mm]
+ID3 = -12.0
+
+# Existing Ø2 × 24 mm eye-yaw pins, in the original registration.
+[yaw_dowels_mm]
+EyeYawPinL = [107.0, 131.0]
+EyeYawPinR = [107.0, 131.0]

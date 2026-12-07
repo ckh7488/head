@@ -1,0 +1,1674 @@
+{
+  "inventory": "../manifest.json",
+  "inventory_sha256": "8dc9d5a46efbc73411e6080ea62afa3082da4176854c2c972697a8d61f6f8cc0",
+  "new_count": 7,
+  "retained_count": 12,
+  "plates": [
+    {
+      "section": "plates",
+      "stem": "P01-frame-A",
+      "label": "왼쪽 본체",
+      "names": [
+        "FrameA"
+      ],
+      "parts": [
+        {
+          "source": "../parts/FrameA.stl",
+          "sha256": "75ca398ded1f0436d06eaeb8771cdfba95453729f1d3ad53405096eacbdcec63",
+          "rotation_xyz_deg": [
+            0,
+            0,
+            0
+          ],
+          "extents_mm": [
+            114.3258,
+            212.351,
+            132.9994
+          ],
+          "placed_name": "FrameA.stl"
+        }
+      ],
+      "plates": [
+        {
+          "id": 1,
+          "seconds": 14939.8466796875,
+          "warning": "",
+          "objects": [
+            "FrameA.stl"
+          ],
+          "grams": 63.3653678894043
+        }
+      ],
+      "printer": "Bambu Lab P2S 0.4 nozzle",
+      "material": [
+        "Bambu PETG HF @BBL P2S 0.4 nozzle"
+      ],
+      "layer_mm": 0.20000000298023224,
+      "profile": {
+        "wall_loops": "5",
+        "sparse_infill_density": "25%",
+        "support_type": "tree(auto)",
+        "enable_support": "1",
+        "support_on_build_plate_only": "0"
+      },
+      "project": "plates/P01-frame-A.3mf",
+      "project_sha256": "b3b5386f03cbab697c10cd065b036ccc64322afc55b37dea69018ca8ed28a31b",
+      "limit_seconds": 54000,
+      "support_review": null
+    },
+    {
+      "section": "plates",
+      "stem": "P02-frame-B",
+      "label": "오른쪽 뼈대",
+      "names": [
+        "FrameB"
+      ],
+      "parts": [
+        {
+          "source": "../parts/FrameB.stl",
+          "sha256": "43a88ca4d18db1601757db86e7f2316689a1d6bb34b366680da7cf4ca9d2cd04",
+          "rotation_xyz_deg": [
+            0,
+            0,
+            0
+          ],
+          "extents_mm": [
+            57.9554,
+            67.2999,
+            88.7753
+          ],
+          "placed_name": "FrameB.stl"
+        }
+      ],
+      "plates": [
+        {
+          "id": 1,
+          "seconds": 4552.63671875,
+          "warning": "",
+          "objects": [
+            "FrameB.stl"
+          ],
+          "grams": 12.009349822998047
+        }
+      ],
+      "printer": "Bambu Lab P2S 0.4 nozzle",
+      "material": [
+        "Bambu PETG HF @BBL P2S 0.4 nozzle"
+      ],
+      "layer_mm": 0.20000000298023224,
+      "profile": {
+        "wall_loops": "5",
+        "sparse_infill_density": "25%",
+        "support_type": "tree(auto)",
+        "enable_support": "1",
+        "support_on_build_plate_only": "0"
+      },
+      "project": "plates/P02-frame-B.3mf",
+      "project_sha256": "9507a15289ac0c9748e7f92d7a710dd3f1cf8a368d56560c695fb91005c5f9a6",
+      "limit_seconds": 54000,
+      "support_review": null
+    },
+    {
+      "section": "plates",
+      "stem": "P03-cradles",
+      "label": "좌우 크래들·ID1 브리지·가이드",
+      "names": [
+        "PitchCradle_L",
+        "PitchCradle_R",
+        "PitchCradleBridge",
+        "PitchGuide_L",
+        "PitchGuide_R"
+      ],
+      "parts": [
+        {
+          "source": "../parts/PitchCradle_L.stl",
+          "sha256": "9534dbeff3c257deb5ee726f0283b5319e475cb10b033e9791f5dec6601d1dc0",
+          "rotation_xyz_deg": [
+            0,
+            0,
+            0
+          ],
+          "extents_mm": [
+            19.4551,
+            26.0227,
+            52.625
+          ],
+          "placed_name": "PitchCradle_L.stl"
+        },
+        {
+          "source": "../parts/PitchCradle_R.stl",
+          "sha256": "ac725109db123c3802dc875d35bfed862683cc5eb9613ad99923ee71dbc8e782",
+          "rotation_xyz_deg": [
+            0,
+            0,
+            0
+          ],
+          "extents_mm": [
+            25.9802,
+            27.3488,
+            51.375
+          ],
+          "placed_name": "PitchCradle_R.stl"
+        },
+        {
+          "source": "../parts/PitchCradleBridge.stl",
+          "sha256": "ce6fb0396d99970ae561fb2eac8ffd3e67f660e8b6222c55f3d03a2180f4d904",
+          "rotation_xyz_deg": [
+            0,
+            0,
+            0
+          ],
+          "extents_mm": [
+            72.0983,
+            29.4981,
+            6.9038
+          ],
+          "placed_name": "PitchCradleBridge.stl"
+        },
+        {
+          "source": "../parts/PitchGuide_L.stl",
+          "sha256": "390b3c536fd64039d97274bf613768c68c2e0000fb1c450705379956ca8c567d",
+          "rotation_xyz_deg": [
+            8,
+            82,
+            0
+          ],
+          "extents_mm": [
+            19.3214,
+            39.4022,
+            7.106
+          ],
+          "placed_name": "PitchGuide_L.stl"
+        },
+        {
+          "source": "../parts/PitchGuide_R.stl",
+          "sha256": "7ff5aa08182b70da0c2960a7670b5c2cc2f064503ae6062e2ca39f9780c85bf3",
+          "rotation_xyz_deg": [
+            8,
+            82,
+            0
+          ],
+          "extents_mm": [
+            19.0297,
+            39.403,
+            7.7632
+          ],
+          "placed_name": "PitchGuide_R.stl"
+        }
+      ],
+      "plates": [
+        {
+          "id": 1,
+          "seconds": 4671.03369140625,
+          "warning": "",
+          "objects": [
+            "PitchCradle_R.stl",
+            "PitchCradle_L.stl",
+            "PitchCradleBridge.stl",
+            "PitchGuide_L.stl",
+            "PitchGuide_R.stl"
+          ],
+          "grams": 13.060120582580566
+        }
+      ],
+      "printer": "Bambu Lab P2S 0.4 nozzle",
+      "material": [
+        "Bambu PETG HF @BBL P2S 0.4 nozzle"
+      ],
+      "layer_mm": 0.20000000298023224,
+      "profile": {
+        "wall_loops": "5",
+        "sparse_infill_density": "25%",
+        "support_type": "tree(auto)",
+        "enable_support": "1",
+        "support_on_build_plate_only": "0"
+      },
+      "project": "plates/P03-cradles.3mf",
+      "project_sha256": "a65febc2deb1cca4926bbace959aa9f10ea3112d6ee928bc126a4defaa106fab",
+      "limit_seconds": 54000,
+      "support_review": null
+    },
+    {
+      "section": "plates",
+      "stem": "P04-eye-drive",
+      "label": "안구 암·좌우/상하 구동",
+      "names": [
+        "GlobeYawArm_L",
+        "GlobeYawArm_R",
+        "YawTie",
+        "ID1_Horn",
+        "ID2_Horn",
+        "ID2_MotorMount",
+        "PitchLink"
+      ],
+      "parts": [
+        {
+          "source": "../parts/GlobeYawArm_L.stl",
+          "sha256": "d46b5018d56fea5b8063b73dbe57115aed092ebc3e986b0bf4cbac74b353d0f3",
+          "rotation_xyz_deg": [
+            0,
+            0,
+            0
+          ],
+          "extents_mm": [
+            30.9943,
+            40.5068,
+            54.6071
+          ],
+          "placed_name": "GlobeYawArm_L.stl"
+        },
+        {
+          "source": "../parts/GlobeYawArm_R.stl",
+          "sha256": "ff91a1a950ab5aab510799104fb8ea701eb2a1c04ff210172bca821e006513dd",
+          "rotation_xyz_deg": [
+            0,
+            0,
+            0
+          ],
+          "extents_mm": [
+            30.9943,
+            40.2883,
+            54.6071
+          ],
+          "placed_name": "GlobeYawArm_R.stl"
+        },
+        {
+          "source": "../parts/YawTie.stl",
+          "sha256": "bdea78866b9ebf41cf55ddad99acc5b9881c5e578157c768750d47a23cb2b502",
+          "rotation_xyz_deg": [
+            90,
+            0,
+            0
+          ],
+          "extents_mm": [
+            90.55,
+            31.9466,
+            33.1271
+          ],
+          "placed_name": "YawTie.stl"
+        },
+        {
+          "source": "../parts/ID1_Horn.stl",
+          "sha256": "210538c9c4fef91d17e4f7fa95774b0b54bde1874a63db5113fa4bd61ee3f118",
+          "rotation_xyz_deg": [
+            0,
+            0,
+            0
+          ],
+          "extents_mm": [
+            17.5961,
+            33.0391,
+            6.65
+          ],
+          "placed_name": "ID1_Horn.stl"
+        },
+        {
+          "source": "../parts/ID2_Horn.stl",
+          "sha256": "ae447d87a78f589412db6aed04347f9caa59453ef028e7ca9745042acd66d9a4",
+          "rotation_xyz_deg": [
+            0,
+            -90,
+            0
+          ],
+          "extents_mm": [
+            23.025,
+            17.5984,
+            2.4
+          ],
+          "placed_name": "ID2_Horn.stl"
+        },
+        {
+          "source": "../parts/ID2_MotorMount.stl",
+          "sha256": "def6e06abd4f7bef572bb992fcdcda43129eb78372b2ca487fcdde7694a364f3",
+          "rotation_xyz_deg": [
+            0,
+            90,
+            0
+          ],
+          "extents_mm": [
+            46.85,
+            33.1991,
+            3.0
+          ],
+          "placed_name": "ID2_MotorMount.stl"
+        },
+        {
+          "source": "../parts/PitchLink.stl",
+          "sha256": "cecb56974640d87da285a77a6932a6c2383babdc7af602784a839a86bfbabc6c",
+          "rotation_xyz_deg": [
+            0,
+            -90,
+            0
+          ],
+          "extents_mm": [
+            18.777,
+            71.8623,
+            2.5
+          ],
+          "placed_name": "PitchLink.stl"
+        }
+      ],
+      "plates": [
+        {
+          "id": 1,
+          "seconds": 6262.34814453125,
+          "warning": "",
+          "objects": [
+            "GlobeYawArm_R.stl",
+            "GlobeYawArm_L.stl",
+            "YawTie.stl",
+            "ID2_MotorMount.stl",
+            "PitchLink.stl",
+            "ID1_Horn.stl",
+            "ID2_Horn.stl"
+          ],
+          "grams": 23.684120178222656
+        }
+      ],
+      "printer": "Bambu Lab P2S 0.4 nozzle",
+      "material": [
+        "Bambu PETG HF @BBL P2S 0.4 nozzle"
+      ],
+      "layer_mm": 0.20000000298023224,
+      "profile": {
+        "wall_loops": "5",
+        "sparse_infill_density": "25%",
+        "support_type": "tree(auto)",
+        "enable_support": "1",
+        "support_on_build_plate_only": "0"
+      },
+      "project": "plates/P04-eye-drive.3mf",
+      "project_sha256": "6d9d53a61dad050805d09c81969fe3427d72ccc9efd415b29dcc258b34139c3a",
+      "limit_seconds": 54000,
+      "support_review": null
+    },
+    {
+      "section": "plates",
+      "stem": "P05-blink-drive",
+      "label": "눈꺼풀 링크·C3 구동",
+      "names": [
+        "BlinkLink_L",
+        "BlinkLink_R",
+        "BlinkCentralLink",
+        "C3Crank_C",
+        "C3Crank_L",
+        "C3Crank_R",
+        "ID3_Horn",
+        "ID3_MotorMount"
+      ],
+      "parts": [
+        {
+          "source": "../parts/BlinkLink_L.stl",
+          "sha256": "fa6cb7b06e49c0a2885e43bd2b76db893a1bf52c766d4f520634830f68b12151",
+          "rotation_xyz_deg": [
+            0,
+            -90,
+            0
+          ],
+          "extents_mm": [
+            27.7565,
+            69.1725,
+            37.8966
+          ],
+          "placed_name": "BlinkLink_L.stl"
+        },
+        {
+          "source": "../parts/BlinkLink_R.stl",
+          "sha256": "e5e91e4c297a16147ad6a236bad8a4195ab449e71a0172092c505dac0d7ab878",
+          "rotation_xyz_deg": [
+            0,
+            -90,
+            0
+          ],
+          "extents_mm": [
+            27.115,
+            69.1725,
+            37.4493
+          ],
+          "placed_name": "BlinkLink_R.stl"
+        },
+        {
+          "source": "../parts/BlinkCentralLink.stl",
+          "sha256": "42a57d285db0dde732569968cb7769f89353021ff1a93aa35a878bd847a54f4d",
+          "rotation_xyz_deg": [
+            0,
+            -90,
+            0
+          ],
+          "extents_mm": [
+            35.9405,
+            20.7532,
+            2.5
+          ],
+          "placed_name": "BlinkCentralLink.stl"
+        },
+        {
+          "source": "../parts/C3Crank_C.stl",
+          "sha256": "1921f5b1fca86f350d3e484dcccc3d935dca0cd5758c133336155c8e0c834414",
+          "rotation_xyz_deg": [
+            0,
+            -90,
+            0
+          ],
+          "extents_mm": [
+            15.7487,
+            10.6334,
+            7.3055
+          ],
+          "placed_name": "C3Crank_C.stl"
+        },
+        {
+          "source": "../parts/C3Crank_L.stl",
+          "sha256": "e6c19e426b1d079a1b1f324890cf908db33971d2ed1cc7b603b6b0c37ad5fb18",
+          "rotation_xyz_deg": [
+            0,
+            -90,
+            0
+          ],
+          "extents_mm": [
+            25.7081,
+            12.1348,
+            7.15
+          ],
+          "placed_name": "C3Crank_L.stl"
+        },
+        {
+          "source": "../parts/C3Crank_R.stl",
+          "sha256": "c3844f6bd794f20ff3978440a2101e3adef5578b99a8ee26c6d0b6cd77a45aec",
+          "rotation_xyz_deg": [
+            0,
+            -90,
+            0
+          ],
+          "extents_mm": [
+            25.7073,
+            12.1351,
+            7.15
+          ],
+          "placed_name": "C3Crank_R.stl"
+        },
+        {
+          "source": "../parts/ID3_Horn.stl",
+          "sha256": "94277fda175bf2a8b97bdbb93daa54c5837c6ad1c3f33bb20ce1deef93c76abe",
+          "rotation_xyz_deg": [
+            0,
+            -90,
+            0
+          ],
+          "extents_mm": [
+            19.6447,
+            17.598,
+            20.8498
+          ],
+          "placed_name": "ID3_Horn.stl"
+        },
+        {
+          "source": "../parts/ID3_MotorMount.stl",
+          "sha256": "cf410a276a34e9e7650bd8164d73a1630143de7aa77ae2c372924d8002cbd89b",
+          "rotation_xyz_deg": [
+            0,
+            90,
+            0
+          ],
+          "extents_mm": [
+            42.1982,
+            38.8496,
+            3.0
+          ],
+          "placed_name": "ID3_MotorMount.stl"
+        }
+      ],
+      "plates": [
+        {
+          "id": 1,
+          "seconds": 3848.697021484375,
+          "warning": "",
+          "objects": [
+            "BlinkLink_L.stl",
+            "BlinkLink_R.stl",
+            "ID3_Horn.stl",
+            "ID3_MotorMount.stl",
+            "BlinkCentralLink.stl",
+            "C3Crank_R.stl",
+            "C3Crank_L.stl",
+            "C3Crank_C.stl"
+          ],
+          "grams": 11.488570213317871
+        }
+      ],
+      "printer": "Bambu Lab P2S 0.4 nozzle",
+      "material": [
+        "Bambu PETG HF @BBL P2S 0.4 nozzle"
+      ],
+      "layer_mm": 0.20000000298023224,
+      "profile": {
+        "wall_loops": "5",
+        "sparse_infill_density": "25%",
+        "support_type": "tree(auto)",
+        "enable_support": "1",
+        "support_on_build_plate_only": "0"
+      },
+      "project": "plates/P05-blink-drive.3mf",
+      "project_sha256": "36e0b77be25401cbcd27bd0398af54244f08237c0d51877d7414279c1c2e4548",
+      "limit_seconds": 54000,
+      "support_review": null
+    },
+    {
+      "section": "plates",
+      "stem": "P06-blink-seats",
+      "label": "눈꺼풀 크랭크·핀/베어링 받침",
+      "names": [
+        "LidCrank_L",
+        "LidCrank_R",
+        "LidPinSeat_L",
+        "LidPinSeat_R",
+        "MR104Seat_L",
+        "MR104Seat_R"
+      ],
+      "parts": [
+        {
+          "source": "../parts/LidCrank_L.stl",
+          "sha256": "89073cd325fad9bfa74a84e1f68687c9f2c7a9bc3aa5ad9de0fedc03dedf3232",
+          "rotation_xyz_deg": [
+            0,
+            -90,
+            0
+          ],
+          "extents_mm": [
+            30.3627,
+            29.0874,
+            41.3212
+          ],
+          "placed_name": "LidCrank_L.stl"
+        },
+        {
+          "source": "../parts/LidCrank_R.stl",
+          "sha256": "d1de9f730f50741751f5486e7569425d488ea8757b8a3a7941371890a1916693",
+          "rotation_xyz_deg": [
+            0,
+            -90,
+            0
+          ],
+          "extents_mm": [
+            30.3627,
+            29.0874,
+            40.6283
+          ],
+          "placed_name": "LidCrank_R.stl"
+        },
+        {
+          "source": "../parts/LidPinSeat_L.stl",
+          "sha256": "21805321d76edfeaf9105aea11336411a0dc6b25202e237a7bbaa57cddcada03",
+          "rotation_xyz_deg": [
+            0,
+            90,
+            0
+          ],
+          "extents_mm": [
+            7.0557,
+            13.9793,
+            6.83
+          ],
+          "placed_name": "LidPinSeat_L.stl"
+        },
+        {
+          "source": "../parts/LidPinSeat_R.stl",
+          "sha256": "b98f01a23c3c5331ca3c8c27835b4dc9d83a1e9cf2a638a2112b121e33155d52",
+          "rotation_xyz_deg": [
+            0,
+            90,
+            0
+          ],
+          "extents_mm": [
+            7.0556,
+            13.9793,
+            6.8299
+          ],
+          "placed_name": "LidPinSeat_R.stl"
+        },
+        {
+          "source": "../parts/MR104Seat_L.stl",
+          "sha256": "5a6ca8afacb73b1038ee9504a5fe1d75c99433ddf78114d7386f11eac1bfe2a8",
+          "rotation_xyz_deg": [
+            8,
+            82,
+            0
+          ],
+          "extents_mm": [
+            16.9872,
+            23.6827,
+            8.7041
+          ],
+          "placed_name": "MR104Seat_L.stl"
+        },
+        {
+          "source": "../parts/MR104Seat_R.stl",
+          "sha256": "442b0702e2cd07d2f7eeac31c95f567cca8618977aa8de948b8c556727dcb675",
+          "rotation_xyz_deg": [
+            8,
+            82,
+            0
+          ],
+          "extents_mm": [
+            16.9872,
+            23.6827,
+            8.7041
+          ],
+          "placed_name": "MR104Seat_R.stl"
+        }
+      ],
+      "plates": [
+        {
+          "id": 1,
+          "seconds": 3920.6572265625,
+          "warning": "",
+          "objects": [
+            "LidCrank_R.stl",
+            "LidCrank_L.stl",
+            "MR104Seat_L.stl",
+            "MR104Seat_R.stl",
+            "LidPinSeat_R.stl",
+            "LidPinSeat_L.stl"
+          ],
+          "grams": 10.301706314086914
+        }
+      ],
+      "printer": "Bambu Lab P2S 0.4 nozzle",
+      "material": [
+        "Bambu PETG HF @BBL P2S 0.4 nozzle"
+      ],
+      "layer_mm": 0.20000000298023224,
+      "profile": {
+        "wall_loops": "5",
+        "sparse_infill_density": "25%",
+        "support_type": "tree(auto)",
+        "enable_support": "1",
+        "support_on_build_plate_only": "0"
+      },
+      "project": "plates/P06-blink-seats.3mf",
+      "project_sha256": "290857bca02b98db74975a1f4532adc6cbe692c173f333c1eecdb084e97bffa4",
+      "limit_seconds": 54000,
+      "support_review": null
+    },
+    {
+      "section": "plates",
+      "stem": "P07-jaw-drive",
+      "label": "턱 구동부 전체",
+      "names": [
+        "ID6Horn",
+        "ID6UpperCrank",
+        "TMJLowerCrank",
+        "JawBentPushrod",
+        "MandibleArmL",
+        "MandibleArmR",
+        "JawPinSeatL",
+        "JawPinSeatR"
+      ],
+      "parts": [
+        {
+          "source": "../parts/ID6Horn.stl",
+          "sha256": "9c7eddf5b6966efab38f99b4b97901969571e469c7a2087428e7d9b9854f4f21",
+          "rotation_xyz_deg": [
+            -15.524023769514352,
+            85.96754831953392,
+            -15.524023769514352
+          ],
+          "extents_mm": [
+            11.5,
+            11.4998,
+            4.4
+          ],
+          "placed_name": "ID6Horn.stl"
+        },
+        {
+          "source": "../parts/ID6UpperCrank.stl",
+          "sha256": "34bef3f19cdd8597b3e05e93ffcf616a6dbdc5d84b819f2ae34a40ecdb321e86",
+          "rotation_xyz_deg": [
+            -15.524023769514352,
+            85.96754831953392,
+            -15.524023769514352
+          ],
+          "extents_mm": [
+            14.4632,
+            25.5853,
+            2.2
+          ],
+          "placed_name": "ID6UpperCrank.stl"
+        },
+        {
+          "source": "../parts/TMJLowerCrank.stl",
+          "sha256": "64354f84fca262e9fd01a6129a3a14ea5d0c6e614e37a6e32f003884907639a7",
+          "rotation_xyz_deg": [
+            -15.524023769514352,
+            85.96754831953392,
+            -15.524023769514352
+          ],
+          "extents_mm": [
+            14.1131,
+            25.2353,
+            2.2
+          ],
+          "placed_name": "TMJLowerCrank.stl"
+        },
+        {
+          "source": "../parts/JawBentPushrod.stl",
+          "sha256": "9b20296a5ca6fcd0c1f22851ae88d789d59c8e7c82aa2c96238dc79f35cf9a10",
+          "rotation_xyz_deg": [
+            0,
+            90,
+            0
+          ],
+          "extents_mm": [
+            101.1591,
+            44.1205,
+            13.2378
+          ],
+          "placed_name": "JawBentPushrod.stl"
+        },
+        {
+          "source": "../parts/MandibleArmL.stl",
+          "sha256": "a0280e90dd29089cf6679993694168ffc12863e7fcf05ac5a1a5fc40121cdc73",
+          "rotation_xyz_deg": [
+            0,
+            -90,
+            0
+          ],
+          "extents_mm": [
+            31.3857,
+            18.6398,
+            16.5721
+          ],
+          "placed_name": "MandibleArmL.stl"
+        },
+        {
+          "source": "../parts/MandibleArmR.stl",
+          "sha256": "0a1c36a2dfe22038db0f9c7e760b09bd71881b8177f6f00509c49c001633848c",
+          "rotation_xyz_deg": [
+            0,
+            -90,
+            0
+          ],
+          "extents_mm": [
+            34.0908,
+            18.3736,
+            12.2412
+          ],
+          "placed_name": "MandibleArmR.stl"
+        },
+        {
+          "source": "../parts/JawPinSeatL.stl",
+          "sha256": "bba33062ec87ea748a8d939584c1fdb734f4545af9ddee7400654063f567cda0",
+          "rotation_xyz_deg": [
+            0,
+            -90,
+            0
+          ],
+          "extents_mm": [
+            23.8031,
+            11.3189,
+            6.0421
+          ],
+          "placed_name": "JawPinSeatL.stl"
+        },
+        {
+          "source": "../parts/JawPinSeatR.stl",
+          "sha256": "e105d84051b929142a8a1df3b3419966cdc453defc35ea73396905b322100bc5",
+          "rotation_xyz_deg": [
+            8,
+            82,
+            0
+          ],
+          "extents_mm": [
+            19.2288,
+            21.7502,
+            6.9906
+          ],
+          "placed_name": "JawPinSeatR.stl"
+        }
+      ],
+      "plates": [
+        {
+          "id": 1,
+          "seconds": 3473.22900390625,
+          "warning": "",
+          "objects": [
+            "JawBentPushrod.stl",
+            "MandibleArmR.stl",
+            "MandibleArmL.stl",
+            "JawPinSeatR.stl",
+            "ID6UpperCrank.stl",
+            "TMJLowerCrank.stl",
+            "JawPinSeatL.stl",
+            "ID6Horn.stl"
+          ],
+          "grams": 11.292795181274414
+        }
+      ],
+      "printer": "Bambu Lab P2S 0.4 nozzle",
+      "material": [
+        "Bambu PETG HF @BBL P2S 0.4 nozzle"
+      ],
+      "layer_mm": 0.20000000298023224,
+      "profile": {
+        "wall_loops": "5",
+        "sparse_infill_density": "25%",
+        "support_type": "tree(auto)",
+        "enable_support": "1",
+        "support_on_build_plate_only": "0"
+      },
+      "project": "plates/P07-jaw-drive.3mf",
+      "project_sha256": "dc3f48d2a8807c98ff6f9837e8a282f504429ce18cae02bd13ba067d359d2ead",
+      "limit_seconds": 54000,
+      "support_review": null
+    },
+    {
+      "section": "reprint",
+      "stem": "F01-shell-relieved-v2",
+      "label": "외피 relieved-v2",
+      "names": [
+        "Cranium"
+      ],
+      "parts": [
+        {
+          "source": "../parts/CraniumBodyB-relieved-v2.stl",
+          "sha256": "80505b7fc55c33f8f716d16289a6ac1531bdb260734c8074cad94c91d033f51c",
+          "rotation_xyz_deg": [
+            -20.0,
+            10.0,
+            138.0
+          ]
+        }
+      ],
+      "plates": [
+        {
+          "id": 1,
+          "seconds": 52474.6640625,
+          "warning": "",
+          "objects": [
+            "R5-V2-review.stl"
+          ],
+          "grams": 297.96270751953125
+        }
+      ],
+      "printer": "Bambu Lab P2S 0.4 nozzle",
+      "material": [
+        "Bambu PETG HF @BBL P2S 0.4 nozzle"
+      ],
+      "layer_mm": 0.20000000298023224,
+      "profile": {
+        "wall_loops": "2",
+        "sparse_infill_density": "15%",
+        "support_type": "tree(auto)",
+        "enable_support": "1",
+        "support_on_build_plate_only": "0"
+      },
+      "project_omitted": "F01-shell-relieved-v2.3mf",
+      "project": null,
+      "project_sha256": "eab89fad08106f2ed544a05c537a4be3a8da85f1dae09ec38551b72e5499d588",
+      "limit_seconds": 54000,
+      "support_review": "Reused the approved 4-1 orientation and settings. New final mesh resliced.",
+      "stage7_names": [
+        "Cranium"
+      ],
+      "verified_receipt": "archive:r5-v2-motion/base/print/fixed/F01-shell-relieved-v2.json"
+    },
+    {
+      "section": "reprint",
+      "stem": "F02-cap-B",
+      "label": "정수리 뚜껑 B",
+      "names": [
+        "CraniumCap"
+      ],
+      "parts": [
+        {
+          "source": "../parts/CraniumCapB.stl",
+          "sha256": "7c3115953c78e1e662be52e1638193855e19cfbb9723fd47e156fcff299695de",
+          "rotation_xyz_deg": [
+            0,
+            0,
+            45
+          ]
+        }
+      ],
+      "plates": [
+        {
+          "id": 1,
+          "seconds": 35198.69140625,
+          "warning": "",
+          "objects": [],
+          "grams": 212.12734985351562
+        }
+      ],
+      "printer": "Bambu Lab P2S 0.4 nozzle",
+      "material": [
+        "Bambu PETG HF @BBL P2S 0.4 nozzle"
+      ],
+      "layer_mm": 0.20000000298023224,
+      "profile": {
+        "wall_loops": "2",
+        "sparse_infill_density": "15%",
+        "support_type": "tree(auto)",
+        "enable_support": "1",
+        "support_on_build_plate_only": "1"
+      },
+      "project": "reprint/F02-cap-B.3mf",
+      "project_sha256": "06bf5cf9a2cc61b01885a92f63461fbc58b1ff03676a6c7bd82b6ffbd92b2e99",
+      "limit_seconds": 54000,
+      "support_review": null,
+      "stage7_names": [
+        "CraniumCap"
+      ],
+      "verified_receipt": "archive:r5-v2-motion/base/print/fixed/F02-cap-B.json"
+    },
+    {
+      "section": "reprint",
+      "stem": "F03-TopDeck-groove",
+      "label": "홈 TopDeck",
+      "names": [
+        "TopDeck"
+      ],
+      "parts": [
+        {
+          "source": "../parts/TopDeck.stl",
+          "sha256": "10f87f6371daa53b63d9f5078d8c025b622f5bc91c1185ce5cfada54154a5126",
+          "rotation_xyz_deg": [
+            180,
+            0,
+            0
+          ]
+        }
+      ],
+      "plates": [
+        {
+          "id": 1,
+          "seconds": 3990.854248046875,
+          "warning": "",
+          "objects": [
+            "R5-V2-review.stl"
+          ],
+          "grams": 40.027870178222656
+        }
+      ],
+      "printer": "Bambu Lab P2S 0.4 nozzle",
+      "material": [
+        "Bambu PETG HF @BBL P2S 0.4 nozzle"
+      ],
+      "layer_mm": 0.20000000298023224,
+      "profile": {
+        "wall_loops": "2",
+        "sparse_infill_density": "15%",
+        "support_type": "tree(auto)",
+        "enable_support": "1",
+        "support_on_build_plate_only": "1"
+      },
+      "project": "reprint/F03-TopDeck-groove.3mf",
+      "project_sha256": "810cf11e44b8a8ff323f2626d268c15212e0c789bd08e2a3275bc0ce199235c2",
+      "limit_seconds": 54000,
+      "support_review": null,
+      "stage7_names": [
+        "TopDeck"
+      ],
+      "verified_receipt": "archive:r5-v2-motion/base/print/fixed/F03-TopDeck-groove.json"
+    },
+    {
+      "section": "reprint",
+      "stem": "F04-neck-mast-stop",
+      "label": "목 기둥·고정 스토퍼",
+      "names": [
+        "Mast",
+        "StopFixed"
+      ],
+      "parts": [
+        {
+          "source": "../parts/Mast.stl",
+          "sha256": "b29a8780a405fc4cd30f134a26637e625de1ae81058ba8a087efa6da116d8aeb",
+          "rotation_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "source": "../parts/StopFixed.stl",
+          "sha256": "8b4272da5d8325cf5244377374cd220a23dfd0a07e23c49c854b841f8f9d565f",
+          "rotation_xyz_deg": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "plates": [
+        {
+          "id": 1,
+          "seconds": 21789.3828125,
+          "warning": "",
+          "objects": [
+            "Mast.stl",
+            "StopFixed.stl"
+          ],
+          "grams": 168.72193908691406
+        }
+      ],
+      "printer": "Bambu Lab P2S 0.4 nozzle",
+      "material": [
+        "Bambu PETG HF @BBL P2S 0.4 nozzle"
+      ],
+      "layer_mm": 0.20000000298023224,
+      "profile": {
+        "wall_loops": "5",
+        "sparse_infill_density": "25%",
+        "support_type": "tree(auto)",
+        "enable_support": "1",
+        "support_on_build_plate_only": "0"
+      },
+      "project": "reprint/F04-neck-mast-stop.3mf",
+      "project_sha256": "44e6564ad08bbe1f7b53588f3899c699d4075e0c42f234d9307e9a223097630a",
+      "limit_seconds": 54000,
+      "support_review": null,
+      "stage7_names": [
+        "Mast",
+        "StopFixed"
+      ],
+      "verified_receipt": "archive:r5-v2-motion/base/print/fixed/F04-neck-mast-stop.json"
+    },
+    {
+      "section": "reprint",
+      "stem": "F05-neck-yaw-fixed",
+      "label": "목 좌우 고정축 받침",
+      "names": [
+        "BearingSeat",
+        "YawBracketL",
+        "YawBracketR"
+      ],
+      "parts": [
+        {
+          "source": "../parts/BearingSeat.stl",
+          "sha256": "e216f2d503e247135dee3d0d45f386767839b4f56fcbb4768c6f8cd35bd343a0",
+          "rotation_xyz_deg": [
+            0,
+            0,
+            0
+          ],
+          "extents_mm": [
+            138.0,
+            137.9571,
+            12.0
+          ],
+          "placed_name": "BearingSeat.stl"
+        },
+        {
+          "source": "../parts/YawBracketL.stl",
+          "sha256": "63e4efc3cb6743b2fa96691ae6b43dd476155f45e5fa9a8c68639259cddb9eaa",
+          "rotation_xyz_deg": [
+            0,
+            0,
+            0
+          ],
+          "extents_mm": [
+            11.695,
+            37.0,
+            22.5
+          ],
+          "placed_name": "YawBracketL.stl"
+        },
+        {
+          "source": "../parts/YawBracketR.stl",
+          "sha256": "6b8ca22a78b14efd2f48819fa78751978cb12771c305d211314febf182b606b5",
+          "rotation_xyz_deg": [
+            0,
+            0,
+            0
+          ],
+          "extents_mm": [
+            11.695,
+            37.0,
+            22.5
+          ],
+          "placed_name": "YawBracketR.stl"
+        }
+      ],
+      "plates": [
+        {
+          "id": 1,
+          "seconds": 8028.5068359375,
+          "warning": "",
+          "objects": [
+            "BearingSeat.stl",
+            "YawBracketL.stl",
+            "YawBracketR.stl"
+          ],
+          "grams": 62.02439880371094
+        }
+      ],
+      "printer": "Bambu Lab P2S 0.4 nozzle",
+      "material": [
+        "Bambu PETG HF @BBL P2S 0.4 nozzle"
+      ],
+      "layer_mm": 0.20000000298023224,
+      "profile": {
+        "wall_loops": "5",
+        "sparse_infill_density": "25%",
+        "support_type": "tree(auto)",
+        "enable_support": "1",
+        "support_on_build_plate_only": "0"
+      },
+      "project": "reprint/F05-neck-yaw-fixed.3mf",
+      "project_sha256": "6ffd3f857473c4d38887ecc3d78c443e5fbd99f57f373e1b520b8b90646f29e1",
+      "limit_seconds": 54000,
+      "support_review": null,
+      "stage7_names": [
+        "BearingSeat",
+        "YawBracketL",
+        "YawBracketR"
+      ],
+      "verified_receipt": "archive:r5-v2-motion/base/print/fixed/F05-neck-yaw-fixed.json"
+    },
+    {
+      "section": "reprint",
+      "stem": "F06-neck-yaw-pitch",
+      "label": "로터·요크·상하축 결합부",
+      "names": [
+        "YawRotor",
+        "Yoke07",
+        "ID5PlugGuide",
+        "PitchCoupling"
+      ],
+      "parts": [
+        {
+          "source": "../parts/YawRotor.stl",
+          "sha256": "ee5ca4eeedfd25335709fe5d02e0981a869bbec88019465cfda69ea0569b4471",
+          "rotation_xyz_deg": [
+            0,
+            0,
+            0
+          ],
+          "extents_mm": [
+            89.5962,
+            93.2319,
+            17.2759
+          ],
+          "placed_name": "YawRotor.stl"
+        },
+        {
+          "source": "../parts/Yoke07.stl",
+          "sha256": "8b63dac000048afb02a79594681986f41627a511f3b8396b3acd911fc20b7f9a",
+          "rotation_xyz_deg": [
+            0,
+            0,
+            0
+          ],
+          "extents_mm": [
+            119.0,
+            73.8814,
+            54.1552
+          ],
+          "placed_name": "Yoke07.stl"
+        },
+        {
+          "source": "../parts/ID5PlugGuide.stl",
+          "sha256": "29c3adc69b195dd3c57af8e8121e0493b6ada5c57740f4c16fbfec8ba5dedcdb",
+          "rotation_xyz_deg": [
+            0,
+            0,
+            0
+          ],
+          "extents_mm": [
+            12.0495,
+            28.7254,
+            19.1538
+          ],
+          "placed_name": "ID5PlugGuide.stl"
+        },
+        {
+          "source": "../parts/PitchCoupling.stl",
+          "sha256": "32a0d8ac79593f0f394c083e7ed94254f9be5844e0136f15db679a48007f77d2",
+          "rotation_xyz_deg": [
+            0,
+            0,
+            0
+          ],
+          "extents_mm": [
+            12.45,
+            23.1948,
+            23.1974
+          ],
+          "placed_name": "PitchCoupling.stl"
+        }
+      ],
+      "plates": [
+        {
+          "id": 1,
+          "seconds": 20086.6484375,
+          "warning": "",
+          "objects": [
+            "Yoke07.stl",
+            "YawRotor.stl",
+            "ID5PlugGuide.stl",
+            "PitchCoupling.stl"
+          ],
+          "grams": 101.52218627929688
+        }
+      ],
+      "printer": "Bambu Lab P2S 0.4 nozzle",
+      "material": [
+        "Bambu PETG HF @BBL P2S 0.4 nozzle"
+      ],
+      "layer_mm": 0.20000000298023224,
+      "profile": {
+        "wall_loops": "5",
+        "sparse_infill_density": "25%",
+        "support_type": "tree(auto)",
+        "enable_support": "1",
+        "support_on_build_plate_only": "0"
+      },
+      "project": "reprint/F06-neck-yaw-pitch.3mf",
+      "project_sha256": "dfdfb3aaace7e35f3d4ad7a0bfff2ae8872d7dc58669ad54753fd26aa5df9ccc",
+      "limit_seconds": 54000,
+      "support_review": null,
+      "stage7_names": [
+        "YawRotor",
+        "Yoke07",
+        "ID5PlugGuide",
+        "PitchCoupling"
+      ],
+      "verified_receipt": "archive:r5-v2-motion/base/print/fixed/F06-neck-yaw-pitch.json"
+    },
+    {
+      "section": "reprint",
+      "stem": "S01-base-cup",
+      "label": "받침 하부",
+      "names": [
+        "Base"
+      ],
+      "parts": [
+        {
+          "source": "../parts/Base.stl",
+          "sha256": "e47cff75ecab1b2b9a779ef968cda99ff46972dda7d2c54206b32e8b271748c0",
+          "rotation_xyz_deg": [
+            0,
+            0,
+            0
+          ],
+          "extents_mm": [
+            185.9997,
+            185.9999,
+            54.0
+          ],
+          "placed_name": "Base.stl"
+        }
+      ],
+      "plates": [
+        {
+          "id": 1,
+          "seconds": 27211.0,
+          "warning": "",
+          "objects": [
+            "Base.stl"
+          ],
+          "grams": 233.87574768066406
+        }
+      ],
+      "printer": "Bambu Lab P2S 0.4 nozzle",
+      "material": [
+        "Bambu PETG HF @BBL P2S 0.4 nozzle"
+      ],
+      "layer_mm": 0.20000000298023224,
+      "profile": {
+        "wall_loops": "5",
+        "sparse_infill_density": "25%",
+        "support_type": "tree(auto)",
+        "enable_support": "1",
+        "support_on_build_plate_only": "0"
+      },
+      "project": "reprint/S01-base-cup.3mf",
+      "project_sha256": "dd8555b374b69f58aaac987d3491c52877f2e102d405542f84e1fd4ca0ce0443",
+      "limit_seconds": 54000,
+      "support_review": null,
+      "stage7_names": [
+        "Base"
+      ],
+      "verified_receipt": "archive:r5-v2-motion/base/print/full/S01-base-cup.json"
+    },
+    {
+      "section": "reprint",
+      "stem": "S02-camera-carrier-cover",
+      "label": "카메라 받침·케이블 덮개",
+      "names": [
+        "NoseCameraCarrier",
+        "CameraCableCover"
+      ],
+      "parts": [
+        {
+          "source": "../parts/CameraCarrier.stl",
+          "sha256": "2305f04bd5266b33845dc76214dd32155c480a7515d32b8f8b70c5b841452dd7",
+          "rotation_xyz_deg": [
+            0,
+            0,
+            0
+          ],
+          "extents_mm": [
+            36.2995,
+            29.0,
+            40.9
+          ],
+          "placed_name": "CameraCarrier.stl"
+        },
+        {
+          "source": "../parts/CameraCableCover.stl",
+          "sha256": "96bc1e33d1d950dbd0f438bcf377c2f303c16f6349059388c2fcc0d56b196eed",
+          "rotation_xyz_deg": [
+            0,
+            0,
+            0
+          ],
+          "extents_mm": [
+            21.35,
+            28.65,
+            5.0
+          ],
+          "placed_name": "CameraCableCover.stl"
+        }
+      ],
+      "plates": [
+        {
+          "id": 1,
+          "seconds": 3536.78076171875,
+          "warning": "",
+          "objects": [
+            "CameraCarrier.stl",
+            "CameraCableCover.stl"
+          ],
+          "grams": 10.349964141845703
+        }
+      ],
+      "printer": "Bambu Lab P2S 0.4 nozzle",
+      "material": [
+        "Bambu PETG HF @BBL P2S 0.4 nozzle"
+      ],
+      "layer_mm": 0.20000000298023224,
+      "profile": {
+        "wall_loops": "5",
+        "sparse_infill_density": "25%",
+        "support_type": "tree(auto)",
+        "enable_support": "1",
+        "support_on_build_plate_only": "0"
+      },
+      "project": "reprint/S02-camera-carrier-cover.3mf",
+      "project_sha256": "b89d515656f109358e18c8af86ebc8a3115f2946d79181187da2ea5f507a04cc",
+      "limit_seconds": 54000,
+      "support_review": null,
+      "stage7_names": [
+        "NoseCameraCarrier",
+        "CameraCableCover"
+      ],
+      "verified_receipt": "archive:r5-v2-motion/base/print/full/S02-camera-carrier-cover.json"
+    },
+    {
+      "section": "reprint",
+      "stem": "S03-shell-bosses",
+      "label": "외피 보스",
+      "names": [
+        "BossLeft",
+        "BossRight",
+        "BossRear"
+      ],
+      "parts": [
+        {
+          "source": "../parts/BossLeft.stl",
+          "sha256": "0817510091af94ff978b3e0a5131be375d1695011995f50fdb4546c869b11ec5",
+          "rotation_xyz_deg": [
+            0,
+            0,
+            0
+          ],
+          "extents_mm": [
+            21.3629,
+            21.8,
+            12.65
+          ],
+          "placed_name": "BossLeft.stl"
+        },
+        {
+          "source": "../parts/BossRight.stl",
+          "sha256": "52fe71612f16a9ba12187d92bdda03d18b52e112de2d72f02828792e014ebfbd",
+          "rotation_xyz_deg": [
+            0,
+            0,
+            0
+          ],
+          "extents_mm": [
+            18.4538,
+            21.8,
+            12.65
+          ],
+          "placed_name": "BossRight.stl"
+        },
+        {
+          "source": "../parts/BossRear.stl",
+          "sha256": "d202b21b0512515f2eec94c2fb15478e4248a99c9531b264eb8a4b4df6e9424b",
+          "rotation_xyz_deg": [
+            0,
+            0,
+            0
+          ],
+          "extents_mm": [
+            18.0,
+            32.3895,
+            10.5
+          ],
+          "placed_name": "BossRear.stl"
+        }
+      ],
+      "plates": [
+        {
+          "id": 1,
+          "seconds": 1777.8067626953125,
+          "warning": "",
+          "objects": [
+            "BossRear.stl",
+            "BossLeft.stl",
+            "BossRight.stl"
+          ],
+          "grams": 10.510114669799805
+        }
+      ],
+      "printer": "Bambu Lab P2S 0.4 nozzle",
+      "material": [
+        "Bambu PETG HF @BBL P2S 0.4 nozzle"
+      ],
+      "layer_mm": 0.20000000298023224,
+      "profile": {
+        "wall_loops": "5",
+        "sparse_infill_density": "25%",
+        "support_type": "tree(auto)",
+        "enable_support": "1",
+        "support_on_build_plate_only": "0"
+      },
+      "project": "reprint/S03-shell-bosses.3mf",
+      "project_sha256": "81d04c6576e450e46c63eae0f261b3e1509d0be5fe7b41b4c5fc9c04a17d4298",
+      "limit_seconds": 54000,
+      "support_review": null,
+      "stage7_names": [
+        "BossLeft",
+        "BossRight",
+        "BossRear"
+      ],
+      "verified_receipt": "archive:r5-v2-motion/base/print/full/S03-shell-bosses.json"
+    },
+    {
+      "section": "reprint",
+      "stem": "O02-irises",
+      "label": "좌우 홍채",
+      "names": [
+        "IrisL",
+        "IrisR"
+      ],
+      "parts": [
+        {
+          "source": "../parts/IrisL.stl",
+          "sha256": "1f68d7b03f6414706120701127eca228ebe8dbce499a274113a343685f8dcd1c",
+          "rotation_xyz_deg": [
+            -90,
+            0,
+            0
+          ]
+        },
+        {
+          "source": "../parts/IrisR.stl",
+          "sha256": "784c29fd0e4991c98a8ec9ea0179728108c5ff9633938d03951367102c76f216",
+          "rotation_xyz_deg": [
+            -90,
+            0,
+            0
+          ]
+        }
+      ],
+      "plates": [
+        {
+          "id": 1,
+          "seconds": 542.7123413085938,
+          "warning": "",
+          "objects": [
+            "IrisL.stl",
+            "IrisR.stl"
+          ],
+          "grams": 0.17489680647850037
+        }
+      ],
+      "printer": "Bambu Lab P2S 0.4 nozzle",
+      "material": [
+        "Bambu PETG HF @BBL P2S 0.4 nozzle"
+      ],
+      "layer_mm": 0.20000000298023224,
+      "profile": {
+        "wall_loops": "5",
+        "sparse_infill_density": "25%",
+        "support_type": "tree(auto)",
+        "enable_support": "1",
+        "support_on_build_plate_only": "0"
+      },
+      "project": "reprint/O02-irises.3mf",
+      "project_sha256": "7f31b67648d88403c80fa9ae6ce977426940151ab4d5e64be8c310476e245236",
+      "limit_seconds": 54000,
+      "support_review": null,
+      "stage7_names": [
+        "IrisL",
+        "IrisR"
+      ],
+      "verified_receipt": "archive:r5-v2-motion/base/print/full/O02-irises.json"
+    },
+    {
+      "section": "reprint",
+      "stem": "O03-pupils",
+      "label": "좌우 동공",
+      "names": [
+        "PupilL",
+        "PupilR"
+      ],
+      "parts": [
+        {
+          "source": "../parts/PupilL.stl",
+          "sha256": "09adfddede8149f428f186ef066f440b2dae89da866abb6ac36e3a61cf63cc2f",
+          "rotation_xyz_deg": [
+            -90,
+            0,
+            0
+          ]
+        },
+        {
+          "source": "../parts/PupilR.stl",
+          "sha256": "8c6aaf05fb241242cbda2edc6a4fcce31d4cb566402296be314f3c21492e1a8e",
+          "rotation_xyz_deg": [
+            -90,
+            0,
+            0
+          ]
+        }
+      ],
+      "plates": [
+        {
+          "id": 1,
+          "seconds": 466.5809631347656,
+          "warning": "",
+          "objects": [
+            "PupilL.stl",
+            "PupilR.stl"
+          ],
+          "grams": 0.05051670968532562
+        }
+      ],
+      "printer": "Bambu Lab P2S 0.4 nozzle",
+      "material": [
+        "Bambu PETG HF @BBL P2S 0.4 nozzle"
+      ],
+      "layer_mm": 0.20000000298023224,
+      "profile": {
+        "wall_loops": "5",
+        "sparse_infill_density": "25%",
+        "support_type": "tree(auto)",
+        "enable_support": "1",
+        "support_on_build_plate_only": "0"
+      },
+      "project": "reprint/O03-pupils.3mf",
+      "project_sha256": "244189f0013dc65c2f887df017ca15e645a7ec5f6019cc69d409c0d882acb541",
+      "limit_seconds": 54000,
+      "support_review": null,
+      "stage7_names": [
+        "PupilL",
+        "PupilR"
+      ],
+      "verified_receipt": "archive:r5-v2-motion/base/print/full/O03-pupils.json"
+    },
+    {
+      "section": "reprint",
+      "stem": "J01-mandible",
+      "label": "장착부가 있는 아래턱",
+      "names": [
+        "Mandible"
+      ],
+      "parts": [
+        {
+          "source": "../parts/MandibleMountedCandidate.stl",
+          "sha256": "22c1057e7e436715b6b371c762e72c7ebd7364ee7924409bcb0e1b1e93fcf22e",
+          "rotation_xyz_deg": [
+            35.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "plates": [
+        {
+          "id": 1,
+          "seconds": 15147.5888671875,
+          "warning": "",
+          "objects": [
+            "R5-V2-review.stl"
+          ],
+          "grams": 89.56523895263672
+        }
+      ],
+      "printer": "Bambu Lab P2S 0.4 nozzle",
+      "material": [
+        "Bambu PETG HF @BBL P2S 0.4 nozzle"
+      ],
+      "layer_mm": 0.20000000298023224,
+      "profile": {
+        "wall_loops": "2",
+        "sparse_infill_density": "15%",
+        "support_type": "normal(auto)",
+        "enable_support": "1",
+        "support_on_build_plate_only": "1"
+      },
+      "project": "reprint/J01-mandible.3mf",
+      "project_sha256": "f43eb55076356cdf6011ae5cf2ea4a4e12f02869d9a250c4b66f6aede7c5fad3",
+      "limit_seconds": 54000,
+      "support_review": null,
+      "stage7_names": [
+        "Mandible"
+      ],
+      "verified_receipt": "archive:r5-v2-motion/base/print/full/J01-mandible.json"
+    }
+  ]
+}

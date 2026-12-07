@@ -1,0 +1,43 @@
+{
+  "inventory_sha256": "8dc9d5a46efbc73411e6080ea62afa3082da4176854c2c972697a8d61f6f8cc0",
+  "limit_seconds": 28800,
+  "total_seconds": 24030.825073242188,
+  "plates": [
+    {
+      "folder": "plates",
+      "project": "plates/P07-jaw-drive.3mf",
+      "sha256": "dc3f48d2a8807c98ff6f9837e8a282f504429ce18cae02bd13ba067d359d2ead",
+      "seconds": 3473.22900390625,
+      "purpose": "턱 구동부 전체 8점",
+      "grams": 11.292795181274414,
+      "part_count": 8
+    },
+    {
+      "folder": "trial-plates",
+      "project": "trial-plates/T02-frame-joint.3mf",
+      "sha256": "4ac59f9d1df1a8230d056789e2deaabd249309ccd3b4dc3a5fe76be642a36873",
+      "seconds": 1968.8363037109375,
+      "purpose": "FrameA/B 내부 M3 결합부 2점",
+      "grams": 5.870065689086914,
+      "part_count": 2
+    },
+    {
+      "folder": "trial-plates",
+      "project": "trial-plates/T03-cradle-R-entry.3mf",
+      "sha256": "27f996ac17aa43f9f4a98fe4c6b0b59aa76b587c4faf0b2dc6f649102eaffe8c",
+      "seconds": 3441.1708984375,
+      "purpose": "크래들 R·가이드 R와 외피·FrameA 국부 시험편",
+      "grams": 7.999264240264893,
+      "part_count": 4
+    },
+    {
+      "folder": "reprint",
+      "project": "reprint/J01-mandible.3mf",
+      "sha256": "f43eb55076356cdf6011ae5cf2ea4a4e12f02869d9a250c4b66f6aede7c5fad3",
+      "seconds": 15147.5888671875,
+      "purpose": "실제 장착용 아래턱 1점",
+      "grams": 89.56523895263672,
+      "part_count": 1
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+status = "frozen C2 dimensions; stage 3 release blocked by equality gap and YawRotor contact"
+mechanism = "C2: upper ID6, parallel axes and one bent rigid pushrod"
+
+[verification]
+motor_stall_capacity = true
+equality_timeconstant_s = 0.002
+equality_error_limit_mm = 0.5
+equality_ignore_initial_s = 0.05
+direct_view_exclusion = false
+driven_stage3_pass = false
+full_neck_stop_clearance_pass = false
+shell_clearance_mm = 0.5
+command_opening_deg = [0.0, 13.0]
+opening_reserve_deg = 1.0
+closing_tooth_stop_deg = -0.803192138672
+top_deck_asset = "../../base/TopDeck.stl"
+top_deck_sha256 = "10f87f6371daa53b63d9f5078d8c025b622f5bc91c1185ce5cfada54154a5126"
+
+[tmj]
+axis_origin_xyz_mm = [0.0, -8.0, 79.5]
+axis_unit = [0.9975243809780757, 0.018821007188186314, -0.06775602587762349]
+drive_axis_xyz_mm = [33.915828953254575, -7.3600857556016654, 77.1962951201608]
+mandible_neutral_mount_offset_xyz_mm = [0.0, 0.075, -0.075]
+right_closed_exception_mm = 0.335
+exception_command_deg = [0, 3]
+
+[motor]
+name = "XL330-M288-T"
+id = 6
+axis_xyz_mm = [30.48055644124302, 28.522747037046898, 169.41809955676376]
+output_face_xyz_mm = [24.994172345863603, 28.419231497511873, 169.7907576990907]
+rotation_local_to_assembly = [[-0.9975243809780757, 0.018821007188186193, 0.06775602587762349], [-0.018821007188186193, -0.9998226653376795, 0.0006384085532219025], [0.06775602587762349, -0.0006384085532218942, 0.9977017156403963]]
+case_local_bounds_mm = [[0.2, -10.0, -9.5], [29.2, 10.0, 24.5]]
+crank_radius_mm = 5.1
+crank_phase_deg = 139.0
+horn_hub_radius_mm = 7.0
+
+[link]
+axial_offset_mm = -2.75
+radius_mm = 2.6
+pin_lug_radius_mm = 3.56
+plate_thickness_mm = 2.2
+crank_web_width_mm = 4.8
+rod_segment_section = "axially flat convex sweep"
+points_xyz_mm = [[31.47178427516233, -11.258043768198483, 80.71837816056761], [31.979954469244507, -11.25325570404932, 88.20114102787058], [42.0, -13.0, 89.0], [45.0, -19.0, 97.0], [41.0, -32.0, 108.0], [41.0, -32.0, 124.0], [35.0, -13.0, 146.0], [27.66163663195862, 11.512568683028862, 163.77889740599608], [28.03651176315078, 24.62478902445008, 172.94018259717058]]
+
+[firmware]
+closed_goal_pwm_raw = 100
+opening_ticks_relative_to_tooth = 158
+reserve_check_ticks_relative_to_tooth = 169
+encoder_ticks_per_rev = 4096

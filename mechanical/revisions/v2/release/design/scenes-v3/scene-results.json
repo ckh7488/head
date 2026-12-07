@@ -1,0 +1,4381 @@
+{
+  "S01": [
+    {
+      "trial": "walk_+1",
+      "kind": "walk",
+      "direction": 1,
+      "time_s": 21.267,
+      "state_valid": true,
+      "samples": 21268,
+      "contacts_for_judgment": {},
+      "left_link_shell_record_only": {
+        "Cranium/blink_rod_L_0": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            0.0,
+            0.0,
+            0.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            0.0,
+            0.0,
+            -0.803192138672
+          ]
+        },
+        "Cranium/blink_rod_L_1": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            0.0,
+            0.0,
+            0.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            0.0,
+            0.0,
+            -0.803192138672
+          ]
+        }
+      },
+      "eligible_pairs": 4304,
+      "exact_distance_queries": 283,
+      "pose_samples_checked": 7565,
+      "torque": {
+        "eye_yaw": {
+          "motor_peak_Nm": 0.0004776889526224216,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "eye_pitch": {
+          "motor_peak_Nm": 0.0003275436578906433,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            -0.374286088594655,
+            -0.3722735231055633
+          ]
+        },
+        "blink": {
+          "motor_peak_Nm": 1.1355083755785838e-17,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            6.2975052121924335,
+            6.2975052121924335
+          ]
+        },
+        "neck_yaw": {
+          "motor_peak_Nm": 0.04891013612412246,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "neck_pitch": {
+          "motor_peak_Nm": 0.04913156458962197,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "jaw": {
+          "motor_peak_Nm": 0.05602561264148275,
+          "continuous_limit_Nm": 0.104,
+          "peak_limit_Nm": 0.26,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "min_transmission_deg": {
+        "eye_yaw": 42.53398618457317,
+        "eye_pitch": 57.68667593260022,
+        "blink": 45.0,
+        "jaw": 69.60977733619973
+      },
+      "max_lid_output_deg": 6.856686227027089e-13,
+      "max_lid_command_deg": 6.856686227027089e-13,
+      "max_operating_limit_error_deg": 0.0,
+      "profile_holds_s": null,
+      "simultaneous_motor_profiles": null,
+      "blink_start_schedule_s": [],
+      "motion": {
+        "first_visible_s": 8.166666666666666,
+        "acquisition_s": 0.8003333333333345,
+        "within_10deg_fraction": 0.9656919127259919,
+        "peak_neck_speed_deg_s": 39.846000000000004,
+        "visible_gap_frames": 0
+      },
+      "motion_pass": true,
+      "collision_pass": true,
+      "torque_pass": true,
+      "transmission_pass": true,
+      "limit_pass": true,
+      "pass": true,
+      "wall_s": 9.10899999999674,
+      "trace": "traces/S01-00.npz"
+    },
+    {
+      "trial": "walk_-1",
+      "kind": "walk",
+      "direction": -1,
+      "time_s": 21.267,
+      "state_valid": true,
+      "samples": 21268,
+      "contacts_for_judgment": {},
+      "left_link_shell_record_only": {
+        "Cranium/blink_rod_L_0": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            0.0,
+            0.0,
+            0.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            0.0,
+            0.0,
+            -0.803192138672
+          ]
+        },
+        "Cranium/blink_rod_L_1": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            0.0,
+            0.0,
+            0.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            0.0,
+            0.0,
+            -0.803192138672
+          ]
+        }
+      },
+      "eligible_pairs": 4304,
+      "exact_distance_queries": 285,
+      "pose_samples_checked": 7550,
+      "torque": {
+        "eye_yaw": {
+          "motor_peak_Nm": 0.00047768895262242136,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "eye_pitch": {
+          "motor_peak_Nm": 0.00032754966845966414,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            -0.374284417579142,
+            -0.3722735231055633
+          ]
+        },
+        "blink": {
+          "motor_peak_Nm": 1.1424668194364296e-17,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            6.2975052121924335,
+            6.2975052121924335
+          ]
+        },
+        "neck_yaw": {
+          "motor_peak_Nm": 0.04891008238062163,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "neck_pitch": {
+          "motor_peak_Nm": 0.049136349773035125,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "jaw": {
+          "motor_peak_Nm": 0.05602561263797702,
+          "continuous_limit_Nm": 0.104,
+          "peak_limit_Nm": 0.26,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "min_transmission_deg": {
+        "eye_yaw": 42.53398618457317,
+        "eye_pitch": 57.6878782227014,
+        "blink": 45.0,
+        "jaw": 69.60977733619973
+      },
+      "max_lid_output_deg": 6.856686227027089e-13,
+      "max_lid_command_deg": 6.856686227027089e-13,
+      "max_operating_limit_error_deg": 0.0,
+      "profile_holds_s": null,
+      "simultaneous_motor_profiles": null,
+      "blink_start_schedule_s": [],
+      "motion": {
+        "first_visible_s": 8.166666666666666,
+        "acquisition_s": 0.8003333333333345,
+        "within_10deg_fraction": 0.9656919127259919,
+        "peak_neck_speed_deg_s": 39.846000000000004,
+        "visible_gap_frames": 0
+      },
+      "motion_pass": true,
+      "collision_pass": true,
+      "torque_pass": true,
+      "transmission_pass": true,
+      "limit_pass": true,
+      "pass": true,
+      "wall_s": 8.827999999994063,
+      "trace": "traces/S01-01.npz"
+    },
+    {
+      "trial": "loss_-35",
+      "kind": "loss",
+      "direction": 0,
+      "time_s": 16.639,
+      "state_valid": true,
+      "samples": 16640,
+      "contacts_for_judgment": {},
+      "left_link_shell_record_only": {
+        "Cranium/blink_rod_L_0": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            0.0,
+            0.0,
+            0.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            0.0,
+            0.0,
+            -0.803192138672
+          ]
+        },
+        "Cranium/blink_rod_L_1": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            0.0,
+            0.0,
+            0.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            0.0,
+            0.0,
+            -0.803192138672
+          ]
+        }
+      },
+      "eligible_pairs": 4304,
+      "exact_distance_queries": 397,
+      "pose_samples_checked": 5785,
+      "torque": {
+        "eye_yaw": {
+          "motor_peak_Nm": 0.0004776866807855122,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "eye_pitch": {
+          "motor_peak_Nm": 0.0005008939104537773,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            -0.3887711016419362,
+            -0.3711656722716136
+          ]
+        },
+        "blink": {
+          "motor_peak_Nm": 1.3997559273454549e-05,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            6.2975052121924335,
+            6.2975052121924335
+          ]
+        },
+        "neck_yaw": {
+          "motor_peak_Nm": 0.04955970450968006,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "neck_pitch": {
+          "motor_peak_Nm": 0.08656150279446141,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "jaw": {
+          "motor_peak_Nm": 0.0608352126694342,
+          "continuous_limit_Nm": 0.104,
+          "peak_limit_Nm": 0.26,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "min_transmission_deg": {
+        "eye_yaw": 42.53398618457317,
+        "eye_pitch": 47.0469624237248,
+        "blink": 45.0,
+        "jaw": 69.60977733619973
+      },
+      "max_lid_output_deg": 6.856686227027089e-13,
+      "max_lid_command_deg": 6.856686227027089e-13,
+      "max_operating_limit_error_deg": 0.0,
+      "profile_holds_s": null,
+      "simultaneous_motor_profiles": null,
+      "blink_start_schedule_s": [],
+      "motion": {
+        "stationary_before_loss": true,
+        "both_neck_axes_displaced": true,
+        "return_begins_s": 2.543,
+        "return_peak_speed_deg_s": 11.573708381223513,
+        "parked": true,
+        "neutral_within_0p5_deg": true,
+        "terminal_pose_deg": {
+          "eye_yaw_L": 0.0,
+          "eye_yaw_R": 0.0,
+          "eye_pitch": 0.0,
+          "lid_blink_L": 6.856686227027089e-13,
+          "lid_blink_R": 6.856686227027089e-13,
+          "ID4_neck_yaw": 0.0,
+          "ID5_neck_pitch": 0.0
+        },
+        "largest_neutral_error_deg": 6.856686227027089e-13
+      },
+      "motion_pass": true,
+      "collision_pass": true,
+      "torque_pass": true,
+      "transmission_pass": true,
+      "limit_pass": true,
+      "pass": true,
+      "wall_s": 7.578000000008615,
+      "trace": "traces/S01-02.npz"
+    },
+    {
+      "trial": "loss_+35",
+      "kind": "loss",
+      "direction": 0,
+      "time_s": 16.639,
+      "state_valid": true,
+      "samples": 16640,
+      "contacts_for_judgment": {},
+      "left_link_shell_record_only": {
+        "Cranium/blink_rod_L_0": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            0.0,
+            0.0,
+            0.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            0.0,
+            0.0,
+            -0.803192138672
+          ]
+        },
+        "Cranium/blink_rod_L_1": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            0.0,
+            0.0,
+            0.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            0.0,
+            0.0,
+            -0.803192138672
+          ]
+        }
+      },
+      "eligible_pairs": 4304,
+      "exact_distance_queries": 310,
+      "pose_samples_checked": 5761,
+      "torque": {
+        "eye_yaw": {
+          "motor_peak_Nm": 0.00047768674670177784,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "eye_pitch": {
+          "motor_peak_Nm": 0.0003907769652362565,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            -0.3722735231055633,
+            -0.35193915642751805
+          ]
+        },
+        "blink": {
+          "motor_peak_Nm": 1.3997559273451925e-05,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            6.2975052121924335,
+            6.2975052121924335
+          ]
+        },
+        "neck_yaw": {
+          "motor_peak_Nm": 0.04878891684074712,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "neck_pitch": {
+          "motor_peak_Nm": 0.09255872037377107,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "jaw": {
+          "motor_peak_Nm": 0.058706235761578345,
+          "continuous_limit_Nm": 0.104,
+          "peak_limit_Nm": 0.26,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "min_transmission_deg": {
+        "eye_yaw": 55.7307245954986,
+        "eye_pitch": 59.08335979763013,
+        "blink": 45.0,
+        "jaw": 69.60977733619973
+      },
+      "max_lid_output_deg": 6.856686227027089e-13,
+      "max_lid_command_deg": 6.856686227027089e-13,
+      "max_operating_limit_error_deg": 0.0,
+      "profile_holds_s": null,
+      "simultaneous_motor_profiles": null,
+      "blink_start_schedule_s": [],
+      "motion": {
+        "stationary_before_loss": true,
+        "both_neck_axes_displaced": true,
+        "return_begins_s": 2.5469999999999997,
+        "return_peak_speed_deg_s": 10.489043108148303,
+        "parked": true,
+        "neutral_within_0p5_deg": true,
+        "terminal_pose_deg": {
+          "eye_yaw_L": 0.0,
+          "eye_yaw_R": 0.0,
+          "eye_pitch": 0.0,
+          "lid_blink_L": 6.856686227027089e-13,
+          "lid_blink_R": 6.856686227027089e-13,
+          "ID4_neck_yaw": 0.0,
+          "ID5_neck_pitch": 0.0
+        },
+        "largest_neutral_error_deg": 6.856686227027089e-13
+      },
+      "motion_pass": true,
+      "collision_pass": true,
+      "torque_pass": true,
+      "transmission_pass": true,
+      "limit_pass": true,
+      "pass": true,
+      "wall_s": 7.23399999999674,
+      "trace": "traces/S01-03.npz"
+    },
+    {
+      "trial": "reacquire_hold_-1",
+      "kind": "reacquire",
+      "direction": -1,
+      "time_s": 11.0,
+      "state_valid": true,
+      "samples": 11001,
+      "contacts_for_judgment": {},
+      "left_link_shell_record_only": {
+        "Cranium/blink_rod_L_0": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            0.0,
+            0.0,
+            0.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            0.0,
+            0.0,
+            -0.803192138672
+          ]
+        },
+        "Cranium/blink_rod_L_1": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            0.0,
+            0.0,
+            0.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            0.0,
+            0.0,
+            -0.803192138672
+          ]
+        }
+      },
+      "eligible_pairs": 4304,
+      "exact_distance_queries": 245,
+      "pose_samples_checked": 3995,
+      "torque": {
+        "eye_yaw": {
+          "motor_peak_Nm": 0.00047768891356583104,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "eye_pitch": {
+          "motor_peak_Nm": 0.00033152795327376296,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            -0.37431059189920374,
+            -0.3722735231055633
+          ]
+        },
+        "blink": {
+          "motor_peak_Nm": 1.143238520413755e-17,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            6.2975052121924335,
+            6.2975052121924335
+          ]
+        },
+        "neck_yaw": {
+          "motor_peak_Nm": 0.04890958139770269,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "neck_pitch": {
+          "motor_peak_Nm": 0.04913213282664688,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "jaw": {
+          "motor_peak_Nm": 0.05602561261182163,
+          "continuous_limit_Nm": 0.104,
+          "peak_limit_Nm": 0.26,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "min_transmission_deg": {
+        "eye_yaw": 42.53398618457317,
+        "eye_pitch": 57.66903825059365,
+        "blink": 45.0,
+        "jaw": 69.60977733619973
+      },
+      "max_lid_output_deg": 6.856686227027089e-13,
+      "max_lid_command_deg": 6.856686227027089e-13,
+      "max_operating_limit_error_deg": 0.0,
+      "profile_holds_s": null,
+      "simultaneous_motor_profiles": null,
+      "blink_start_schedule_s": [],
+      "motion": {
+        "reacquired": true,
+        "eye_starts_s": 0.04100000000000037,
+        "neck_starts_s": 0.16699999999999982
+      },
+      "motion_pass": true,
+      "collision_pass": true,
+      "torque_pass": true,
+      "transmission_pass": true,
+      "limit_pass": true,
+      "pass": true,
+      "wall_s": 4.875,
+      "trace": "traces/S01-04.npz"
+    },
+    {
+      "trial": "reacquire_return_-1",
+      "kind": "reacquire",
+      "direction": -1,
+      "time_s": 13.25,
+      "state_valid": true,
+      "samples": 13251,
+      "contacts_for_judgment": {},
+      "left_link_shell_record_only": {
+        "Cranium/blink_rod_L_0": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            0.0,
+            0.0,
+            0.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            0.0,
+            0.0,
+            -0.803192138672
+          ]
+        },
+        "Cranium/blink_rod_L_1": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            0.0,
+            0.0,
+            0.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            0.0,
+            0.0,
+            -0.803192138672
+          ]
+        }
+      },
+      "eligible_pairs": 4304,
+      "exact_distance_queries": 216,
+      "pose_samples_checked": 4019,
+      "torque": {
+        "eye_yaw": {
+          "motor_peak_Nm": 0.00047768891356583104,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "eye_pitch": {
+          "motor_peak_Nm": 0.0003321642887123116,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            -0.3743332480873533,
+            -0.3722735231055633
+          ]
+        },
+        "blink": {
+          "motor_peak_Nm": 1.119806041017788e-17,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            6.2975052121924335,
+            6.2975052121924335
+          ]
+        },
+        "neck_yaw": {
+          "motor_peak_Nm": 0.04890982057997664,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "neck_pitch": {
+          "motor_peak_Nm": 0.04912605741938065,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "jaw": {
+          "motor_peak_Nm": 0.05602561263652177,
+          "continuous_limit_Nm": 0.104,
+          "peak_limit_Nm": 0.26,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "min_transmission_deg": {
+        "eye_yaw": 42.53398618457317,
+        "eye_pitch": 57.652717445158,
+        "blink": 45.0,
+        "jaw": 69.60977733619973
+      },
+      "max_lid_output_deg": 6.856686227027089e-13,
+      "max_lid_command_deg": 6.856686227027089e-13,
+      "max_operating_limit_error_deg": 0.0,
+      "profile_holds_s": null,
+      "simultaneous_motor_profiles": null,
+      "blink_start_schedule_s": [],
+      "motion": {
+        "reacquired": true,
+        "eye_starts_s": 0.05400000000000027,
+        "neck_starts_s": 0.23799999999999955
+      },
+      "motion_pass": true,
+      "collision_pass": true,
+      "torque_pass": true,
+      "transmission_pass": true,
+      "limit_pass": true,
+      "pass": true,
+      "wall_s": 5.3439999999973224,
+      "trace": "traces/S01-05.npz"
+    },
+    {
+      "trial": "reacquire_hold_+1",
+      "kind": "reacquire",
+      "direction": 1,
+      "time_s": 11.0,
+      "state_valid": true,
+      "samples": 11001,
+      "contacts_for_judgment": {},
+      "left_link_shell_record_only": {
+        "Cranium/blink_rod_L_0": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            0.0,
+            0.0,
+            0.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            0.0,
+            0.0,
+            -0.803192138672
+          ]
+        },
+        "Cranium/blink_rod_L_1": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            0.0,
+            0.0,
+            0.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            0.0,
+            0.0,
+            -0.803192138672
+          ]
+        }
+      },
+      "eligible_pairs": 4304,
+      "exact_distance_queries": 248,
+      "pose_samples_checked": 4051,
+      "torque": {
+        "eye_yaw": {
+          "motor_peak_Nm": 0.0004776889135658312,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "eye_pitch": {
+          "motor_peak_Nm": 0.0003315072333617869,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            -0.37430505606520276,
+            -0.3722735231055633
+          ]
+        },
+        "blink": {
+          "motor_peak_Nm": 1.1412321109294995e-17,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            6.2975052121924335,
+            6.2975052121924335
+          ]
+        },
+        "neck_yaw": {
+          "motor_peak_Nm": 0.04890963421906301,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "neck_pitch": {
+          "motor_peak_Nm": 0.0491299211802676,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "jaw": {
+          "motor_peak_Nm": 0.056025612639615044,
+          "continuous_limit_Nm": 0.104,
+          "peak_limit_Nm": 0.26,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "min_transmission_deg": {
+        "eye_yaw": 42.53398618457317,
+        "eye_pitch": 57.673024238266024,
+        "blink": 45.0,
+        "jaw": 69.60977733619973
+      },
+      "max_lid_output_deg": 6.856686227027089e-13,
+      "max_lid_command_deg": 6.856686227027089e-13,
+      "max_operating_limit_error_deg": 0.0,
+      "profile_holds_s": null,
+      "simultaneous_motor_profiles": null,
+      "blink_start_schedule_s": [],
+      "motion": {
+        "reacquired": true,
+        "eye_starts_s": 0.04100000000000037,
+        "neck_starts_s": 0.16699999999999982
+      },
+      "motion_pass": true,
+      "collision_pass": true,
+      "torque_pass": true,
+      "transmission_pass": true,
+      "limit_pass": true,
+      "pass": true,
+      "wall_s": 4.76600000000326,
+      "trace": "traces/S01-06.npz"
+    },
+    {
+      "trial": "reacquire_return_+1",
+      "kind": "reacquire",
+      "direction": 1,
+      "time_s": 13.25,
+      "state_valid": true,
+      "samples": 13251,
+      "contacts_for_judgment": {},
+      "left_link_shell_record_only": {
+        "Cranium/blink_rod_L_0": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            0.0,
+            0.0,
+            0.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            0.0,
+            0.0,
+            -0.803192138672
+          ]
+        },
+        "Cranium/blink_rod_L_1": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            0.0,
+            0.0,
+            0.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            0.0,
+            0.0,
+            -0.803192138672
+          ]
+        }
+      },
+      "eligible_pairs": 4304,
+      "exact_distance_queries": 224,
+      "pose_samples_checked": 4048,
+      "torque": {
+        "eye_yaw": {
+          "motor_peak_Nm": 0.0004776889135658312,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "eye_pitch": {
+          "motor_peak_Nm": 0.0003325318104113829,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            -0.3743254351890704,
+            -0.3722735231055633
+          ]
+        },
+        "blink": {
+          "motor_peak_Nm": 1.1412321109294995e-17,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            6.2975052121924335,
+            6.2975052121924335
+          ]
+        },
+        "neck_yaw": {
+          "motor_peak_Nm": 0.048909817060869,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "neck_pitch": {
+          "motor_peak_Nm": 0.04913601871563876,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "jaw": {
+          "motor_peak_Nm": 0.056025612639615044,
+          "continuous_limit_Nm": 0.104,
+          "peak_limit_Nm": 0.26,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "min_transmission_deg": {
+        "eye_yaw": 55.03579641271062,
+        "eye_pitch": 57.65834698712078,
+        "blink": 45.0,
+        "jaw": 69.60977733619973
+      },
+      "max_lid_output_deg": 6.856686227027089e-13,
+      "max_lid_command_deg": 6.856686227027089e-13,
+      "max_operating_limit_error_deg": 0.0,
+      "profile_holds_s": null,
+      "simultaneous_motor_profiles": null,
+      "blink_start_schedule_s": [],
+      "motion": {
+        "reacquired": true,
+        "eye_starts_s": 0.05400000000000027,
+        "neck_starts_s": 0.23799999999999955
+      },
+      "motion_pass": true,
+      "collision_pass": true,
+      "torque_pass": true,
+      "transmission_pass": true,
+      "limit_pass": true,
+      "pass": true,
+      "wall_s": 5.280999999988126,
+      "trace": "traces/S01-07.npz"
+    }
+  ],
+  "S01b": [
+    {
+      "trial": "turn_-1",
+      "kind": "turn",
+      "direction": -1,
+      "time_s": 4.0,
+      "state_valid": true,
+      "samples": 4001,
+      "contacts_for_judgment": {},
+      "left_link_shell_record_only": {
+        "Cranium/blink_rod_L_0": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            0.0,
+            0.0,
+            0.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            0.0,
+            0.0,
+            -0.803192138672
+          ]
+        },
+        "Cranium/blink_rod_L_1": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            0.0,
+            0.0,
+            0.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            0.0,
+            0.0,
+            -0.803192138672
+          ]
+        }
+      },
+      "eligible_pairs": 4304,
+      "exact_distance_queries": 207,
+      "pose_samples_checked": 2099,
+      "torque": {
+        "eye_yaw": {
+          "motor_peak_Nm": 0.0004776889136062418,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "eye_pitch": {
+          "motor_peak_Nm": 0.0001883475849137113,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            -0.37432175249668104,
+            -0.3722735231055633
+          ]
+        },
+        "blink": {
+          "motor_peak_Nm": 1.1421370219583102e-17,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            6.2975052121924335,
+            6.2975052121924335
+          ]
+        },
+        "neck_yaw": {
+          "motor_peak_Nm": 0.048908870262388146,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "neck_pitch": {
+          "motor_peak_Nm": 0.049121830556967255,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "jaw": {
+          "motor_peak_Nm": 0.05602561235429207,
+          "continuous_limit_Nm": 0.104,
+          "peak_limit_Nm": 0.26,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "min_transmission_deg": {
+        "eye_yaw": 42.53398618457317,
+        "eye_pitch": 57.66100002987849,
+        "blink": 45.0,
+        "jaw": 69.60977733619973
+      },
+      "max_lid_output_deg": 6.856686227027089e-13,
+      "max_lid_command_deg": 6.856686227027089e-13,
+      "max_operating_limit_error_deg": 0.0,
+      "profile_holds_s": null,
+      "simultaneous_motor_profiles": null,
+      "blink_start_schedule_s": [],
+      "motion": {
+        "target_yaw_deg": -40.0,
+        "overshoot_deg": 0.3672388996492373,
+        "final_gaze_error_deg": 0.00017186213756303914,
+        "seen": true
+      },
+      "motion_pass": true,
+      "collision_pass": true,
+      "torque_pass": true,
+      "transmission_pass": true,
+      "limit_pass": true,
+      "pass": true,
+      "wall_s": 2.2039999999979045,
+      "trace": "traces/S01b-00.npz"
+    },
+    {
+      "trial": "turn_+1",
+      "kind": "turn",
+      "direction": 1,
+      "time_s": 4.0,
+      "state_valid": true,
+      "samples": 4001,
+      "contacts_for_judgment": {},
+      "left_link_shell_record_only": {
+        "Cranium/blink_rod_L_0": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            0.0,
+            0.0,
+            0.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            0.0,
+            0.0,
+            -0.803192138672
+          ]
+        },
+        "Cranium/blink_rod_L_1": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            0.0,
+            0.0,
+            0.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            0.0,
+            0.0,
+            -0.803192138672
+          ]
+        }
+      },
+      "eligible_pairs": 4304,
+      "exact_distance_queries": 212,
+      "pose_samples_checked": 2097,
+      "torque": {
+        "eye_yaw": {
+          "motor_peak_Nm": 0.00047768891360624186,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "eye_pitch": {
+          "motor_peak_Nm": 0.0001890439244964837,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            -0.37431495008244225,
+            -0.3722735231055633
+          ]
+        },
+        "blink": {
+          "motor_peak_Nm": 1.1372484318717723e-17,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            6.2975052121924335,
+            6.2975052121924335
+          ]
+        },
+        "neck_yaw": {
+          "motor_peak_Nm": 0.04890888447933865,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "neck_pitch": {
+          "motor_peak_Nm": 0.049129921764349264,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "jaw": {
+          "motor_peak_Nm": 0.05602561264013146,
+          "continuous_limit_Nm": 0.104,
+          "peak_limit_Nm": 0.26,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "min_transmission_deg": {
+        "eye_yaw": 55.213911204467344,
+        "eye_pitch": 57.66589969923288,
+        "blink": 45.0,
+        "jaw": 69.60977733619973
+      },
+      "max_lid_output_deg": 6.856686227027089e-13,
+      "max_lid_command_deg": 6.856686227027089e-13,
+      "max_operating_limit_error_deg": 0.0,
+      "profile_holds_s": null,
+      "simultaneous_motor_profiles": null,
+      "blink_start_schedule_s": [],
+      "motion": {
+        "target_yaw_deg": 40.0,
+        "overshoot_deg": 0.31415754812483954,
+        "final_gaze_error_deg": 0.00016244793953745784,
+        "seen": true
+      },
+      "motion_pass": true,
+      "collision_pass": true,
+      "torque_pass": true,
+      "transmission_pass": true,
+      "limit_pass": true,
+      "pass": true,
+      "wall_s": 2.187999999994645,
+      "trace": "traces/S01b-01.npz"
+    }
+  ],
+  "S02": [
+    {
+      "trial": "look_track",
+      "kind": "look",
+      "direction": 0,
+      "time_s": 5.0,
+      "state_valid": true,
+      "samples": 5001,
+      "contacts_for_judgment": {},
+      "left_link_shell_record_only": {
+        "Cranium/blink_rod_L_0": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            0.0,
+            0.0,
+            0.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            0.0,
+            0.0,
+            -0.803192138672
+          ]
+        },
+        "Cranium/blink_rod_L_1": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            0.0,
+            0.0,
+            0.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            0.0,
+            0.0,
+            -0.803192138672
+          ]
+        }
+      },
+      "eligible_pairs": 4304,
+      "exact_distance_queries": 289,
+      "pose_samples_checked": 1232,
+      "torque": {
+        "eye_yaw": {
+          "motor_peak_Nm": 1.6652680088725435e-19,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "eye_pitch": {
+          "motor_peak_Nm": 0.0005063939688521976,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            -0.3887711016419362,
+            -0.3722735231055633
+          ]
+        },
+        "blink": {
+          "motor_peak_Nm": 1.3997559273452028e-05,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            6.2975052121924335,
+            6.2975052121924335
+          ]
+        },
+        "neck_yaw": {
+          "motor_peak_Nm": 9.833727852459327e-05,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "neck_pitch": {
+          "motor_peak_Nm": 0.08666735764353523,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "jaw": {
+          "motor_peak_Nm": 0.06065389752902853,
+          "continuous_limit_Nm": 0.104,
+          "peak_limit_Nm": 0.26,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "min_transmission_deg": {
+        "eye_yaw": 57.53398618457315,
+        "eye_pitch": 47.0469624237248,
+        "blink": 45.0,
+        "jaw": 69.60977733619973
+      },
+      "max_lid_output_deg": 6.856686227027089e-13,
+      "max_lid_command_deg": 6.856686227027089e-13,
+      "max_operating_limit_error_deg": 0.0,
+      "profile_holds_s": null,
+      "simultaneous_motor_profiles": null,
+      "blink_start_schedule_s": [],
+      "motion": {
+        "steady_bilateral_gaze_error_max_deg": 5.235126212466385,
+        "last_gaze_error_deg": [
+          5.235107023107783,
+          5.235126212466385
+        ],
+        "last_gaze_elevation_deg": [
+          6.465914330045137,
+          6.465913285574722
+        ],
+        "last_target_elevation_deg": [
+          10.302634089709429,
+          10.302634100218233
+        ],
+        "target_detected": true
+      },
+      "motion_pass": true,
+      "collision_pass": true,
+      "torque_pass": true,
+      "transmission_pass": true,
+      "limit_pass": true,
+      "pass": true,
+      "wall_s": 2.375,
+      "trace": "traces/S02-00.npz"
+    },
+    {
+      "trial": "look_reach",
+      "kind": "reach",
+      "direction": 0,
+      "time_s": 3.0,
+      "state_valid": true,
+      "samples": 3001,
+      "contacts_for_judgment": {},
+      "left_link_shell_record_only": {
+        "Cranium/blink_rod_L_0": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            0.0,
+            0.0,
+            0.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            0.0,
+            0.0,
+            -0.803192138672
+          ]
+        },
+        "Cranium/blink_rod_L_1": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            0.0,
+            0.0,
+            0.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            0.0,
+            0.0,
+            -0.803192138672
+          ]
+        }
+      },
+      "eligible_pairs": 4304,
+      "exact_distance_queries": 316,
+      "pose_samples_checked": 825,
+      "torque": {
+        "eye_yaw": {
+          "motor_peak_Nm": 2.1599340154984659e-19,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "eye_pitch": {
+          "motor_peak_Nm": 0.00032437181048449414,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            -0.3887711016419362,
+            -0.3722735231055633
+          ]
+        },
+        "blink": {
+          "motor_peak_Nm": 1.3997559273451672e-05,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            6.2975052121924335,
+            6.2975052121924335
+          ]
+        },
+        "neck_yaw": {
+          "motor_peak_Nm": 0.00010088731599717036,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "neck_pitch": {
+          "motor_peak_Nm": 0.08670573380639218,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "jaw": {
+          "motor_peak_Nm": 0.05898946165491963,
+          "continuous_limit_Nm": 0.104,
+          "peak_limit_Nm": 0.26,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "min_transmission_deg": {
+        "eye_yaw": 57.53398618457315,
+        "eye_pitch": 47.0469624237248,
+        "blink": 45.0,
+        "jaw": 69.60977733619973
+      },
+      "max_lid_output_deg": 6.856686227027089e-13,
+      "max_lid_command_deg": 6.856686227027089e-13,
+      "max_operating_limit_error_deg": 0.0,
+      "profile_holds_s": null,
+      "simultaneous_motor_profiles": null,
+      "blink_start_schedule_s": [],
+      "motion": {
+        "steady_bilateral_gaze_error_max_deg": 8.680879364088604,
+        "last_gaze_error_deg": [
+          8.680868897929654,
+          8.680879364088604
+        ],
+        "last_gaze_elevation_deg": [
+          17.667130514474326,
+          17.667128901996705
+        ],
+        "last_target_elevation_deg": [
+          9.836915626741314,
+          9.836915648194037
+        ],
+        "target_detected": true
+      },
+      "motion_pass": true,
+      "collision_pass": true,
+      "torque_pass": true,
+      "transmission_pass": true,
+      "limit_pass": true,
+      "pass": true,
+      "wall_s": 3.014999999999418,
+      "trace": "traces/S02-01.npz"
+    }
+  ],
+  "S03": [
+    {
+      "trial": "blink_50",
+      "kind": "blink",
+      "direction": 0,
+      "time_s": 354.327,
+      "state_valid": true,
+      "samples": 354328,
+      "contacts_for_judgment": {},
+      "left_link_shell_record_only": {
+        "Cranium/blink_rod_L_0": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            0.0,
+            0.0,
+            0.0,
+            5.000000000000277,
+            5.000000000000277,
+            0.0,
+            0.0,
+            -0.803192138672
+          ]
+        },
+        "Cranium/blink_rod_L_1": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            0.0,
+            0.0,
+            0.0,
+            5.000000000000277,
+            5.000000000000277,
+            0.0,
+            0.0,
+            -0.803192138672
+          ]
+        }
+      },
+      "eligible_pairs": 4304,
+      "exact_distance_queries": 209,
+      "pose_samples_checked": 1360,
+      "torque": {
+        "eye_yaw": {
+          "motor_peak_Nm": 0.0,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "eye_pitch": {
+          "motor_peak_Nm": 0.00013686442492348282,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            -0.3722735231055633,
+            -0.3722735231055633
+          ]
+        },
+        "blink": {
+          "motor_peak_Nm": 0.0031770393681152015,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            4.505785139949026,
+            5.845391257325592
+          ]
+        },
+        "neck_yaw": {
+          "motor_peak_Nm": 1.0426394326383154e-20,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "neck_pitch": {
+          "motor_peak_Nm": 0.04893660768472417,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "jaw": {
+          "motor_peak_Nm": 0.05581420483316459,
+          "continuous_limit_Nm": 0.104,
+          "peak_limit_Nm": 0.26,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "min_transmission_deg": {
+        "eye_yaw": 57.53398618457315,
+        "eye_pitch": 59.08335979763013,
+        "blink": 45.82513719884187,
+        "jaw": 69.60977733619973
+      },
+      "max_lid_output_deg": 84.99999999999783,
+      "max_lid_command_deg": 84.99999999999783,
+      "max_operating_limit_error_deg": 0.0,
+      "profile_holds_s": null,
+      "simultaneous_motor_profiles": null,
+      "blink_start_schedule_s": [
+        5.626,
+        13.682,
+        21.732,
+        30.723,
+        35.931,
+        41.396,
+        46.384,
+        51.818,
+        60.152,
+        65.044,
+        72.22200000000001,
+        77.592,
+        83.421,
+        90.031,
+        98.956,
+        106.574,
+        110.806,
+        116.528,
+        121.515,
+        130.631,
+        139.39600000000002,
+        148.141,
+        157.001,
+        165.39600000000002,
+        174.957,
+        183.632,
+        189.245,
+        198.24,
+        205.165,
+        213.618,
+        220.984,
+        227.582,
+        233.808,
+        240.40800000000002,
+        246.347,
+        251.166,
+        259.988,
+        268.688,
+        278.456,
+        286.544,
+        293.853,
+        302.269,
+        307.188,
+        315.196,
+        321.873,
+        327.03000000000003,
+        332.335,
+        339.464,
+        345.058,
+        351.827
+      ],
+      "motion": {
+        "commanded": 50,
+        "L": {
+          "completed": 50,
+          "closed_band_count": 50,
+          "open_band_count": 50,
+          "closed_range_deg": [
+            84.99999999999783,
+            84.99999999999783
+          ],
+          "opened_range_deg": [
+            5.000000000000277,
+            5.000000000000277
+          ],
+          "duration_range_s": [
+            1.390216292035518,
+            1.3902162920356318
+          ],
+          "interval_range_s": [
+            4.231999999999999,
+            9.768000000000029
+          ],
+          "durations_ok": true,
+          "intervals_ok": true,
+          "cycles": [
+            {
+              "cycle": 1,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 5.6708918539822255,
+              "duration_s": 1.3902162920355492
+            },
+            {
+              "cycle": 2,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 13.726891853982226,
+              "duration_s": 1.39021629203555
+            },
+            {
+              "cycle": 3,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 21.776891853982224,
+              "duration_s": 1.39021629203555
+            },
+            {
+              "cycle": 4,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 30.767891853982224,
+              "duration_s": 1.39021629203555
+            },
+            {
+              "cycle": 5,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 35.975891853982226,
+              "duration_s": 1.3902162920355465
+            },
+            {
+              "cycle": 6,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 41.44089185398223,
+              "duration_s": 1.3902162920355465
+            },
+            {
+              "cycle": 7,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 46.42889185398223,
+              "duration_s": 1.3902162920355465
+            },
+            {
+              "cycle": 8,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 51.86289185398223,
+              "duration_s": 1.3902162920355465
+            },
+            {
+              "cycle": 9,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 60.19689185398223,
+              "duration_s": 1.3902162920355465
+            },
+            {
+              "cycle": 10,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 65.08889185398222,
+              "duration_s": 1.3902162920355607
+            },
+            {
+              "cycle": 11,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 72.26689185398222,
+              "duration_s": 1.3902162920355607
+            },
+            {
+              "cycle": 12,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 77.63689185398222,
+              "duration_s": 1.3902162920355607
+            },
+            {
+              "cycle": 13,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 83.46589185398223,
+              "duration_s": 1.3902162920355607
+            },
+            {
+              "cycle": 14,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 90.07589185398223,
+              "duration_s": 1.3902162920355607
+            },
+            {
+              "cycle": 15,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 99.00089185398222,
+              "duration_s": 1.3902162920355607
+            },
+            {
+              "cycle": 16,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 106.61889185398222,
+              "duration_s": 1.3902162920355607
+            },
+            {
+              "cycle": 17,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 110.85089185398222,
+              "duration_s": 1.3902162920355607
+            },
+            {
+              "cycle": 18,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 116.57289185398223,
+              "duration_s": 1.3902162920355607
+            },
+            {
+              "cycle": 19,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 121.55989185398222,
+              "duration_s": 1.3902162920355607
+            },
+            {
+              "cycle": 20,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 130.67589185398225,
+              "duration_s": 1.390216292035518
+            },
+            {
+              "cycle": 21,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 139.44089185398224,
+              "duration_s": 1.390216292035518
+            },
+            {
+              "cycle": 22,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 148.18589185398224,
+              "duration_s": 1.390216292035518
+            },
+            {
+              "cycle": 23,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 157.04589185398223,
+              "duration_s": 1.3902162920355465
+            },
+            {
+              "cycle": 24,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 165.44089185398224,
+              "duration_s": 1.3902162920355465
+            },
+            {
+              "cycle": 25,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 175.00189185398224,
+              "duration_s": 1.390216292035518
+            },
+            {
+              "cycle": 26,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 183.67689185398223,
+              "duration_s": 1.3902162920355465
+            },
+            {
+              "cycle": 27,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 189.28989185398223,
+              "duration_s": 1.3902162920355465
+            },
+            {
+              "cycle": 28,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 198.28489185398223,
+              "duration_s": 1.3902162920355465
+            },
+            {
+              "cycle": 29,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 205.20989185398224,
+              "duration_s": 1.390216292035518
+            },
+            {
+              "cycle": 30,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 213.66289185398225,
+              "duration_s": 1.390216292035518
+            },
+            {
+              "cycle": 31,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 221.02889185398223,
+              "duration_s": 1.3902162920355465
+            },
+            {
+              "cycle": 32,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 227.62689185398224,
+              "duration_s": 1.390216292035518
+            },
+            {
+              "cycle": 33,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 233.85289185398224,
+              "duration_s": 1.390216292035518
+            },
+            {
+              "cycle": 34,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 240.45289185398224,
+              "duration_s": 1.3902162920355465
+            },
+            {
+              "cycle": 35,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 246.39189185398223,
+              "duration_s": 1.3902162920355465
+            },
+            {
+              "cycle": 36,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 251.21089185398225,
+              "duration_s": 1.390216292035518
+            },
+            {
+              "cycle": 37,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 260.0328918539822,
+              "duration_s": 1.390216292035575
+            },
+            {
+              "cycle": 38,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 268.7328918539822,
+              "duration_s": 1.390216292035575
+            },
+            {
+              "cycle": 39,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 278.50089185398224,
+              "duration_s": 1.390216292035575
+            },
+            {
+              "cycle": 40,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 286.5888918539822,
+              "duration_s": 1.390216292035575
+            },
+            {
+              "cycle": 41,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 293.89789185398223,
+              "duration_s": 1.390216292035575
+            },
+            {
+              "cycle": 42,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 302.3138918539822,
+              "duration_s": 1.390216292035575
+            },
+            {
+              "cycle": 43,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 307.2328918539822,
+              "duration_s": 1.390216292035575
+            },
+            {
+              "cycle": 44,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 315.2408918539822,
+              "duration_s": 1.3902162920356318
+            },
+            {
+              "cycle": 45,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 321.9178918539822,
+              "duration_s": 1.390216292035575
+            },
+            {
+              "cycle": 46,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 327.0748918539822,
+              "duration_s": 1.3902162920356318
+            },
+            {
+              "cycle": 47,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 332.3798918539822,
+              "duration_s": 1.390216292035575
+            },
+            {
+              "cycle": 48,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 339.5088918539822,
+              "duration_s": 1.390216292035575
+            },
+            {
+              "cycle": 49,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 345.1028918539822,
+              "duration_s": 1.390216292035575
+            },
+            {
+              "cycle": 50,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 351.8718918539822,
+              "duration_s": 1.390216292035575
+            }
+          ]
+        },
+        "R": {
+          "completed": 50,
+          "closed_band_count": 50,
+          "open_band_count": 50,
+          "closed_range_deg": [
+            84.99999999999783,
+            84.99999999999783
+          ],
+          "opened_range_deg": [
+            5.000000000000277,
+            5.000000000000277
+          ],
+          "duration_range_s": [
+            1.390216292035518,
+            1.3902162920356318
+          ],
+          "interval_range_s": [
+            4.231999999999999,
+            9.768000000000029
+          ],
+          "durations_ok": true,
+          "intervals_ok": true,
+          "cycles": [
+            {
+              "cycle": 1,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 5.6708918539822255,
+              "duration_s": 1.3902162920355492
+            },
+            {
+              "cycle": 2,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 13.726891853982226,
+              "duration_s": 1.39021629203555
+            },
+            {
+              "cycle": 3,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 21.776891853982224,
+              "duration_s": 1.39021629203555
+            },
+            {
+              "cycle": 4,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 30.767891853982224,
+              "duration_s": 1.39021629203555
+            },
+            {
+              "cycle": 5,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 35.975891853982226,
+              "duration_s": 1.3902162920355465
+            },
+            {
+              "cycle": 6,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 41.44089185398223,
+              "duration_s": 1.3902162920355465
+            },
+            {
+              "cycle": 7,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 46.42889185398223,
+              "duration_s": 1.3902162920355465
+            },
+            {
+              "cycle": 8,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 51.86289185398223,
+              "duration_s": 1.3902162920355465
+            },
+            {
+              "cycle": 9,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 60.19689185398223,
+              "duration_s": 1.3902162920355465
+            },
+            {
+              "cycle": 10,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 65.08889185398222,
+              "duration_s": 1.3902162920355607
+            },
+            {
+              "cycle": 11,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 72.26689185398222,
+              "duration_s": 1.3902162920355607
+            },
+            {
+              "cycle": 12,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 77.63689185398222,
+              "duration_s": 1.3902162920355607
+            },
+            {
+              "cycle": 13,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 83.46589185398223,
+              "duration_s": 1.3902162920355607
+            },
+            {
+              "cycle": 14,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 90.07589185398223,
+              "duration_s": 1.3902162920355607
+            },
+            {
+              "cycle": 15,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 99.00089185398222,
+              "duration_s": 1.3902162920355607
+            },
+            {
+              "cycle": 16,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 106.61889185398222,
+              "duration_s": 1.3902162920355607
+            },
+            {
+              "cycle": 17,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 110.85089185398222,
+              "duration_s": 1.3902162920355607
+            },
+            {
+              "cycle": 18,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 116.57289185398223,
+              "duration_s": 1.3902162920355607
+            },
+            {
+              "cycle": 19,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 121.55989185398222,
+              "duration_s": 1.3902162920355607
+            },
+            {
+              "cycle": 20,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 130.67589185398225,
+              "duration_s": 1.390216292035518
+            },
+            {
+              "cycle": 21,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 139.44089185398224,
+              "duration_s": 1.390216292035518
+            },
+            {
+              "cycle": 22,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 148.18589185398224,
+              "duration_s": 1.390216292035518
+            },
+            {
+              "cycle": 23,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 157.04589185398223,
+              "duration_s": 1.3902162920355465
+            },
+            {
+              "cycle": 24,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 165.44089185398224,
+              "duration_s": 1.3902162920355465
+            },
+            {
+              "cycle": 25,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 175.00189185398224,
+              "duration_s": 1.390216292035518
+            },
+            {
+              "cycle": 26,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 183.67689185398223,
+              "duration_s": 1.3902162920355465
+            },
+            {
+              "cycle": 27,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 189.28989185398223,
+              "duration_s": 1.3902162920355465
+            },
+            {
+              "cycle": 28,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 198.28489185398223,
+              "duration_s": 1.3902162920355465
+            },
+            {
+              "cycle": 29,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 205.20989185398224,
+              "duration_s": 1.390216292035518
+            },
+            {
+              "cycle": 30,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 213.66289185398225,
+              "duration_s": 1.390216292035518
+            },
+            {
+              "cycle": 31,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 221.02889185398223,
+              "duration_s": 1.3902162920355465
+            },
+            {
+              "cycle": 32,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 227.62689185398224,
+              "duration_s": 1.390216292035518
+            },
+            {
+              "cycle": 33,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 233.85289185398224,
+              "duration_s": 1.390216292035518
+            },
+            {
+              "cycle": 34,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 240.45289185398224,
+              "duration_s": 1.3902162920355465
+            },
+            {
+              "cycle": 35,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 246.39189185398223,
+              "duration_s": 1.3902162920355465
+            },
+            {
+              "cycle": 36,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 251.21089185398225,
+              "duration_s": 1.390216292035518
+            },
+            {
+              "cycle": 37,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 260.0328918539822,
+              "duration_s": 1.390216292035575
+            },
+            {
+              "cycle": 38,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 268.7328918539822,
+              "duration_s": 1.390216292035575
+            },
+            {
+              "cycle": 39,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 278.50089185398224,
+              "duration_s": 1.390216292035575
+            },
+            {
+              "cycle": 40,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 286.5888918539822,
+              "duration_s": 1.390216292035575
+            },
+            {
+              "cycle": 41,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 293.89789185398223,
+              "duration_s": 1.390216292035575
+            },
+            {
+              "cycle": 42,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 302.3138918539822,
+              "duration_s": 1.390216292035575
+            },
+            {
+              "cycle": 43,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 307.2328918539822,
+              "duration_s": 1.390216292035575
+            },
+            {
+              "cycle": 44,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 315.2408918539822,
+              "duration_s": 1.3902162920356318
+            },
+            {
+              "cycle": 45,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 321.9178918539822,
+              "duration_s": 1.390216292035575
+            },
+            {
+              "cycle": 46,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 327.0748918539822,
+              "duration_s": 1.3902162920356318
+            },
+            {
+              "cycle": 47,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 332.3798918539822,
+              "duration_s": 1.390216292035575
+            },
+            {
+              "cycle": 48,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 339.5088918539822,
+              "duration_s": 1.390216292035575
+            },
+            {
+              "cycle": 49,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 345.1028918539822,
+              "duration_s": 1.390216292035575
+            },
+            {
+              "cycle": 50,
+              "peak_deg": 84.99999999999783,
+              "rest_deg": 5.000000000000277,
+              "before_deg": 5.000000000000277,
+              "reached_closed_band": true,
+              "settled_open_band": true,
+              "started_open_band": true,
+              "started_s": 351.8718918539822,
+              "duration_s": 1.390216292035575
+            }
+          ]
+        }
+      },
+      "motion_pass": true,
+      "collision_pass": true,
+      "torque_pass": true,
+      "transmission_pass": true,
+      "limit_pass": true,
+      "pass": true,
+      "wall_s": 2.264999999999418,
+      "trace": "traces/S03-00.npz"
+    }
+  ],
+  "S04": [
+    {
+      "trial": "jaw_-15",
+      "kind": "jaw",
+      "direction": 0,
+      "time_s": 4.4,
+      "state_valid": true,
+      "samples": 4401,
+      "contacts_for_judgment": {},
+      "left_link_shell_record_only": {
+        "Cranium/blink_rod_L_0": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            0.0,
+            0.0,
+            0.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            0.0,
+            -14.999999999999998,
+            -0.803192138672
+          ]
+        },
+        "Cranium/blink_rod_L_1": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            0.0,
+            0.0,
+            0.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            0.0,
+            -14.999999999999998,
+            -0.803192138672
+          ]
+        }
+      },
+      "eligible_pairs": 4304,
+      "exact_distance_queries": 442,
+      "pose_samples_checked": 2901,
+      "torque": {
+        "eye_yaw": {
+          "motor_peak_Nm": 2.168404344971009e-19,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "eye_pitch": {
+          "motor_peak_Nm": 0.00020747545611949898,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            -0.3722735231055633,
+            -0.3722735231055633
+          ]
+        },
+        "blink": {
+          "motor_peak_Nm": 5.692608027491429e-18,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            6.2975052121924335,
+            6.2975052121924335
+          ]
+        },
+        "neck_yaw": {
+          "motor_peak_Nm": 3.7903093475719155e-05,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "neck_pitch": {
+          "motor_peak_Nm": 0.02270719964685672,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "jaw": {
+          "motor_peak_Nm": 0.05785300117400523,
+          "continuous_limit_Nm": 0.104,
+          "peak_limit_Nm": 0.26,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "min_transmission_deg": {
+        "eye_yaw": 57.53398618457315,
+        "eye_pitch": 59.08335979763013,
+        "blink": 45.0,
+        "jaw": 69.60977733619973
+      },
+      "max_lid_output_deg": 6.856686227027089e-13,
+      "max_lid_command_deg": 6.856686227027089e-13,
+      "max_operating_limit_error_deg": 0.0,
+      "profile_holds_s": [
+        1.7999999999999998,
+        2.35,
+        3.8,
+        4.4
+      ],
+      "simultaneous_motor_profiles": null,
+      "blink_start_schedule_s": [],
+      "motion": {
+        "neck_pitch_command_deg": -15.0,
+        "neck_pitch_open_hold_deg": -14.999999999999998,
+        "closed_tooth_datum_deg": -0.803192138672,
+        "open_command_deg": 12.995635986328,
+        "open_hold_deg": 12.995635986328,
+        "close_hold_deg": -0.8031921386719993,
+        "tip_drop_mm": 27.643133674098166,
+        "max_open_deg": 12.995635986328,
+        "peak_motor_speed_deg_s": 17.84331223060345,
+        "open_hold_error_limit_deg": 0.087890625,
+        "close_hold_error_limit_deg": 0.087890625,
+        "tip_drop_target_mm": 6.7
+      },
+      "motion_pass": true,
+      "collision_pass": true,
+      "torque_pass": true,
+      "transmission_pass": true,
+      "limit_pass": true,
+      "pass": true,
+      "wall_s": 2.4689999999973224,
+      "trace": "traces/S04-00.npz"
+    },
+    {
+      "trial": "jaw_+0",
+      "kind": "jaw",
+      "direction": 0,
+      "time_s": 4.4,
+      "state_valid": true,
+      "samples": 4401,
+      "contacts_for_judgment": {},
+      "left_link_shell_record_only": {
+        "Cranium/blink_rod_L_0": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            0.0,
+            0.0,
+            0.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            0.0,
+            0.0,
+            -0.803192138672
+          ]
+        },
+        "Cranium/blink_rod_L_1": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            0.0,
+            0.0,
+            0.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            0.0,
+            0.0,
+            -0.803192138672
+          ]
+        }
+      },
+      "eligible_pairs": 4304,
+      "exact_distance_queries": 498,
+      "pose_samples_checked": 2901,
+      "torque": {
+        "eye_yaw": {
+          "motor_peak_Nm": 0.0,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "eye_pitch": {
+          "motor_peak_Nm": 0.00013686442492348547,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            -0.3722735231055633,
+            -0.3722735231055633
+          ]
+        },
+        "blink": {
+          "motor_peak_Nm": 5.950106043456736e-18,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            6.2975052121924335,
+            6.2975052121924335
+          ]
+        },
+        "neck_yaw": {
+          "motor_peak_Nm": 3.0458894146895995e-05,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "neck_pitch": {
+          "motor_peak_Nm": 0.048925865008933825,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "jaw": {
+          "motor_peak_Nm": 0.05581420483316459,
+          "continuous_limit_Nm": 0.104,
+          "peak_limit_Nm": 0.26,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "min_transmission_deg": {
+        "eye_yaw": 57.53398618457315,
+        "eye_pitch": 59.08335979763013,
+        "blink": 45.0,
+        "jaw": 69.60977733619973
+      },
+      "max_lid_output_deg": 6.856686227027089e-13,
+      "max_lid_command_deg": 6.856686227027089e-13,
+      "max_operating_limit_error_deg": 0.0,
+      "profile_holds_s": [
+        1.7999999999999998,
+        2.35,
+        3.8,
+        4.4
+      ],
+      "simultaneous_motor_profiles": null,
+      "blink_start_schedule_s": [],
+      "motion": {
+        "neck_pitch_command_deg": 0.0,
+        "neck_pitch_open_hold_deg": 0.0,
+        "closed_tooth_datum_deg": -0.803192138672,
+        "open_command_deg": 12.995635986328,
+        "open_hold_deg": 12.995635986328,
+        "close_hold_deg": -0.8031921386719993,
+        "tip_drop_mm": 23.73866640301764,
+        "max_open_deg": 12.995635986328,
+        "peak_motor_speed_deg_s": 17.84331223060345,
+        "open_hold_error_limit_deg": 0.087890625,
+        "close_hold_error_limit_deg": 0.087890625,
+        "tip_drop_target_mm": 6.7
+      },
+      "motion_pass": true,
+      "collision_pass": true,
+      "torque_pass": true,
+      "transmission_pass": true,
+      "limit_pass": true,
+      "pass": true,
+      "wall_s": 2.577999999994063,
+      "trace": "traces/S04-01.npz"
+    },
+    {
+      "trial": "jaw_+4",
+      "kind": "jaw",
+      "direction": 0,
+      "time_s": 4.4,
+      "state_valid": true,
+      "samples": 4401,
+      "contacts_for_judgment": {},
+      "left_link_shell_record_only": {
+        "Cranium/blink_rod_L_0": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            0.0,
+            0.0,
+            0.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            0.0,
+            4.0,
+            -0.803192138672
+          ]
+        },
+        "Cranium/blink_rod_L_1": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            0.0,
+            0.0,
+            0.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            0.0,
+            4.0,
+            -0.803192138672
+          ]
+        }
+      },
+      "eligible_pairs": 4304,
+      "exact_distance_queries": 509,
+      "pose_samples_checked": 2901,
+      "torque": {
+        "eye_yaw": {
+          "motor_peak_Nm": 4.086933970501999e-20,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "eye_pitch": {
+          "motor_peak_Nm": 0.00011624315364393745,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            -0.3722735231055633,
+            -0.3722735231055633
+          ]
+        },
+        "blink": {
+          "motor_peak_Nm": 5.950106043456736e-18,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            6.2975052121924335,
+            6.2975052121924335
+          ]
+        },
+        "neck_yaw": {
+          "motor_peak_Nm": 2.812930045674205e-05,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "neck_pitch": {
+          "motor_peak_Nm": 0.055423778395163686,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "jaw": {
+          "motor_peak_Nm": 0.05461617516212715,
+          "continuous_limit_Nm": 0.104,
+          "peak_limit_Nm": 0.26,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "min_transmission_deg": {
+        "eye_yaw": 57.53398618457315,
+        "eye_pitch": 59.08335979763013,
+        "blink": 45.0,
+        "jaw": 69.60977733619973
+      },
+      "max_lid_output_deg": 6.856686227027089e-13,
+      "max_lid_command_deg": 6.856686227027089e-13,
+      "max_operating_limit_error_deg": 0.0,
+      "profile_holds_s": [
+        1.7999999999999998,
+        2.35,
+        3.8,
+        4.4
+      ],
+      "simultaneous_motor_profiles": null,
+      "blink_start_schedule_s": [],
+      "motion": {
+        "neck_pitch_command_deg": 4.0,
+        "neck_pitch_open_hold_deg": 4.0,
+        "closed_tooth_datum_deg": -0.803192138672,
+        "open_command_deg": 12.995635986328,
+        "open_hold_deg": 12.995635986328,
+        "close_hold_deg": -0.8031921386719993,
+        "tip_drop_mm": 22.410508003630287,
+        "max_open_deg": 12.995635986328,
+        "peak_motor_speed_deg_s": 17.84331223060345,
+        "open_hold_error_limit_deg": 0.087890625,
+        "close_hold_error_limit_deg": 0.087890625,
+        "tip_drop_target_mm": 6.7
+      },
+      "motion_pass": true,
+      "collision_pass": true,
+      "torque_pass": true,
+      "transmission_pass": true,
+      "limit_pass": true,
+      "pass": true,
+      "wall_s": 2.7339999999967404,
+      "trace": "traces/S04-02.npz"
+    }
+  ],
+  "worst": [
+    {
+      "trial": "together_-1_-1",
+      "kind": "worst",
+      "direction": 0,
+      "time_s": 8.4,
+      "state_valid": true,
+      "samples": 8401,
+      "contacts_for_judgment": {},
+      "left_link_shell_record_only": {
+        "Cranium/blink_rod_L_0": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            -14.999999999999998,
+            -14.999999999999998,
+            -7.999999999999943,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            -55.0,
+            -14.999999999999998,
+            -0.803192138672
+          ]
+        },
+        "Cranium/blink_rod_L_1": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            -14.999999999999998,
+            -14.999999999999998,
+            -7.999999999999943,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            -55.0,
+            -14.999999999999998,
+            -0.803192138672
+          ]
+        }
+      },
+      "eligible_pairs": 4304,
+      "exact_distance_queries": 1275,
+      "pose_samples_checked": 5833,
+      "torque": {
+        "eye_yaw": {
+          "motor_peak_Nm": 0.0005947138287601338,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "eye_pitch": {
+          "motor_peak_Nm": 0.0005201899936741421,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            -0.3887711016419362,
+            -0.3471202591110655
+          ]
+        },
+        "blink": {
+          "motor_peak_Nm": 0.011842270371247646,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            4.505802227109956,
+            6.2975052121924335
+          ]
+        },
+        "neck_yaw": {
+          "motor_peak_Nm": 0.04921219985345797,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "neck_pitch": {
+          "motor_peak_Nm": 0.09057550145575785,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "jaw": {
+          "motor_peak_Nm": 0.05851833108155122,
+          "continuous_limit_Nm": 0.104,
+          "peak_limit_Nm": 0.26,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "min_transmission_deg": {
+        "eye_yaw": 42.53398618457317,
+        "eye_pitch": 47.0469624237248,
+        "blink": 45.0,
+        "jaw": 69.60977733619973
+      },
+      "max_lid_output_deg": 86.99999999999909,
+      "max_lid_command_deg": 86.99999999999909,
+      "max_operating_limit_error_deg": 0.0,
+      "profile_holds_s": [
+        3.3153747342574373,
+        4.3,
+        7.215374734257438,
+        8.4
+      ],
+      "simultaneous_motor_profiles": {
+        "eye_yaw": {
+          "leg_s": 0.5312444071355608,
+          "command_motor_speed_deg_s": 103.05
+        },
+        "eye_pitch": {
+          "leg_s": 0.7639635168940986,
+          "command_motor_speed_deg_s": 82.44
+        },
+        "blink": {
+          "leg_s": 0.22993551215314206,
+          "command_motor_speed_deg_s": 152.90760782596556
+        },
+        "neck_yaw": {
+          "leg_s": 2.9153747342574374,
+          "command_motor_speed_deg_s": 39.846
+        },
+        "neck_pitch": {
+          "leg_s": 0.8494646577909937,
+          "command_motor_speed_deg_s": 26.106
+        },
+        "jaw": {
+          "leg_s": 0.5110529305095829,
+          "command_motor_speed_deg_s": 48.09
+        }
+      },
+      "blink_start_schedule_s": [],
+      "motion": {
+        "start_command_deg": [
+          -15.0,
+          -8.0,
+          0.0,
+          -55.0,
+          -15.0,
+          -0.803192138672
+        ],
+        "other_end_command_deg": [
+          15.0,
+          8.0,
+          87.0,
+          55.0,
+          4.0,
+          12.995635986328
+        ],
+        "holds": [
+          {
+            "goal_deg": [
+              15.0,
+              8.0,
+              87.0,
+              55.0,
+              4.0,
+              12.995635986328
+            ],
+            "actual_output_deg": [
+              14.999999999999998,
+              8.0,
+              86.99999999999909,
+              55.0,
+              4.0,
+              12.995635986328
+            ],
+            "actual_right_eye_yaw_deg": 14.999999999999998,
+            "actual_right_lid_deg": 86.99999999999909,
+            "motor_error_deg": [
+              1.7763568394002505e-15,
+              0.0,
+              1.4210854715202004e-13,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "endpoint_reached": true
+          },
+          {
+            "goal_deg": [
+              -15.0,
+              -8.0,
+              0.0,
+              -55.0,
+              -15.0,
+              -0.803192138672
+            ],
+            "actual_output_deg": [
+              -14.999999999999998,
+              -7.999999999999943,
+              6.856686227027089e-13,
+              -55.0,
+              -14.999999999999998,
+              -0.8031921386719993
+            ],
+            "actual_right_eye_yaw_deg": -14.999999999999998,
+            "actual_right_lid_deg": 6.856686227027089e-13,
+            "motor_error_deg": [
+              1.7763568394002505e-15,
+              1.1368683772161603e-13,
+              1.4210854715202004e-13,
+              0.0,
+              1.7763568394002505e-15,
+              6.661338147750939e-16
+            ],
+            "endpoint_reached": true
+          }
+        ]
+      },
+      "motion_pass": true,
+      "collision_pass": true,
+      "torque_pass": true,
+      "transmission_pass": true,
+      "limit_pass": true,
+      "pass": true,
+      "wall_s": 5.514999999999418,
+      "trace": "traces/worst-00.npz"
+    },
+    {
+      "trial": "together_+1_-1",
+      "kind": "worst",
+      "direction": 0,
+      "time_s": 8.4,
+      "state_valid": true,
+      "samples": 8401,
+      "contacts_for_judgment": {},
+      "left_link_shell_record_only": {
+        "Cranium/blink_rod_L_0": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            14.999999999999998,
+            14.999999999999998,
+            -7.999999999999943,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            55.0,
+            -14.999999999999998,
+            -0.803192138672
+          ]
+        },
+        "Cranium/blink_rod_L_1": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            14.999999999999998,
+            14.999999999999998,
+            -7.999999999999943,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            55.0,
+            -14.999999999999998,
+            -0.803192138672
+          ]
+        }
+      },
+      "eligible_pairs": 4304,
+      "exact_distance_queries": 1270,
+      "pose_samples_checked": 5833,
+      "torque": {
+        "eye_yaw": {
+          "motor_peak_Nm": 0.0005947138287601335,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "eye_pitch": {
+          "motor_peak_Nm": 0.0005211890241365976,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            -0.3887711016419362,
+            -0.3471202591110655
+          ]
+        },
+        "blink": {
+          "motor_peak_Nm": 0.011842270371247639,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            4.505802227109956,
+            6.2975052121924335
+          ]
+        },
+        "neck_yaw": {
+          "motor_peak_Nm": 0.04980105561491899,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "neck_pitch": {
+          "motor_peak_Nm": 0.09076634123669292,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "jaw": {
+          "motor_peak_Nm": 0.058544265342334194,
+          "continuous_limit_Nm": 0.104,
+          "peak_limit_Nm": 0.26,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "min_transmission_deg": {
+        "eye_yaw": 42.53398618457317,
+        "eye_pitch": 47.0469624237248,
+        "blink": 45.0,
+        "jaw": 69.60977733619973
+      },
+      "max_lid_output_deg": 86.99999999999909,
+      "max_lid_command_deg": 86.99999999999909,
+      "max_operating_limit_error_deg": 0.0,
+      "profile_holds_s": [
+        3.3153747342574373,
+        4.3,
+        7.215374734257438,
+        8.4
+      ],
+      "simultaneous_motor_profiles": {
+        "eye_yaw": {
+          "leg_s": 0.5312444071355608,
+          "command_motor_speed_deg_s": 103.05
+        },
+        "eye_pitch": {
+          "leg_s": 0.7639635168940986,
+          "command_motor_speed_deg_s": 82.44
+        },
+        "blink": {
+          "leg_s": 0.22993551215314206,
+          "command_motor_speed_deg_s": 152.90760782596556
+        },
+        "neck_yaw": {
+          "leg_s": 2.9153747342574374,
+          "command_motor_speed_deg_s": 39.846
+        },
+        "neck_pitch": {
+          "leg_s": 0.8494646577909937,
+          "command_motor_speed_deg_s": 26.106
+        },
+        "jaw": {
+          "leg_s": 0.5110529305095829,
+          "command_motor_speed_deg_s": 48.09
+        }
+      },
+      "blink_start_schedule_s": [],
+      "motion": {
+        "start_command_deg": [
+          15.0,
+          -8.0,
+          0.0,
+          55.0,
+          -15.0,
+          -0.803192138672
+        ],
+        "other_end_command_deg": [
+          -15.0,
+          8.0,
+          87.0,
+          -55.0,
+          4.0,
+          12.995635986328
+        ],
+        "holds": [
+          {
+            "goal_deg": [
+              -15.0,
+              8.0,
+              87.0,
+              -55.0,
+              4.0,
+              12.995635986328
+            ],
+            "actual_output_deg": [
+              -14.999999999999998,
+              8.0,
+              86.99999999999909,
+              -55.0,
+              4.0,
+              12.995635986328
+            ],
+            "actual_right_eye_yaw_deg": -14.999999999999998,
+            "actual_right_lid_deg": 86.99999999999909,
+            "motor_error_deg": [
+              1.7763568394002505e-15,
+              0.0,
+              1.4210854715202004e-13,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "endpoint_reached": true
+          },
+          {
+            "goal_deg": [
+              15.0,
+              -8.0,
+              0.0,
+              55.0,
+              -15.0,
+              -0.803192138672
+            ],
+            "actual_output_deg": [
+              14.999999999999998,
+              -7.999999999999943,
+              6.856686227027089e-13,
+              55.0,
+              -14.999999999999998,
+              -0.8031921386719993
+            ],
+            "actual_right_eye_yaw_deg": 14.999999999999998,
+            "actual_right_lid_deg": 6.856686227027089e-13,
+            "motor_error_deg": [
+              1.7763568394002505e-15,
+              1.1368683772161603e-13,
+              1.4210854715202004e-13,
+              0.0,
+              1.7763568394002505e-15,
+              6.661338147750939e-16
+            ],
+            "endpoint_reached": true
+          }
+        ]
+      },
+      "motion_pass": true,
+      "collision_pass": true,
+      "torque_pass": true,
+      "transmission_pass": true,
+      "limit_pass": true,
+      "pass": true,
+      "wall_s": 5.35899999999674,
+      "trace": "traces/worst-01.npz"
+    },
+    {
+      "trial": "together_-1_+1",
+      "kind": "worst",
+      "direction": 0,
+      "time_s": 8.4,
+      "state_valid": true,
+      "samples": 8401,
+      "contacts_for_judgment": {},
+      "left_link_shell_record_only": {
+        "Cranium/blink_rod_L_0": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            -14.999999999999998,
+            -14.999999999999998,
+            8.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            -55.0,
+            4.0,
+            -0.803192138672
+          ]
+        },
+        "Cranium/blink_rod_L_1": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            -14.999999999999998,
+            -14.999999999999998,
+            8.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            -55.0,
+            4.0,
+            -0.803192138672
+          ]
+        }
+      },
+      "eligible_pairs": 4304,
+      "exact_distance_queries": 1032,
+      "pose_samples_checked": 5833,
+      "torque": {
+        "eye_yaw": {
+          "motor_peak_Nm": 0.000594713828760134,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "eye_pitch": {
+          "motor_peak_Nm": 0.0005211890241365977,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            -0.3887711016419362,
+            -0.3471202591110655
+          ]
+        },
+        "blink": {
+          "motor_peak_Nm": 0.011822062832371649,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            4.505802227109956,
+            6.2975052121924335
+          ]
+        },
+        "neck_yaw": {
+          "motor_peak_Nm": 0.04925252164466442,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "neck_pitch": {
+          "motor_peak_Nm": 0.09040761681441334,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "jaw": {
+          "motor_peak_Nm": 0.05926164270071718,
+          "continuous_limit_Nm": 0.104,
+          "peak_limit_Nm": 0.26,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "min_transmission_deg": {
+        "eye_yaw": 42.53398618457317,
+        "eye_pitch": 47.0469624237248,
+        "blink": 45.0,
+        "jaw": 69.60977733619973
+      },
+      "max_lid_output_deg": 86.99999999999909,
+      "max_lid_command_deg": 86.99999999999909,
+      "max_operating_limit_error_deg": 0.0,
+      "profile_holds_s": [
+        3.3153747342574373,
+        4.3,
+        7.215374734257438,
+        8.4
+      ],
+      "simultaneous_motor_profiles": {
+        "eye_yaw": {
+          "leg_s": 0.5312444071355608,
+          "command_motor_speed_deg_s": 103.05
+        },
+        "eye_pitch": {
+          "leg_s": 0.7639635168940986,
+          "command_motor_speed_deg_s": 82.44
+        },
+        "blink": {
+          "leg_s": 0.22993551215314206,
+          "command_motor_speed_deg_s": 152.90760782596556
+        },
+        "neck_yaw": {
+          "leg_s": 2.9153747342574374,
+          "command_motor_speed_deg_s": 39.846
+        },
+        "neck_pitch": {
+          "leg_s": 0.8494646577909937,
+          "command_motor_speed_deg_s": 26.106
+        },
+        "jaw": {
+          "leg_s": 0.5110529305095829,
+          "command_motor_speed_deg_s": 48.09
+        }
+      },
+      "blink_start_schedule_s": [],
+      "motion": {
+        "start_command_deg": [
+          -15.0,
+          8.0,
+          0.0,
+          -55.0,
+          4.0,
+          -0.803192138672
+        ],
+        "other_end_command_deg": [
+          15.0,
+          -8.0,
+          87.0,
+          55.0,
+          -15.0,
+          12.995635986328
+        ],
+        "holds": [
+          {
+            "goal_deg": [
+              15.0,
+              -8.0,
+              87.0,
+              55.0,
+              -15.0,
+              12.995635986328
+            ],
+            "actual_output_deg": [
+              14.999999999999998,
+              -7.999999999999943,
+              86.99999999999909,
+              55.0,
+              -14.999999999999998,
+              12.995635986328
+            ],
+            "actual_right_eye_yaw_deg": 14.999999999999998,
+            "actual_right_lid_deg": 86.99999999999909,
+            "motor_error_deg": [
+              1.7763568394002505e-15,
+              1.1368683772161603e-13,
+              1.4210854715202004e-13,
+              0.0,
+              1.7763568394002505e-15,
+              0.0
+            ],
+            "endpoint_reached": true
+          },
+          {
+            "goal_deg": [
+              -15.0,
+              8.0,
+              0.0,
+              -55.0,
+              4.0,
+              -0.803192138672
+            ],
+            "actual_output_deg": [
+              -14.999999999999998,
+              8.0,
+              6.856686227027089e-13,
+              -55.0,
+              4.0,
+              -0.8031921386719993
+            ],
+            "actual_right_eye_yaw_deg": -14.999999999999998,
+            "actual_right_lid_deg": 6.856686227027089e-13,
+            "motor_error_deg": [
+              1.7763568394002505e-15,
+              0.0,
+              1.4210854715202004e-13,
+              0.0,
+              0.0,
+              6.661338147750939e-16
+            ],
+            "endpoint_reached": true
+          }
+        ]
+      },
+      "motion_pass": true,
+      "collision_pass": true,
+      "torque_pass": true,
+      "transmission_pass": true,
+      "limit_pass": true,
+      "pass": true,
+      "wall_s": 4.921999999991385,
+      "trace": "traces/worst-02.npz"
+    },
+    {
+      "trial": "together_+1_+1",
+      "kind": "worst",
+      "direction": 0,
+      "time_s": 8.4,
+      "state_valid": true,
+      "samples": 8401,
+      "contacts_for_judgment": {},
+      "left_link_shell_record_only": {
+        "Cranium/blink_rod_L_0": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            14.999999999999998,
+            14.999999999999998,
+            8.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            55.0,
+            4.0,
+            -0.803192138672
+          ]
+        },
+        "Cranium/blink_rod_L_1": {
+          "first_sample_s": 0.0,
+          "pose_deg": [
+            14.999999999999998,
+            14.999999999999998,
+            8.0,
+            6.856686227027089e-13,
+            6.856686227027089e-13,
+            55.0,
+            4.0,
+            -0.803192138672
+          ]
+        }
+      },
+      "eligible_pairs": 4304,
+      "exact_distance_queries": 1040,
+      "pose_samples_checked": 5833,
+      "torque": {
+        "eye_yaw": {
+          "motor_peak_Nm": 0.000594713828760134,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "eye_pitch": {
+          "motor_peak_Nm": 0.000520189993674137,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            -0.3887711016419362,
+            -0.3471202591110655
+          ]
+        },
+        "blink": {
+          "motor_peak_Nm": 0.011822062832371652,
+          "continuous_limit_Nm": 0.043,
+          "peak_limit_Nm": 0.1075,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            4.505802227109956,
+            6.2975052121924335
+          ]
+        },
+        "neck_yaw": {
+          "motor_peak_Nm": 0.04951046174226845,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "neck_pitch": {
+          "motor_peak_Nm": 0.09022530278497717,
+          "continuous_limit_Nm": 0.28,
+          "peak_limit_Nm": 0.7,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "jaw": {
+          "motor_peak_Nm": 0.059237175408290606,
+          "continuous_limit_Nm": 0.104,
+          "peak_limit_Nm": 0.26,
+          "continuous_pass": true,
+          "peak_pass": true,
+          "local_d_output_per_d_motor_range": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "min_transmission_deg": {
+        "eye_yaw": 42.53398618457317,
+        "eye_pitch": 47.0469624237248,
+        "blink": 45.0,
+        "jaw": 69.60977733619973
+      },
+      "max_lid_output_deg": 86.99999999999909,
+      "max_lid_command_deg": 86.99999999999909,
+      "max_operating_limit_error_deg": 0.0,
+      "profile_holds_s": [
+        3.3153747342574373,
+        4.3,
+        7.215374734257438,
+        8.4
+      ],
+      "simultaneous_motor_profiles": {
+        "eye_yaw": {
+          "leg_s": 0.5312444071355608,
+          "command_motor_speed_deg_s": 103.05
+        },
+        "eye_pitch": {
+          "leg_s": 0.7639635168940986,
+          "command_motor_speed_deg_s": 82.44
+        },
+        "blink": {
+          "leg_s": 0.22993551215314206,
+          "command_motor_speed_deg_s": 152.90760782596556
+        },
+        "neck_yaw": {
+          "leg_s": 2.9153747342574374,
+          "command_motor_speed_deg_s": 39.846
+        },
+        "neck_pitch": {
+          "leg_s": 0.8494646577909937,
+          "command_motor_speed_deg_s": 26.106
+        },
+        "jaw": {
+          "leg_s": 0.5110529305095829,
+          "command_motor_speed_deg_s": 48.09
+        }
+      },
+      "blink_start_schedule_s": [],
+      "motion": {
+        "start_command_deg": [
+          15.0,
+          8.0,
+          0.0,
+          55.0,
+          4.0,
+          -0.803192138672
+        ],
+        "other_end_command_deg": [
+          -15.0,
+          -8.0,
+          87.0,
+          -55.0,
+          -15.0,
+          12.995635986328
+        ],
+        "holds": [
+          {
+            "goal_deg": [
+              -15.0,
+              -8.0,
+              87.0,
+              -55.0,
+              -15.0,
+              12.995635986328
+            ],
+            "actual_output_deg": [
+              -14.999999999999998,
+              -7.999999999999943,
+              86.99999999999909,
+              -55.0,
+              -14.999999999999998,
+              12.995635986328
+            ],
+            "actual_right_eye_yaw_deg": -14.999999999999998,
+            "actual_right_lid_deg": 86.99999999999909,
+            "motor_error_deg": [
+              1.7763568394002505e-15,
+              1.1368683772161603e-13,
+              1.4210854715202004e-13,
+              0.0,
+              1.7763568394002505e-15,
+              0.0
+            ],
+            "endpoint_reached": true
+          },
+          {
+            "goal_deg": [
+              15.0,
+              8.0,
+              0.0,
+              55.0,
+              4.0,
+              -0.803192138672
+            ],
+            "actual_output_deg": [
+              14.999999999999998,
+              8.0,
+              6.856686227027089e-13,
+              55.0,
+              4.0,
+              -0.8031921386719993
+            ],
+            "actual_right_eye_yaw_deg": 14.999999999999998,
+            "actual_right_lid_deg": 6.856686227027089e-13,
+            "motor_error_deg": [
+              1.7763568394002505e-15,
+              0.0,
+              1.4210854715202004e-13,
+              0.0,
+              0.0,
+              6.661338147750939e-16
+            ],
+            "endpoint_reached": true
+          }
+        ]
+      },
+      "motion_pass": true,
+      "collision_pass": true,
+      "torque_pass": true,
+      "transmission_pass": true,
+      "limit_pass": true,
+      "pass": true,
+      "wall_s": 4.937000000005355,
+      "trace": "traces/worst-03.npz"
+    }
+  ]
+}

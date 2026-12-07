@@ -1,0 +1,44 @@
+{
+  "parts": [
+    {
+      "source": "../../parts/MandibleMountedCandidate.stl",
+      "sha256": "22c1057e7e436715b6b371c762e72c7ebd7364ee7924409bcb0e1b1e93fcf22e",
+      "rotation_xyz_deg": [
+        35.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "plates": [
+    {
+      "id": 1,
+      "seconds": 15147.5888671875,
+      "warning": "",
+      "objects": [
+        "R5-V2-review.stl"
+      ],
+      "grams": 89.56523895263672
+    }
+  ],
+  "printer": "Bambu Lab P2S 0.4 nozzle",
+  "material": [
+    "Bambu PETG HF @BBL P2S 0.4 nozzle"
+  ],
+  "layer_mm": 0.20000000298023224,
+  "profile": {
+    "wall_loops": "2",
+    "sparse_infill_density": "15%",
+    "support_type": "normal(auto)",
+    "enable_support": "1",
+    "support_on_build_plate_only": "1"
+  },
+  "project": "J01-mandible.3mf",
+  "project_sha256": "f43eb55076356cdf6011ae5cf2ea4a4e12f02869d9a250c4b66f6aede7c5fad3",
+  "limit_seconds": 54000,
+  "support_review": null,
+  "stage7_names": [
+    "Mandible"
+  ],
+  "verified_receipt": "archive:r5-v2-motion/base/print/full/J01-mandible.json"
+}

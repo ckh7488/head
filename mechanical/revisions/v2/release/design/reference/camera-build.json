@@ -1,0 +1,267 @@
+{
+  "interface_revision": "r5-v2-int-chassis-08",
+  "interface_sha256": "dbd528de1e140e6a57d6d18a794f26ae6f141b17caec6584940e0385037ddb4b",
+  "stock_assembly_sha256": "2a50f5a128e886066cbee5a17bb285c53e91470169ff114774c941640e6bced0",
+  "assembly_step_sha256": "4be70915f09214347423b5c7fe85005f0af404dcead7d661c6a2b6512849fe53",
+  "chassis_attachment": {
+    "status": "both M3 passages and screw withdrawal verified; rigid camera extraction still blocked",
+    "face": "+Z",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "fastener": "M3 ISO 4762 to chassis; retain stock M2 board screws on carrier",
+    "points_xyz_mm": [
+      [
+        -12,
+        -62,
+        117
+      ],
+      [
+        12,
+        -62,
+        117
+      ]
+    ],
+    "module_keepout_above_seats_xyz_mm": [
+      [
+        -18.65,
+        -90,
+        117
+      ],
+      [
+        18.65,
+        -56.6,
+        126
+      ]
+    ],
+    "round_two_carrier_gusset_obstruction_z_mm": [
+      115.592,
+      116.9
+    ],
+    "round_three_carrier_bore_diameter_mm": 3.6,
+    "round_three_carrier_bore_min_z_mm": 115.2,
+    "round_three_carrier_shank_overlap_mm3": [
+      0.0,
+      0.0
+    ]
+  },
+  "chassis_shank_bore_xyz_mm": [
+    [
+      -12.0,
+      -62.0,
+      115.2
+    ],
+    [
+      12.0,
+      -62.0,
+      115.2
+    ]
+  ],
+  "chassis_shank_common_mm3": {
+    "-12.0": 0.0,
+    "12.0": 0.0
+  },
+  "board_mount": [
+    {
+      "point_xyz_mm": [
+        -14.0,
+        -85.75,
+        107.0
+      ],
+      "diameter_mm": 2.3
+    },
+    {
+      "point_xyz_mm": [
+        14.0,
+        -85.75,
+        107.0
+      ],
+      "diameter_mm": 2.3
+    }
+  ],
+  "lens_front_xyz_mm": [
+    0.0,
+    -101.0,
+    93.0
+  ],
+  "optical_axis": [
+    0.0,
+    -1.0,
+    0.0
+  ],
+  "parts": {
+    "CameraCarrier": {
+      "stl": "parts/CameraCarrier.stl",
+      "step": "parts/CameraCarrier.step",
+      "bounds_assembly_xyz_mm": [
+        [
+          -18.149613,
+          -85.75,
+          81.1
+        ],
+        [
+          18.14985,
+          -56.75,
+          122.0
+        ]
+      ],
+      "volume_mm3": 5720.142636953139
+    },
+    "CameraCableCover": {
+      "stl": "parts/CameraCableCover.stl",
+      "step": "parts/CameraCableCover.step",
+      "bounds_assembly_xyz_mm": [
+        [
+          -8.95,
+          -85.4,
+          87.0
+        ],
+        [
+          12.4,
+          -56.75,
+          92.0
+        ]
+      ],
+      "volume_mm3": 1395.118357236733
+    }
+  },
+  "references": {
+    "U20CAM_PCB": [
+      [
+        -16.0,
+        -87.95,
+        77.0
+      ],
+      [
+        16.0,
+        -85.75,
+        109.0
+      ]
+    ],
+    "U20CAM_Lens": [
+      [
+        -6.799366,
+        -101.0,
+        86.202537
+      ],
+      [
+        6.799366,
+        -88.1,
+        99.8
+      ]
+    ],
+    "OEM_Head_Tail": [
+      [
+        3.500609,
+        -82.378693,
+        81.433344
+      ],
+      [
+        9.593983,
+        -63.41004,
+        88.796198
+      ]
+    ],
+    "Eaton_Head_Splice": [
+      [
+        4.655158,
+        -70.93721,
+        77.425951
+      ],
+      [
+        10.264497,
+        -57.883388,
+        87.466334
+      ]
+    ],
+    "Eaton_Head_Fixed_Leg": [
+      [
+        6.10372,
+        -65.230891,
+        75.064571
+      ],
+      [
+        9.578994,
+        -56.829372,
+        84.433281
+      ]
+    ]
+  },
+  "stock_reference_intersection_mm3": {
+    "CameraCarrier": {
+      "U20CAM_PCB": 0.0,
+      "U20CAM_Lens": 0.0,
+      "OEM_Head_Tail": 0.0,
+      "Eaton_Head_Splice": 0.0,
+      "Eaton_Head_Fixed_Leg": 0.0
+    },
+    "CameraCableCover": {
+      "U20CAM_PCB": 0.0,
+      "U20CAM_Lens": 0.0,
+      "OEM_Head_Tail": 0.0,
+      "Eaton_Head_Splice": 0.0,
+      "Eaton_Head_Fixed_Leg": 0.0
+    }
+  },
+  "carrier_cover_common_mm3": 0.0,
+  "retainer": {
+    "plug_dimensions": {
+      "status": "CAD fit envelope pending measurement of the stock keyed plug",
+      "body_width_x_mm": 8,
+      "body_height_z_mm": 5,
+      "exposed_length_y_mm": 4.34,
+      "body_centre_assumed_at_stock_tail_entry": true,
+      "measurement_notes": "Measure the installed body width, height, exposed depth from PCB rear, cable outlet and flats on each half of the molded rear shoulder. Update center and relief if the keyed plug differs."
+    },
+    "roof_side_and_axial_gap_mm": 0.15,
+    "print_fit": "Measure printed cavity and real plug, finish or shim each side to <=0.15 mm",
+    "registered_plug_rear_centre_xyz_mm": [
+      5.5,
+      -81.41,
+      87.0
+    ],
+    "retention_wall_plane_y_mm": -81.25999999999999,
+    "retention_wall_thickness_mm": 3.0,
+    "cable_exit_bore_mm": 4.7,
+    "bore_axis_points_xyz_mm": [
+      [
+        5.43,
+        -83.1,
+        87.78
+      ],
+      [
+        5.58,
+        -75.4,
+        84.46
+      ]
+    ],
+    "cover_screw_axis_xyz_mm": [
+      [
+        -4.7,
+        -61.0,
+        92.0
+      ],
+      [
+        -4.7,
+        -67.65,
+        92.0
+      ]
+    ],
+    "cover_screws": "2 × ISO 4762 M3×8 + 2 × TC-M3×3 heat-set inserts, set flush with carrier",
+    "minimum_full_height_lip_width_mm": 1.2799999999999994,
+    "estimated_worst_bearing_area_one_lip_half_mm2": 3.0079999999999987,
+    "axial_10N_one_lip_mean_bearing_MPa": 3.3244680851063846,
+    "force_45deg_components_N": [
+      7.071067811865475,
+      7.071067811865475
+    ],
+    "force_path": [
+      "molded plug shoulder",
+      "split retainer wall",
+      "carrier",
+      "two chassis M3"
+    ]
+  }
+}

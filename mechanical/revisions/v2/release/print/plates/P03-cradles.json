@@ -1,0 +1,110 @@
+{
+  "parts": [
+    {
+      "source": "../../parts/PitchCradle_L.stl",
+      "sha256": "9534dbeff3c257deb5ee726f0283b5319e475cb10b033e9791f5dec6601d1dc0",
+      "rotation_xyz_deg": [
+        0,
+        0,
+        0
+      ],
+      "extents_mm": [
+        19.4551,
+        26.0227,
+        52.625
+      ],
+      "placed_name": "PitchCradle_L.stl"
+    },
+    {
+      "source": "../../parts/PitchCradle_R.stl",
+      "sha256": "ac725109db123c3802dc875d35bfed862683cc5eb9613ad99923ee71dbc8e782",
+      "rotation_xyz_deg": [
+        0,
+        0,
+        0
+      ],
+      "extents_mm": [
+        25.9802,
+        27.3488,
+        51.375
+      ],
+      "placed_name": "PitchCradle_R.stl"
+    },
+    {
+      "source": "../../parts/PitchCradleBridge.stl",
+      "sha256": "ce6fb0396d99970ae561fb2eac8ffd3e67f660e8b6222c55f3d03a2180f4d904",
+      "rotation_xyz_deg": [
+        0,
+        0,
+        0
+      ],
+      "extents_mm": [
+        72.0983,
+        29.4981,
+        6.9038
+      ],
+      "placed_name": "PitchCradleBridge.stl"
+    },
+    {
+      "source": "../../parts/PitchGuide_L.stl",
+      "sha256": "390b3c536fd64039d97274bf613768c68c2e0000fb1c450705379956ca8c567d",
+      "rotation_xyz_deg": [
+        8,
+        82,
+        0
+      ],
+      "extents_mm": [
+        19.3214,
+        39.4022,
+        7.106
+      ],
+      "placed_name": "PitchGuide_L.stl"
+    },
+    {
+      "source": "../../parts/PitchGuide_R.stl",
+      "sha256": "7ff5aa08182b70da0c2960a7670b5c2cc2f064503ae6062e2ca39f9780c85bf3",
+      "rotation_xyz_deg": [
+        8,
+        82,
+        0
+      ],
+      "extents_mm": [
+        19.0297,
+        39.403,
+        7.7632
+      ],
+      "placed_name": "PitchGuide_R.stl"
+    }
+  ],
+  "plates": [
+    {
+      "id": 1,
+      "seconds": 4671.03369140625,
+      "warning": "",
+      "objects": [
+        "PitchCradle_R.stl",
+        "PitchCradle_L.stl",
+        "PitchCradleBridge.stl",
+        "PitchGuide_L.stl",
+        "PitchGuide_R.stl"
+      ],
+      "grams": 13.060120582580566
+    }
+  ],
+  "printer": "Bambu Lab P2S 0.4 nozzle",
+  "material": [
+    "Bambu PETG HF @BBL P2S 0.4 nozzle"
+  ],
+  "layer_mm": 0.20000000298023224,
+  "profile": {
+    "wall_loops": "5",
+    "sparse_infill_density": "25%",
+    "support_type": "tree(auto)",
+    "enable_support": "1",
+    "support_on_build_plate_only": "0"
+  },
+  "project": "P03-cradles.3mf",
+  "project_sha256": "a65febc2deb1cca4926bbace959aa9f10ea3112d6ee928bc126a4defaa106fab",
+  "limit_seconds": 54000,
+  "support_review": null
+}

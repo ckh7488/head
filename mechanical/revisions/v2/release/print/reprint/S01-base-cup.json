@@ -1,0 +1,50 @@
+{
+  "parts": [
+    {
+      "source": "../../parts/Base.stl",
+      "sha256": "e47cff75ecab1b2b9a779ef968cda99ff46972dda7d2c54206b32e8b271748c0",
+      "rotation_xyz_deg": [
+        0,
+        0,
+        0
+      ],
+      "extents_mm": [
+        185.9997,
+        185.9999,
+        54.0
+      ],
+      "placed_name": "Base.stl"
+    }
+  ],
+  "plates": [
+    {
+      "id": 1,
+      "seconds": 27211.0,
+      "warning": "",
+      "objects": [
+        "Base.stl"
+      ],
+      "grams": 233.87574768066406
+    }
+  ],
+  "printer": "Bambu Lab P2S 0.4 nozzle",
+  "material": [
+    "Bambu PETG HF @BBL P2S 0.4 nozzle"
+  ],
+  "layer_mm": 0.20000000298023224,
+  "profile": {
+    "wall_loops": "5",
+    "sparse_infill_density": "25%",
+    "support_type": "tree(auto)",
+    "enable_support": "1",
+    "support_on_build_plate_only": "0"
+  },
+  "project": "S01-base-cup.3mf",
+  "project_sha256": "dd8555b374b69f58aaac987d3491c52877f2e102d405542f84e1fd4ca0ce0443",
+  "limit_seconds": 54000,
+  "support_review": null,
+  "stage7_names": [
+    "Base"
+  ],
+  "verified_receipt": "archive:r5-v2-motion/base/print/full/S01-base-cup.json"
+}

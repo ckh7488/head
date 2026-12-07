@@ -1,0 +1,441 @@
+Subject: [PATCH] R5 motion-first V2 control calibration
+
+Absolute encoder calibration remains unset until measurement.
+ID5 keeps the measured-travel guard of 149/30 ticks.
+Firmware and PC commands share the V2 angle units. The B25 historical
+fixtures and offline verification assume the old motion profile.
+
+Validated with git apply --check, the host OpenRB harness, and Python
+calibration checks. Board upload and hardware tests are pending.
+
+diff --git a/control/README.md b/control/README.md
+--- a/control/README.md
++++ b/control/README.md
+@@ -1,10 +1,10 @@
+ # 제어와 보정
+ 
+-B25 기구와 A5 허브는 카메라 미리보기, 모터를 뺀 첫 통전, 보정과 한 축 구동, 실물 인수 시험 순서로 확인합니다. 웹 데모에서는 B25의 눈·목·눈꺼풀·턱을 조작할 수 있습니다. [구동 데모](https://r5-b1-review.ckh.chatgpt.site/b25/demo/) · [B25 실물 시험](../spec/bench.md#b25-실물-시험)
++V2 기구와 A5 허브는 카메라 미리보기, 모터를 뺀 첫 통전, 보정과 한 축 구동 순서로 확인합니다. 펌웨어와 PC 프로그램은 V2 쌍으로 사용합니다. [B25 데모](https://r5-b1-review.ckh.chatgpt.site/b25/demo/)
+ 
+ ## 하드웨어 없이 실행
+ 
+-저장소 루트에서 Python과 C++ 컴파일러로 모형과 가상 USB 연동을 검사합니다. 가상 USB 연동은 Linux·macOS·WSL에서 실행됩니다. B25 인수 검사에서 실물 기록이 없으면 해당 항목은 `UNVERIFIED`입니다. [판정 범위](../spec/requirements.md)
++아래 B25 인수 검사는 B25 펌웨어와 보정표를 사용한 원본 리비전에서 실행합니다. V2는 축별 출력각과 멈춤 위치가 다릅니다. 가상 USB 연동에는 Linux·macOS·WSL과 C++ 컴파일러를 사용합니다. [판정 범위](../spec/requirements.md)
+ 
+ ```sh
+ python -m pip install -r tests/requirements.txt
+@@ -66,19 +66,20 @@
+ 
+ | ID | 축 | `low, zero, high` 위치 |
+ |---|---|---|
+-| 1 | 눈 좌우 | 영상 왼쪽, 중립, 오른쪽 (양쪽 162틱 이내) |
+-| 2 | 눈 상하 | 위, 중립, 아래 (양쪽 83틱 이내) |
+-| 3 | 눈꺼풀 | 열림, 열림, 닫힘 (최대 1,024틱) |
+-| 4 | 목 좌우 | 영상 왼쪽, 중립, 오른쪽 (양쪽 640틱, 56.25° 이내) |
++| 1 | 눈 좌우 | 영상 왼쪽, 중립, 오른쪽 (양쪽 171틱 이내) |
++| 2 | 눈 상하 | 위, 중립, 아래 (음·양 끝 239·252틱 이내) |
++| 3 | 눈꺼풀 | 완전 열림, 완전 열림, 최대 200틱 닫힘 (명령 상한 87°) |
++| 4 | 목 좌우 | 영상 왼쪽, 중립, 오른쪽 (양쪽 625틱, 54.932° 이내) |
+ | 5 | 목 상하 | 들기 최대 13.10°(149틱 이내), 중립, 숙이기 최대 2.64°(30틱 이내) |
+-| 6 | 턱 | 치아 여유를 둔 닫힘, 같은 닫힘, 닫힘에서 최대 62틱 열림(엔코더 환산 각도 5.449°) |
++| 6 | 턱 | 이빨 첫 접촉, 같은 위치, 접촉에서 최대 157틱 열림 (조립각 약 +13°) |
+ 
+ #### 축별 한계와 잠금 조건
+ - **공통**: 실물 간섭이 없는 범위로 줄여 보정할 수 있습니다. 목 엔코더는 4,096틱/회전 기준이며, `check_calibration.py --nominal-neck`은 목을 보정표 끝까지 쓰도록 잡았을 때만 사용합니다.
+-- **눈 좌우·상하 (ID1·ID2)**: 중립에서 양 끝을 각각 **162틱(약 14.24°)**, **83틱(약 7.29°)** 안에 보정합니다(위치 허용 8틱 포함 피드백 범위 약 ±14.94° / ±8.00°). PC 명령 ±15°·±8°가 보정 양 끝에 대응합니다. [B25 눈 좌우 검사](../mechanical/revisions/b25/eye-yaw-clearance.json)
+-- **목 좌우 (ID4)**: 중립 양쪽 **640틱(56.25°)** 초과 시 `YAW_CALIBRATION_RANGE`로 잠깁니다(위치 오차 8틱 포함 ±56.95°, PC 명령 ±60° 대응). [스토퍼와 추적 검사](../mechanical/revisions/b25/neck-yaw-travel.md)
+-- **목 상하 (ID5)**: 들기 **149틱**·숙이기 **30틱** 초과 시 `PITCH_CALIBRATION_RANGE`로 잠깁니다(위치 오차 8틱 포함 −13.799°~+3.340°, PC 명령 −15°/+4.5° 대응).
+-- **턱 (ID6)**: **62틱(5.449°)** 초과 보정은 `JAW_CALIBRATION_RANGE`, 0~5.5° 외 명령은 `JAW_GOAL_RANGE`로 거부합니다(피드백 5틱 포함 67틱 = 5.889°, B25 CAD 하강량 **5.18 mm**). 토크를 끈 실물에서 닫힘 영점 기준 **닫힘 쪽 최소 28틱**, **열림 쪽 최소 79틱**(Goal PWM 미확인 시 **90틱**) 무접촉 범위를 확보합니다. [B25 스토퍼 검사](jaw-opening-check.json) · [고정 검사 조건](../spec/conditions.md#6-동작-범위)
++- **눈 좌우·상하 (ID1·ID2)**: 조립 출력각 명령은 ±15°와 ±8°입니다. ID2는 명령과 피드백에 v4 크랭크 환산을 씁니다.
++- **눈꺼풀 (ID3)**: v4 환산으로 5°는 9틱, 85°는 196틱입니다. 명령은 87°·200틱과 실측 보정 끝에서 제한합니다. 닫힘 쪽 피드백은 보정 끝의 허용 오차 안에서도 203틱을 넘으면 잠깁니다.
++- **목 좌우 (ID4)**: 운용 명령 ±55°는 물리각이며 실측 보정 범위 안에서 제한합니다. 625틱 초과 보정은 `YAW_CALIBRATION_RANGE`로 잠깁니다.
++- **목 상하 (ID5)**: 운용 명령 −15°~+4°도 물리각입니다. 실측 보정 가드는 **149/30틱**(−13.096°/+2.637°)이며 보정 끝을 넘는 명령은 그 끝에서 제한합니다.
++- **턱 (ID6)**: 157틱 초과 보정은 `JAW_CALIBRATION_RANGE`, 접촉 상대 **0~13.803192°** 외 명령은 `JAW_GOAL_RANGE`로 거부합니다. 조립각 0°는 접촉에서 9틱 열린 지점입니다. B25 인수 시험은 그 리비전의 턱과 펌웨어에 적용합니다. [동작 범위 조건](../spec/conditions.md#6-동작-범위)
+ 
+ ## 전시 추적과 턱 시험
+ 
+@@ -93,18 +94,19 @@
+ 
+ #### 동작 요약
+ - **추적과 복귀**: 얼굴 포착 시 눈이 먼저 두 눈 사이를 보고 약 **120 ms** 뒤 목이 따라갑니다. 얼굴을 놓치면 약 **2.5초** 유지 후 목이 초당 **10°** 목표로 정면 복귀합니다. 목 양축이 연속 2회 중립 ±0.5° 이내이면 위치를 유지합니다. 영점 목표에 도달한 뒤 5초 동안 실측 위치가 허용 범위에 들어오지 않으면 오류가 표시됩니다. `--immediate-hold`를 사용하면 얼굴을 놓칠 때 `HOLD`를 보내고 턱 토크는 켜지지 않습니다. [S01 합격 기준](../spec/requirements.md#동작-장면)
+-- **전시 모드 턱 유지·복구**: 시작 시 `R5B1_EXHIBIT_HOLD 1`을 확인합니다. 턱 보정이 있으면 ID6의 위치 P 게인 **1000**(일반/턱 시험은 400), Goal PWM 상한 **100**으로 닫힘을 유지합니다. 턱이 8틱을 넘게 열려 있으면 미리 확인한 무접촉 구간에서 목을 중립 ±11틱(약 1°)에 받친 채 시작합니다. 복구 입력은 최대 110틱(9.67°)이며 실제 시작 위치는 실측한 무접촉 구간 안에서 정합니다. 복구 중에는 PWM 상한 **120**과 **8.2°/s** 프로파일로 닫고 열림 12틱(1.05°) 이내에서 추적을 시작합니다. 2.4초에 도달하거나 목이 허용 범위 약 ±2°를 벗어나면 턱 토크를 끄고 구동을 잠급니다. 복구 결과가 나오기까지 USB 상태 출력은 멈추며 `HOLD`와 `RELEASE`는 계속 처리합니다.
+-- **턱 시험 모드 (`jaw_clack.py`)**: 목 두 축과 턱에 토크를 켜고 목 중립을 명령합니다. 240 ms 대기 후 턱 열림 2.75°와 5.5°를 각각 명령하고 닫습니다. 이 값은 제어 명령의 각도이며 5.5°는 ID6의 보정 끝점 `high`에 대응합니다. P06 인수 시험에는 `abs(high - zero) = 62`인 실측 보정이 필요합니다. 이때 두 목표는 31틱과 62틱(2.725°와 5.449°)입니다. 각 위치 보고와 새 턱 목표 직전에 목 양축의 중립 약 ±2°와 토크 ON을 확인합니다. 실패 시 턱 토크를 끄고 응답하는 목 축의 위치를 유지합니다. [P06 실물 시험](../spec/bench.md#p06-턱-구동과-복구)
++- **전시 모드 턱 유지·복구**: 시작 시 `R5B1_EXHIBIT_HOLD 1`을 확인합니다. 턱 보정이 있으면 ID6 위치 P 게인 **1000**(일반·턱 시험 400)과 Goal PWM **100**을 씁니다. 복구 시작 범위는 접촉에서 **110틱 이내**, 시작 시 목 중립은 ±11틱입니다. 복구도 PWM 100과 **8.2°/s** 프로파일로 진행하며 열림 12틱 이내에서 추적을 시작합니다. 2.4초 경과 또는 목 중립 오류 시 턱 토크를 끄고 잠급니다. 복구 중에는 USB 상태 출력을 멈추고 `HOLD`와 `RELEASE`를 처리합니다.
++- **턱 시험 모드 (`jaw_clack.py`)**: 목 중립을 확인한 뒤 240 ms 대기하고 접촉 상대각 6.901596°와 13.803192°를 차례로 시험합니다(최대 보정에서 79·157틱). 닫힘 목표를 쓰기 전에 PWM **100**을 확인하고, 열림 목표를 확인한 뒤 PWM **160**을 씁니다. 각 위치 보고와 새 턱 목표 직전에 목 양축의 중립 약 ±2°와 토크 ON을 확인합니다. 실패 시 턱 토크를 끄고 응답하는 목 축의 위치를 유지합니다.
+ 
+ ## 구동 중 오류
+ 
+-OpenRB는 목표를 **60 ms**마다 보낼 수 있고 위치를 **120 ms**마다 보고합니다(57,600 bps, 여섯 축 동시 갱신 시 버스 점유 약 84%, 한 바퀴 토크 점검 주기 720 ms). CRC·응답 지연은 1회 재시도합니다. 구동 중 유효한 명령이 **400 ms** 동안 끊기면 현재 위치를 읽어 보정 범위 안에서 유지하고 토크를 계속 사용합니다. 읽은 위치가 보정 범위를 일반 8틱, 턱 5틱보다 더 벗어나거나 통신 오류가 이어지면 새 움직임을 잠급니다. 응답하는 축은 위치를 유지하고, 응답하지 않는 축에는 직전 목표가 남을 수 있습니다. [DYNAMIXEL Protocol 2.0](https://emanual.robotis.com/docs/en/dxl/protocol2/)
++OpenRB의 목표와 위치 보고 주기는 **60 ms / 120 ms**입니다(57,600 bps). 턱 목표가 바뀔 때 현재 위치와 새 목표를 검증하며 PWM 전환도 읽어 확인합니다. 실제 버스 주기는 조립 후 확인합니다. CRC·응답 지연은 1회 재시도합니다. 유효한 명령이 **400 ms** 동안 끊기면 현재 위치를 읽어 보정 범위 안에서 유지합니다. 피드백은 일반 8틱, 턱 5틱과 눈꺼풀 203틱 상한을 적용합니다. 응답하는 축은 위치를 유지하고, 응답하지 않는 축에는 직전 목표가 남을 수 있습니다. [DYNAMIXEL Protocol 2.0](https://emanual.robotis.com/docs/en/dxl/protocol2/)
+ 
+ #### 주요 오류와 대처
+ 
+ | 오류 · 증상 | 원인 | 대처 순서 |
+ | --- | --- | --- |
+-| `*_CALIBRATION_RANGE` | 보정표가 축별 허용 틱(ID4 640 / ID5 149·30 / ID6 62)을 초과 | [Calibration.h](openrb/R5B1/Calibration.h) 범위를 줄이고 `check_calibration.py` 후 재업로드 |
++| `*_CALIBRATION_RANGE` | 보정표가 축별 허용 틱(위 표)을 초과 | [Calibration.h](openrb/R5B1/Calibration.h) 범위를 줄이고 `check_calibration.py` 후 재업로드 |
++| `JAW_GOAL_UNCONFIRMED` | 턱 위치 읽기, 목표 읽기 확인 또는 PWM 읽기 확인 실패 | 목과 턱을 받치고 ID6 토크 해제와 응답 상태를 확인합니다. |
+ | `JAW_FOLLOW_TIMEOUT` | 턱 목표 유지 600 ms 후 연속 2회 오차 초과(일반 8틱 / 전시 18틱) | 턱 간섭 확인. 턱 토크만 꺼지므로 `JAW_RELEASE_UNCONFIRMED` 시 토크 상태 재확인 |
+ | `RELEASE_UNCONFIRMED` | `--release` 중 모터 미응답·모델 불일치·알림 비트 잔존 | **목과 턱을 받친 채** 서보 전원을 분리합니다. 모터 알림의 원인을 제거한 뒤 아래 절차로 확인합니다. |
+ | OpenRB 재시작 후 뻣뻣함 | 모터 전원이 켜져 있으면 직전 목표를 계속 유지함 | 목을 받치고 `--check`의 `torque=` 확인 후 `--release` 실행 ([P07](../spec/bench.md#b25-실물-시험)) |
+diff --git a/control/openrb/R5B1/Calibration.h b/control/openrb/R5B1/Calibration.h
+--- a/control/openrb/R5B1/Calibration.h
++++ b/control/openrb/R5B1/Calibration.h
+@@ -6,6 +6,7 @@
+   int16_t high;
+ };
+ 
++// Keep rows unset until the assembled V2 axis is measured. Low/high refer to output direction.
+ constexpr Calibration calibration[] = {
+   {-1, -1, -1},
+   {-1, -1, -1},
+diff --git a/control/openrb/R5B1/R5B1.ino b/control/openrb/R5B1/R5B1.ino
+--- a/control/openrb/R5B1/R5B1.ino
++++ b/control/openrb/R5B1/R5B1.ino
+@@ -6,27 +6,27 @@
+ 
+ constexpr uint8_t trackerCount = 5;
+ constexpr uint8_t count = trackerCount + 1;
+-constexpr uint8_t blinkAxis = 2;
+-constexpr uint16_t blinkTravelTicks = 1024;
++constexpr uint8_t eyePitchAxis = 1, blinkAxis = 2;
++constexpr uint16_t blinkTravelTicks = 200;
++constexpr uint16_t blinkClosingFeedbackTicks = 203;
+ constexpr uint16_t blinkFastModel = 1190;
+ constexpr uint16_t blinkFastPwm = 230;
+-constexpr float jawMaxDegrees = 5.5f;
+-constexpr uint8_t jawMaxTravelTicks = static_cast<uint8_t>(4096u*jawMaxDegrees/360u);
+-constexpr float neckPitchMaxDegrees = 4.5f;
++constexpr float jawMaxDegrees = 13.803192f; // Degrees from tooth contact. 157 ticks is 12.996 degrees in CAD.
++constexpr uint8_t jawMaxTravelTicks = 157;
++constexpr float neckPitchMaxDegrees = 4.0f;
+ constexpr uint8_t neckPitchMaxNegativeDegrees = 15;
+ constexpr uint8_t neckPitchMaxPositiveTicks = 30;
+ constexpr uint8_t neckPitchMaxNegativeTicks = 149;
+ constexpr uint16_t model[count] = {1190, 1190, 1200, 1060, 1060, 1200};
+-constexpr float lowDeg[count]  = {-15, -8, 0, -60, -neckPitchMaxNegativeDegrees, 0};
+-constexpr float highDeg[count] = {15, 8, 90, 60, neckPitchMaxDegrees, jawMaxDegrees};
++constexpr float lowDeg[count]  = {-15, -8, 0, -55, -neckPitchMaxNegativeDegrees, 0};
++constexpr float highDeg[count] = {15, 8, 87, 55, neckPitchMaxDegrees, jawMaxDegrees};
+ constexpr uint16_t pwm[count] = {180, 180, 200, 270, 185, 160};
+ constexpr uint16_t velocity[count] = {75, 60, 160, 29, 19, 35};
+ constexpr uint16_t acceleration[count] = {20, 16, 62, 12, 10, 10};
+ constexpr uint16_t exhibitYawVelocity = 29;
+ constexpr uint16_t exhibitPitchVelocity = 15;
+ constexpr uint16_t returnNeckVelocity = 7;
+-constexpr uint16_t exhibitJawPwm = 100;
+-constexpr uint16_t exhibitJawRecoveryPwm = 120;
++constexpr uint16_t jawClosingPwm = 100;
+ constexpr uint16_t exhibitJawVelocity = 6;
+ constexpr uint16_t jawPositionGain = 400;
+ constexpr uint16_t exhibitJawPositionGain = 1000;
+@@ -45,9 +45,8 @@
+ constexpr uint8_t positionTolerance = 8;
+ constexpr uint8_t jawPositionTolerance = 5;
+ constexpr uint8_t jawClosingTolerance = 5;
+-constexpr uint8_t eyeCalibrationTicks[] = {4096u*15u/360u-positionTolerance,
+-                                           4096u*8u/360u-positionTolerance};
+-constexpr uint16_t neckYawCalibrationTicks = 640;
++constexpr uint8_t eyeCalibrationTicks[][2] = {{171, 171}, {239, 252}};
++constexpr uint16_t neckYawCalibrationTicks = 625;
+ constexpr uint8_t hardwareAlert = 0x80;
+ constexpr uint8_t neckYawAxis = 3, neckPitchAxis = 4;
+ constexpr uint8_t trackerMask = (1u<<trackerCount)-1;
+@@ -57,6 +56,45 @@
+ constexpr uint32_t jawSettlingMs = 600;
+ constexpr uint8_t jawFollowTolerance = positionTolerance;
+ constexpr uint8_t jawLagReportsRequired = 2;
++
++struct Yz {
++  float y;
++  float z;
++};
++
++struct EyeFourBar {
++  Yz pivotOffset;
++  Yz input;
++  Yz output;
++
++  static float linkedAngle(Yz offset, Yz from, Yz to, float degrees) {
++    constexpr float radiansPerDegree = 0.017453292519943295f;
++    const float cosine = cosf(degrees*radiansPerDegree);
++    const float sine = sinf(degrees*radiansPerDegree);
++    const Yz neutral{offset.y+to.y, offset.z+to.z};
++    const Yz rod{neutral.y-from.y, neutral.z-from.z};
++    const Yz ray{offset.y+cosine*to.y-sine*to.z, offset.z+sine*to.y+cosine*to.z};
++    const float radius = hypotf(from.y,from.z);
++    const float distance = hypotf(ray.y,ray.z);
++    const float cosAngle = (radius*radius+distance*distance-rod.y*rod.y-rod.z*rod.z)/(2*radius*distance);
++    const float branch = neutral.y*from.z-neutral.z*from.y < 0 ? -1.0f : 1.0f;
++    const float boundedCosine = cosAngle < -1 ? -1 : cosAngle > 1 ? 1 : cosAngle;
++    const float angle = (atan2f(ray.z,ray.y)+branch*acosf(boundedCosine)-atan2f(from.z,from.y))/radiansPerDegree;
++    return angle > 180 ? angle-360 : angle < -180 ? angle+360 : angle;
++  }
++
++  float motorDegrees(float outputDegrees) const {
++    return linkedAngle(pivotOffset,input,output,outputDegrees);
++  }
++
++  float outputDegrees(float motorDegrees) const {
++    return linkedAngle({-pivotOffset.y,-pivotOffset.z},output,input,motorDegrees);
++  }
++};
++
++// D - A and the neutral lever vectors from eyes/v4/params.toml, in mm.
++constexpr EyeFourBar eyePitchLink{{-73.60245578f,-58.68737891f}, {4.84195632f,-11.15324006f}, {12.73133247f,34.90589276f}};
++constexpr EyeFourBar blinkLink{{-56.98311470f,-32.66399914f}, {4.16069118f,-17.73307186f}, {-1.88034319f,-3.56147210f}};
+ 
+ struct Register {
+   uint16_t address;
+@@ -208,6 +246,7 @@
+ uint32_t jawDemoCenteringSince = 0;
+ uint32_t jawTargetSince = 0;
+ uint8_t jawLagReports = 0;
++uint16_t activeJawPwm = 0;
+ char line[112];
+ size_t length = 0;
+ bool overflow = false;
+@@ -234,8 +273,8 @@
+ }
+ 
+ bool eyeEndpointsInRange(uint8_t i, const Calibration& c) {
+-  return i>=sizeof(eyeCalibrationTicks) ||
+-         (abs(c.low-c.zero)<=eyeCalibrationTicks[i] && abs(c.high-c.zero)<=eyeCalibrationTicks[i]);
++  return i>=sizeof(eyeCalibrationTicks)/sizeof(eyeCalibrationTicks[0]) ||
++         (abs(c.low-c.zero)<=eyeCalibrationTicks[i][0] && abs(c.high-c.zero)<=eyeCalibrationTicks[i][1]);
+ }
+ 
+ bool yawEndpointsInRange(const Calibration& c) {
+@@ -256,9 +295,13 @@
+   return (c.low<c.zero && c.zero<c.high) || (c.low>c.zero && c.zero>c.high);
+ }
+ 
++int32_t outputSideTicks(uint8_t i, int32_t position) {
++  const auto& c=calibration[i];
++  return (position-c.zero)*(c.high>c.zero ? 1 : -1);
++}
++
+ int32_t jawOpening(int32_t position) {
+-  const auto& c=calibration[trackerCount];
+-  return (position-c.zero)*(c.high>c.zero ? 1 : -1);
++  return outputSideTicks(trackerCount,position);
+ }
+ 
+ bool inside(uint8_t i, int32_t value, uint8_t tolerance) {
+@@ -269,6 +312,7 @@
+     const int32_t opening=jawOpening(value);
+     return opening>=-closingTolerance && opening<=abs(c.high-c.zero)+tolerance;
+   }
++  if (i==blinkAxis && outputSideTicks(i,value)>blinkClosingFeedbackTicks) return false;
+   int32_t a = c.low<c.high ? c.low : c.high;
+   int32_t b = c.low<c.high ? c.high : c.low;
+   return value>=a-tolerance && value<=b+tolerance;
+@@ -281,19 +325,22 @@
+ int32_t toTicks(uint8_t i, float degrees) {
+   const auto& c = calibration[i];
+   degrees=limited(degrees,lowDeg[i],highDeg[i]);
+-  if (degrees < 0) {
+-    return lroundf(c.zero+(c.low-c.zero)*(degrees/lowDeg[i]));
+-  }
+-  return lroundf(c.zero+(c.high-c.zero)*(degrees/highDeg[i]));
++  if (degrees==0) return c.zero;
++  // Positive output uses the side of the measured high endpoint, independent of encoder polarity.
++  if (i==eyePitchAxis) degrees=-eyePitchLink.motorDegrees(degrees);
++  if (i==blinkAxis) degrees=blinkLink.motorDegrees(degrees);
++  const int32_t delta=lroundf(degrees*(4096.0f/360.0f));
++  const int32_t end=delta<0 ? -abs(c.low-c.zero) : abs(c.high-c.zero);
++  const int32_t bounded=abs(delta)>abs(end) ? end : delta;
++  return c.zero+(c.high>c.zero ? bounded : -bounded);
+ }
+ 
+ float toDegrees(uint8_t i,int32_t ticks) {
+-  const auto& c = calibration[i];
+-  if (ticks==c.zero) return 0;
+-  if (lowDeg[i]<0 && ((ticks<c.zero)==(c.low<c.zero))) {
+-    return limited(lowDeg[i]*(ticks-c.zero)/float(c.low-c.zero),lowDeg[i],0);
+-  }
+-  return limited(highDeg[i]*(ticks-c.zero)/float(c.high-c.zero),0,highDeg[i]);
++  if (ticks==calibration[i].zero) return 0;
++  const float motor=outputSideTicks(i,ticks)*(360.0f/4096.0f);
++  if (i==eyePitchAxis) return eyePitchLink.outputDegrees(-motor);
++  if (i==blinkAxis) return blinkLink.outputDegrees(motor);
++  return motor;
+ }
+ 
+ Transfer transferResult(bool complete, uint8_t status) {
+@@ -360,6 +407,24 @@
+   int32_t confirmed=-1;
+   return writeRegister(id,reg,value)==Transfer::ok &&
+          readVerifiedRegister(id,reg,confirmed) && confirmed==value;
++}
++
++bool setJawPwm(uint16_t wanted) {
++  if (wanted==activeJawPwm) return true;
++  if (!writeVerifiedRegister(count,goalPwm,wanted)) return false;
++  activeJawPwm=wanted;
++  return true;
++}
++
++bool writeJawGoal(int32_t goal) {
++  int32_t position=-1;
++  if (!readVerifiedRegister(count,presentPosition,position) ||
++      !inside(trackerCount,position,jawPositionTolerance)) return false;
++  const bool opening=jawOpening(goal)>0 && jawOpening(goal)>jawOpening(position);
++  // Lower PWM before a closing goal. Raise it only after confirming an opening goal.
++  if (!opening && !setJawPwm(jawClosingPwm)) return false;
++  if (!writeVerifiedRegister(count,goalPosition,goal)) return false;
++  return !opening || setJawPwm(pwm[trackerCount]);
+ }
+ 
+ bool readAxis(uint8_t i, AxisStatus& status) {
+@@ -469,6 +534,11 @@
+     const int32_t lower=c.low<c.high ? c.low : c.high;
+     const int32_t upper=c.low<c.high ? c.high : c.low;
+     const int32_t goal=raw[i]<lower ? lower : (raw[i]>upper ? upper : raw[i]);
++    if (i==trackerCount && !setJawPwm(jawClosingPwm)) {
++      if (!releaseAxis(i)) printAxisError("ERROR JAW_RELEASE_UNCONFIRMED",i+1);
++      held=false;
++      continue;
++    }
+     if (!writeVerifiedRegister(i+1,goalPosition,goal)) {
+       held=false;
+       continue;
+@@ -604,10 +674,17 @@
+       if (static_cast<uint32_t>(millis()-jawDemoCenteringSince)<jawDemoCenteringMs) return;
+       if (!verifyNeutralNeckAxis(neckYawAxis) || !verifyNeutralNeckAxis(neckPitchAxis)) return;
+     }
+-    Transfer result=writeRegister(i+1,goalPosition,queued[i]);
+-    if (result!=Transfer::ok) {
+-      stopOnFault(result==Transfer::servo ? "WRITE_STATUS" : "WRITE_BUS",i+1);
+-      return;
++    if (i==trackerCount) {
++      if (!writeJawGoal(queued[i])) {
++        stopOnFault("JAW_GOAL_UNCONFIRMED",i+1);
++        return;
++      }
++    } else {
++      Transfer result=writeRegister(i+1,goalPosition,queued[i]);
++      if (result!=Transfer::ok) {
++        stopOnFault(result==Transfer::servo ? "WRITE_STATUS" : "WRITE_BUS",i+1);
++        return;
++      }
+     }
+     targets[i]=queued[i];
+     if (i==trackerCount) resetJawFollowing();
+@@ -673,7 +750,7 @@
+         const int32_t opening=jawOpening(raw[i]);
+         if (checkJawRecoveryTimeout()) return;
+         if (opening<=exhibitJawReadyTicks) {
+-          if (!writeVerifiedRegister(i+1,goalPwm,exhibitJawPwm)) {
++          if (!writeVerifiedRegister(i+1,goalPwm,jawClosingPwm)) {
+             stopOnFault("EXHIBIT_JAW_PWM",i+1);
+             return;
+           }
+@@ -773,7 +850,7 @@
+       if (!axisEnabled(mask,i)) continue;
+       const uint8_t id=i+1;
+       const bool closedJaw=armExhibitJaw && i==trackerCount;
+-      const uint16_t wantedPwm=closedJaw ? exhibitJawPwm : i==blinkAxis && fastBlink ? blinkFastPwm : pwm[i];
++      const uint16_t wantedPwm=i==trackerCount ? jawClosingPwm : i==blinkAxis && fastBlink ? blinkFastPwm : pwm[i];
+       const uint16_t wantedVelocity=closedJaw ? exhibitJawVelocity : velocity[i];
+       const uint16_t wantedJawGain=closedJaw ? exhibitJawPositionGain : jawPositionGain;
+       if ((i==trackerCount && !writeVerifiedRegister(id,positionPGain,wantedJawGain)) ||
+@@ -782,6 +859,7 @@
+         printAxisError("LOCKED ARM_CONFIG",id);
+         return;
+       }
++      if (i==trackerCount) activeJawPwm=wantedPwm;
+       if (closedJaw) {
+         int32_t confirmed=-1;
+         if (!readVerifiedRegister(id,profileVelocity,confirmed) || confirmed!=wantedVelocity ||
+@@ -807,7 +885,6 @@
+       }
+       const bool positionAllowed=closedJaw ? jawCanClose(raw[i]) : inside(i,raw[i],0);
+       if (!positionRead || (demoNeck && !neckNeutral(i,raw[i])) || !positionAllowed ||
+-          (recoverJaw && !writeVerifiedRegister(id,goalPwm,exhibitJawRecoveryPwm)) ||
+           (closedJaw ? !writeVerifiedRegister(id,goalPosition,goal)
+                      : writeRegister(id,goalPosition,goal)!=Transfer::ok)) {
+         stopOnFault("ARM_POSITION_OR_BUS",id);
+diff --git a/control/pc/check_calibration.py b/control/pc/check_calibration.py
+--- a/control/pc/check_calibration.py
++++ b/control/pc/check_calibration.py
+@@ -4,23 +4,23 @@
+ from pathlib import Path
+ import re
+ 
+-from track import AXES, JAW_MAX_DEGREES, LIMITS
++from track import AXES, BLINK_MAX_DEGREES, JAW_MAX_DEGREES
+ 
+ HEADER = Path(__file__).resolve().parents[1] / 'openrb' / 'R5B1' / 'Calibration.h'
+ NAMES = (*AXES, 'jaw')
+ UNSET = (-1, -1, -1)
+ BLINK_AXIS = AXES.index('blink')
+-BLINK_MAX_TICKS = 1024
+-JAW_MAX_TICKS = int(JAW_MAX_DEGREES * 4096 / 360)
++BLINK_MAX_TICKS = 200
++JAW_MAX_TICKS = 157
+ NECK_YAW_AXIS = AXES.index('neck-yaw')
+-NECK_YAW_LIMIT_TICKS = 640
++NECK_YAW_LIMIT_TICKS = 625
+ NECK_YAW_LIMIT_DEGREES = NECK_YAW_LIMIT_TICKS * 360 / 4096
+ NECK_PITCH_AXIS = AXES.index('neck-pitch')
+ PITCH_MAX_TICKS = 30
+ PITCH_NEGATIVE_TICKS = 149
+ PITCH_MAX_DEGREES = PITCH_MAX_TICKS * 360 / 4096
+ PITCH_NEGATIVE_DEGREES = PITCH_NEGATIVE_TICKS * 360 / 4096
+-EYE_LIMITS_TICKS = tuple(int(top * 4096 // 360) - 8 for _, top in LIMITS[:2])
++EYE_LIMITS_TICKS = ((171, 171), (239, 252))
+ ROW = re.compile(r'\{\s*(-?[0-9]+)\s*,\s*(-?[0-9]+)\s*,\s*(-?[0-9]+)\s*\}')
+ 
+ 
+@@ -43,13 +43,15 @@
+             if low != zero or abs(high-zero) < 4:
+                 yield f'{prefix} needs low equal to zero and a high at least 4 ticks away.'
+             elif i == BLINK_AXIS and abs(high-zero) > BLINK_MAX_TICKS:
+-                yield f'{prefix} closing exceeds 90° ({BLINK_MAX_TICKS} ticks). Recalibrate the eyelids.'
++                yield f'{prefix} closing exceeds {BLINK_MAX_DEGREES:g}° ({BLINK_MAX_TICKS} ticks). Recalibrate the eyelids.'
+             elif i == 5 and abs(high-zero) > JAW_MAX_TICKS:
+                 yield f'{prefix} opening exceeds {JAW_MAX_DEGREES}° ({JAW_MAX_TICKS} ticks). Recalibrate the jaw.'
+         elif not min(low, high) < zero < max(low, high):
+             yield f'{prefix} needs zero between its two endpoints.'
+-        elif i < len(EYE_LIMITS_TICKS) and max(abs(low-zero), abs(high-zero)) > EYE_LIMITS_TICKS[i]:
+-            yield f'{prefix} needs both endpoints within {EYE_LIMITS_TICKS[i]} ticks of zero.'
++        elif i < len(EYE_LIMITS_TICKS) and (abs(low-zero) > EYE_LIMITS_TICKS[i][0] or
++                                          abs(high-zero) > EYE_LIMITS_TICKS[i][1]):
++            lower, upper = EYE_LIMITS_TICKS[i]
++            yield f'{prefix} needs low/high endpoints within {lower}/{upper} ticks of zero.'
+         elif i == NECK_YAW_AXIS and max(abs(low-zero), abs(high-zero)) > NECK_YAW_LIMIT_TICKS:
+             yield f'{prefix} needs both endpoints within {NECK_YAW_LIMIT_TICKS} ticks of zero.'
+         elif i == NECK_PITCH_AXIS and abs(high-zero) > PITCH_MAX_TICKS:
+diff --git a/control/pc/track.py b/control/pc/track.py
+--- a/control/pc/track.py
++++ b/control/pc/track.py
+@@ -12,8 +12,10 @@
+ MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'
+ MODEL_HASH = '64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff'
+ AXES = ('eye-yaw', 'eye-pitch', 'blink', 'neck-yaw', 'neck-pitch')
+-JAW_MAX_DEGREES = 5.5
+-LIMITS = ((-15., 15.), (-8., 8.), (0., 90.), (-60., 60.), (-15., 4.5))
++JAW_MAX_DEGREES = 13.803192  # Relative to first tooth contact.
++BLINK_MAX_DEGREES = 87.
++BLINK_CLOSED_DEGREES = 85.
++LIMITS = ((-15., 15.), (-8., 8.), (0., BLINK_MAX_DEGREES), (-55., 55.), (-15., 4.))
+ RATES = (160., 105., 950., 36., 22.)
+ ZERO = (0.,) * 5
+ LOSS_HOLD_S = 2.5
+@@ -187,13 +189,13 @@
+         if u < .68:
+             v = u/.68
+         elif u < .80:
+-            return 90.
++            return BLINK_CLOSED_DEGREES
+         elif u < 1.48:
+             v = 1-(u-.80)/.68
+         else:
+             self.next_blink += self.rng.uniform(*BLINK_INTERVAL_S)
+             return 0.
+-        return 90*v*v*(3-2*v)
++        return BLINK_CLOSED_DEGREES*v*v*(3-2*v)
+ 
+ 
+ class CameraAngles:

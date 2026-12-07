@@ -1,0 +1,94 @@
+{
+  "parts": [
+    {
+      "source": "../trial-coupons/CradleR-shell-entry.stl",
+      "sha256": "d53de65a6535c1373e9c3623d51de22da62de7281a0d6d032bfc876fe54a9c9e",
+      "rotation_xyz_deg": [
+        -20,
+        10,
+        138
+      ],
+      "extents_mm": [
+        34.9868,
+        26.1335,
+        25.3849
+      ],
+      "placed_name": "CradleR-shell-entry.stl"
+    },
+    {
+      "source": "../trial-coupons/CradleR-FrameA-seat.stl",
+      "sha256": "dc1e32e1a610f7862d9d25b009aec71a9af2ea93dd792b6dbec1bb7b86181a03",
+      "rotation_xyz_deg": [
+        0,
+        0,
+        0
+      ],
+      "extents_mm": [
+        14.0248,
+        34.5791,
+        22.237
+      ],
+      "placed_name": "CradleR-FrameA-seat.stl"
+    },
+    {
+      "source": "../../parts/PitchCradle_R.stl",
+      "sha256": "ac725109db123c3802dc875d35bfed862683cc5eb9613ad99923ee71dbc8e782",
+      "rotation_xyz_deg": [
+        0,
+        0,
+        0
+      ],
+      "extents_mm": [
+        25.9802,
+        27.3488,
+        51.375
+      ],
+      "placed_name": "PitchCradle_R.stl"
+    },
+    {
+      "source": "../../parts/PitchGuide_R.stl",
+      "sha256": "7ff5aa08182b70da0c2960a7670b5c2cc2f064503ae6062e2ca39f9780c85bf3",
+      "rotation_xyz_deg": [
+        8,
+        82,
+        0
+      ],
+      "extents_mm": [
+        19.0297,
+        39.403,
+        7.7632
+      ],
+      "placed_name": "PitchGuide_R.stl"
+    }
+  ],
+  "plates": [
+    {
+      "id": 1,
+      "seconds": 3441.1708984375,
+      "warning": "",
+      "objects": [
+        "PitchCradle_R.stl",
+        "CradleR-shell-entry.stl",
+        "CradleR-FrameA-seat.stl",
+        "PitchGuide_R.stl"
+      ],
+      "grams": 7.999264240264893
+    }
+  ],
+  "printer": "Bambu Lab P2S 0.4 nozzle",
+  "material": [
+    "Bambu PETG HF @BBL P2S 0.4 nozzle"
+  ],
+  "layer_mm": 0.20000000298023224,
+  "profile": {
+    "wall_loops": "5",
+    "sparse_infill_density": "25%",
+    "support_type": "tree(auto)",
+    "enable_support": "1",
+    "support_on_build_plate_only": "0"
+  },
+  "project": "T03-cradle-R-entry.3mf",
+  "project_sha256": "27f996ac17aa43f9f4a98fe4c6b0b59aa76b587c4faf0b2dc6f649102eaffe8c",
+  "limit_seconds": 54000,
+  "support_review": null
+}

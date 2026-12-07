@@ -1,0 +1,158 @@
+{
+  "parts": [
+    {
+      "source": "../../parts/BlinkLink_L.stl",
+      "sha256": "fa6cb7b06e49c0a2885e43bd2b76db893a1bf52c766d4f520634830f68b12151",
+      "rotation_xyz_deg": [
+        0,
+        -90,
+        0
+      ],
+      "extents_mm": [
+        27.7565,
+        69.1725,
+        37.8966
+      ],
+      "placed_name": "BlinkLink_L.stl"
+    },
+    {
+      "source": "../../parts/BlinkLink_R.stl",
+      "sha256": "e5e91e4c297a16147ad6a236bad8a4195ab449e71a0172092c505dac0d7ab878",
+      "rotation_xyz_deg": [
+        0,
+        -90,
+        0
+      ],
+      "extents_mm": [
+        27.115,
+        69.1725,
+        37.4493
+      ],
+      "placed_name": "BlinkLink_R.stl"
+    },
+    {
+      "source": "../../parts/BlinkCentralLink.stl",
+      "sha256": "42a57d285db0dde732569968cb7769f89353021ff1a93aa35a878bd847a54f4d",
+      "rotation_xyz_deg": [
+        0,
+        -90,
+        0
+      ],
+      "extents_mm": [
+        35.9405,
+        20.7532,
+        2.5
+      ],
+      "placed_name": "BlinkCentralLink.stl"
+    },
+    {
+      "source": "../../parts/C3Crank_C.stl",
+      "sha256": "1921f5b1fca86f350d3e484dcccc3d935dca0cd5758c133336155c8e0c834414",
+      "rotation_xyz_deg": [
+        0,
+        -90,
+        0
+      ],
+      "extents_mm": [
+        15.7487,
+        10.6334,
+        7.3055
+      ],
+      "placed_name": "C3Crank_C.stl"
+    },
+    {
+      "source": "../../parts/C3Crank_L.stl",
+      "sha256": "e6c19e426b1d079a1b1f324890cf908db33971d2ed1cc7b603b6b0c37ad5fb18",
+      "rotation_xyz_deg": [
+        0,
+        -90,
+        0
+      ],
+      "extents_mm": [
+        25.7081,
+        12.1348,
+        7.15
+      ],
+      "placed_name": "C3Crank_L.stl"
+    },
+    {
+      "source": "../../parts/C3Crank_R.stl",
+      "sha256": "c3844f6bd794f20ff3978440a2101e3adef5578b99a8ee26c6d0b6cd77a45aec",
+      "rotation_xyz_deg": [
+        0,
+        -90,
+        0
+      ],
+      "extents_mm": [
+        25.7073,
+        12.1351,
+        7.15
+      ],
+      "placed_name": "C3Crank_R.stl"
+    },
+    {
+      "source": "../../parts/ID3_Horn.stl",
+      "sha256": "94277fda175bf2a8b97bdbb93daa54c5837c6ad1c3f33bb20ce1deef93c76abe",
+      "rotation_xyz_deg": [
+        0,
+        -90,
+        0
+      ],
+      "extents_mm": [
+        19.6447,
+        17.598,
+        20.8498
+      ],
+      "placed_name": "ID3_Horn.stl"
+    },
+    {
+      "source": "../../parts/ID3_MotorMount.stl",
+      "sha256": "cf410a276a34e9e7650bd8164d73a1630143de7aa77ae2c372924d8002cbd89b",
+      "rotation_xyz_deg": [
+        0,
+        90,
+        0
+      ],
+      "extents_mm": [
+        42.1982,
+        38.8496,
+        3.0
+      ],
+      "placed_name": "ID3_MotorMount.stl"
+    }
+  ],
+  "plates": [
+    {
+      "id": 1,
+      "seconds": 3848.697021484375,
+      "warning": "",
+      "objects": [
+        "BlinkLink_L.stl",
+        "BlinkLink_R.stl",
+        "ID3_Horn.stl",
+        "ID3_MotorMount.stl",
+        "BlinkCentralLink.stl",
+        "C3Crank_R.stl",
+        "C3Crank_L.stl",
+        "C3Crank_C.stl"
+      ],
+      "grams": 11.488570213317871
+    }
+  ],
+  "printer": "Bambu Lab P2S 0.4 nozzle",
+  "material": [
+    "Bambu PETG HF @BBL P2S 0.4 nozzle"
+  ],
+  "layer_mm": 0.20000000298023224,
+  "profile": {
+    "wall_loops": "5",
+    "sparse_infill_density": "25%",
+    "support_type": "tree(auto)",
+    "enable_support": "1",
+    "support_on_build_plate_only": "0"
+  },
+  "project": "P05-blink-drive.3mf",
+  "project_sha256": "36e0b77be25401cbcd27bd0398af54244f08237c0d51877d7414279c1c2e4548",
+  "limit_seconds": 54000,
+  "support_review": null
+}

@@ -1,0 +1,163 @@
+{
+  "source_files_sha256": {
+    "../design/eyes/v6/manifest.json": "e6b94107a935b6cb69215e4a2a5fa22fda01a4d2573db0dec841d5a87a0e9259",
+    "../design/reference/stock/ID2EyePitch.stl": "674b2c39f175a7a1ee161720e807ac0db6ccae96ef92369c9344f1f97ff2735c",
+    "../parts/BlinkLink_L.stl": "fa6cb7b06e49c0a2885e43bd2b76db893a1bf52c766d4f520634830f68b12151",
+    "../parts/BlinkLink_L.step": "be02a91ccb0814cec783c93aa6dd2fd2010d85acc2f1e7cc7c85dc5349f2b683",
+    "../parts/BlinkLink_R.stl": "e5e91e4c297a16147ad6a236bad8a4195ab449e71a0172092c505dac0d7ab878",
+    "../parts/BlinkLink_R.step": "d23de4f1cd8da522daa220cd3dd76b3c39eb298319ef9f3c8c88eb1815386a7d",
+    "../parts/PitchCradleBridge.stl": "ce6fb0396d99970ae561fb2eac8ffd3e67f660e8b6222c55f3d03a2180f4d904",
+    "../parts/PitchCradleBridge.step": "b6d3c5f6078f8262b04fd5dbddb4d21c43666e7179bd93dd8f6d14548de92b6b",
+    "../parts/PitchGuide_L.stl": "390b3c536fd64039d97274bf613768c68c2e0000fb1c450705379956ca8c567d",
+    "../parts/PitchGuide_L.step": "33454cc7a9f99ee438bd180721dd11f59ea3a917128c1de03ea8200e8621d5b8",
+    "../parts/PitchCradle_L.stl": "9534dbeff3c257deb5ee726f0283b5319e475cb10b033e9791f5dec6601d1dc0",
+    "../parts/PitchCradle_L.step": "a53a94c699343f38c7e5c86c7bf09662a1a88c3f639603163a84b1d74504056b",
+    "../parts/PitchGuide_R.stl": "7ff5aa08182b70da0c2960a7670b5c2cc2f064503ae6062e2ca39f9780c85bf3",
+    "../parts/PitchGuide_R.step": "f3de1c9e9e3197732385225693c4fbdd3a62e4897b8dc53ada34364f7faefc1c",
+    "../parts/PitchCradle_R.stl": "ac725109db123c3802dc875d35bfed862683cc5eb9613ad99923ee71dbc8e782",
+    "../parts/PitchCradle_R.step": "15c8d445d58e88df0983a3ae7a3b4eb27e7a2c2818438e924abf43ec4d811c49",
+    "../parts/GlobeYawArm_L.stl": "d46b5018d56fea5b8063b73dbe57115aed092ebc3e986b0bf4cbac74b353d0f3",
+    "../parts/GlobeYawArm_L.step": "a54b006181727a065ccc89c41d6eda814a650ba3149231d3aa3274853b37ccf8",
+    "../parts/LidCrank_L.stl": "89073cd325fad9bfa74a84e1f68687c9f2c7a9bc3aa5ad9de0fedc03dedf3232",
+    "../parts/LidCrank_L.step": "dc2655f9365db537118fea28d61f173857e8bfc9915e4f1e2be9818a332d282b",
+    "../parts/LidPinSeat_L.stl": "21805321d76edfeaf9105aea11336411a0dc6b25202e237a7bbaa57cddcada03",
+    "../parts/LidPinSeat_L.step": "680987f97be81fc49d804b2729bc6066dc39d35308b795c6769eb02e4fdb9635",
+    "../parts/C3Crank_L.stl": "e6c19e426b1d079a1b1f324890cf908db33971d2ed1cc7b603b6b0c37ad5fb18",
+    "../parts/C3Crank_L.step": "ea99d0b97008e7be3ceb4a4bd5b8749c0a2a1c9f4f6c6889625c7598a6ddbcf1",
+    "../parts/MR104Seat_L.stl": "5a6ca8afacb73b1038ee9504a5fe1d75c99433ddf78114d7386f11eac1bfe2a8",
+    "../parts/MR104Seat_L.step": "b2b09c9dd2ced7359774522146da5d7cb982e61f94a9e106dc12eddde83c74c3",
+    "../parts/GlobeYawArm_R.stl": "ff91a1a950ab5aab510799104fb8ea701eb2a1c04ff210172bca821e006513dd",
+    "../parts/GlobeYawArm_R.step": "bb1092608a6c1827bd0ad6f75d7c871df20c4f70f7e818037fcc9e9f299a7c6e",
+    "../parts/LidCrank_R.stl": "d1de9f730f50741751f5486e7569425d488ea8757b8a3a7941371890a1916693",
+    "../parts/LidCrank_R.step": "78aa216b5e5bc2b79d6c523be13bad2222cd0832924aec620d46e09d8a29e6b6",
+    "../parts/LidPinSeat_R.stl": "b98f01a23c3c5331ca3c8c27835b4dc9d83a1e9cf2a638a2112b121e33155d52",
+    "../parts/LidPinSeat_R.step": "30da39b631a2b640fd283fb3f8fd7475ff741d84315063c38831ce53ec0131eb",
+    "../parts/C3Crank_R.stl": "c3844f6bd794f20ff3978440a2101e3adef5578b99a8ee26c6d0b6cd77a45aec",
+    "../parts/C3Crank_R.step": "15365eb0a370d8a0dd00a7568426a85ee585a0c5170ed480970c7cbe3a1886b7",
+    "../parts/MR104Seat_R.stl": "442b0702e2cd07d2f7eeac31c95f567cca8618977aa8de948b8c556727dcb675",
+    "../parts/MR104Seat_R.step": "ac0b0d5a5425c8edaa3e1088eac89f268c66c73c37d2980c78c02d6c7b11ad5d",
+    "../parts/ID1_Horn.stl": "210538c9c4fef91d17e4f7fa95774b0b54bde1874a63db5113fa4bd61ee3f118",
+    "../parts/ID1_Horn.step": "865da4a6da512ca03fe9b95d3a23a8e30cfc00484f7d459705310d1e64511f1f",
+    "../parts/ID2_Horn.stl": "ae447d87a78f589412db6aed04347f9caa59453ef028e7ca9745042acd66d9a4",
+    "../parts/ID2_Horn.step": "17d0c586c811b22e2d453ee9f8c77abcf6c8aee2c591dc5d2dbe0b6735eb1b81",
+    "../parts/ID2_MotorMount.stl": "def6e06abd4f7bef572bb992fcdcda43129eb78372b2ca487fcdde7694a364f3",
+    "../parts/ID2_MotorMount.step": "92da234ad96287075c371d7810dc6b0cbbf11e3ff0fdc0310afc097ce49dc8e2",
+    "../parts/ID3_Horn.stl": "94277fda175bf2a8b97bdbb93daa54c5837c6ad1c3f33bb20ce1deef93c76abe",
+    "../parts/ID3_Horn.step": "08ee2bcb7facff40460fa71de4b72d80192897b60a7fff2aa811f280deaff6cf",
+    "../parts/ID3_MotorMount.stl": "cf410a276a34e9e7650bd8164d73a1630143de7aa77ae2c372924d8002cbd89b",
+    "../parts/ID3_MotorMount.step": "30d3354774fc1661023754f47e43b3719a4f5eca37968b394d066d969f43c34d",
+    "../parts/YawTie.stl": "bdea78866b9ebf41cf55ddad99acc5b9881c5e578157c768750d47a23cb2b502",
+    "../parts/YawTie.step": "d43009e8acb6bff3ca9e9712352ade2c28f7c0718226b203f50692c018523dcd",
+    "../parts/PitchLink.stl": "cecb56974640d87da285a77a6932a6c2383babdc7af602784a839a86bfbabc6c",
+    "../parts/PitchLink.step": "a1f2bd3243ce4a5a081594eab157d765e8dabed040a0c070afbfcea8ccf7bc1c",
+    "../parts/BlinkCentralLink.stl": "42a57d285db0dde732569968cb7769f89353021ff1a93aa35a878bd847a54f4d",
+    "../parts/BlinkCentralLink.step": "f9854b8c9f75871ac1ba21ec74d8520cf092dbc1f815e4b3700d3ff28ce38324",
+    "../parts/C3Crank_C.stl": "1921f5b1fca86f350d3e484dcccc3d935dca0cd5758c133336155c8e0c834414",
+    "../parts/C3Crank_C.step": "e8b5bc5cd601df94007efc7cc06e600091a271aaf9ff20a016319b4dfde635aa",
+    "../design/jaw/v7/parts-manifest.json": "f429e0c396156d5bee5d6901268c93a6643c8491b043d7db21eb5a8a7f672727",
+    "../parts/ID6Horn.stl": "9c7eddf5b6966efab38f99b4b97901969571e469c7a2087428e7d9b9854f4f21",
+    "../parts/ID6Horn.step": "f5b5613942618c8dbd9a8cbac9cce503a66f7ce918fff494e18c5a44d51adebb",
+    "../parts/ID6UpperCrank.stl": "34bef3f19cdd8597b3e05e93ffcf616a6dbdc5d84b819f2ae34a40ecdb321e86",
+    "../parts/ID6UpperCrank.step": "73c76f3e8fe5a2eabab1ef9eaf47d6ae17830375af5c14887628d33ead58cb67",
+    "../parts/TMJLowerCrank.stl": "64354f84fca262e9fd01a6129a3a14ea5d0c6e614e37a6e32f003884907639a7",
+    "../parts/TMJLowerCrank.step": "77a57ef32400f4ed7567bab61359bc48d6d0cfc0001438d27a25eb0a853f6451",
+    "../parts/MandibleArmL.stl": "a0280e90dd29089cf6679993694168ffc12863e7fcf05ac5a1a5fc40121cdc73",
+    "../parts/MandibleArmL.step": "27451ab51f8132dbccdcfa608510fc724fde9a3c24fc442e3c53e58ff5187d0f",
+    "../parts/JawPinSeatL.stl": "bba33062ec87ea748a8d939584c1fdb734f4545af9ddee7400654063f567cda0",
+    "../parts/JawPinSeatL.step": "1e062548f1d57325d1aa3b53d00eafd224d3551b737c9b32cf19fe09bdf8396c",
+    "../parts/MandibleArmR.stl": "0a1c36a2dfe22038db0f9c7e760b09bd71881b8177f6f00509c49c001633848c",
+    "../parts/MandibleArmR.step": "29790dd1cf7b67205f5c46def88ccbd26a4af072388df40be974c246751114fb",
+    "../parts/JawPinSeatR.stl": "e105d84051b929142a8a1df3b3419966cdc453defc35ea73396905b322100bc5",
+    "../parts/JawPinSeatR.step": "907b3d00ed8c98871a09cf83418925272e6a3971cb1397573fe0ed11406de089",
+    "../parts/JawBentPushrod.stl": "9b20296a5ca6fcd0c1f22851ae88d789d59c8e7c82aa2c96238dc79f35cf9a10",
+    "../parts/JawBentPushrod.step": "669ca7e44a9bd61d0c41de336b8461f0c17c3394aced9b800813fe99fbe30285",
+    "archive:r5-v2-motion/jaw/v7/DONE": "be62a1f37a52e285f00d45893041a73a9c03020836ae3dc81bc61afac1825a3e",
+    "archive:r5-v2-motion/eyes/v6/DONE": "fae73814de4c1eeb9ece9619a3466c5a28cf863177667988f0f887b1e87cb429",
+    "archive:r5-v2-motion/chassis/v6/checks.json": "e04174ef8d67e7dc19f0b5a62d9c82876acbdc85c81824270312d7866f297265",
+    "../design/chassis/v7/candidate.json": "94262501b74ec9213133b2a7cf6acfee29bd2e3e40cd3284f446f9dd62504bfa",
+    "../design/chassis/v7/seats.json": "18d7958710a5f1b2965a5b82b940ce0b8189735ccc0a9adf869222bb54da9937",
+    "../design/reference/stock/ChassisM3Screw1.stl": "b7adaa2ca2e3cd5c26899b7ad91128d3d4d42d3dad1b2c8244b017d16ad19323",
+    "../design/reference/stock/ChassisM3Nut1.stl": "1fe27dd4332d5f7e29c95b6c5521767015b9f5ec6a02bed647c0618beed7db44",
+    "../design/reference/stock/ChassisM3Screw2.stl": "a4b8ad5c2c844f8d6c9ee7651397e7d5802d244ff39e729af8086ff63b37e32f",
+    "../design/reference/stock/ChassisM3Nut2.stl": "5dca4289df363ff35a2a7756230ec08fbe47b6fb99b86b41dc787d7b18e18e0c",
+    "../parts/FrameA.stl": "75ca398ded1f0436d06eaeb8771cdfba95453729f1d3ad53405096eacbdcec63",
+    "../parts/FrameB.stl": "43a88ca4d18db1601757db86e7f2316689a1d6bb34b366680da7cf4ca9d2cd04"
+  },
+  "pair": [
+    "Cranium",
+    "Mandible"
+  ],
+  "tooth_zone_xyz_mm": [
+    -24.32,
+    -99.6,
+    23.11
+  ],
+  "tooth_release_deg": -0.7031921386719999,
+  "sampled_peak_tooth_overlap_mm3": 0.023350510104387216,
+  "ranges": [
+    {
+      "angle_range_deg": [
+        -0.803192138672,
+        -0.7031921386719999
+      ],
+      "removed_contact_faces": 384,
+      "authorized_contact": "tooth and right condyle",
+      "proof": {
+        "status": "pass",
+        "criterion_mm": 0.0001,
+        "minimum_sample_mm": 0.45272466988295157,
+        "witness_input_angles_deg": [
+          -0.7531921386720001
+        ],
+        "continuous_lower_mm": 0.32204858721071594,
+        "exact_tests": 1,
+        "movement_bound_mm_per_rad": [
+          149.7208420966293
+        ]
+      }
+    },
+    {
+      "angle_range_deg": [
+        -0.7031921386719999,
+        2.1968078613279998
+      ],
+      "removed_contact_faces": 345,
+      "authorized_contact": "right condyle",
+      "proof": {
+        "status": "pass",
+        "criterion_mm": 0.0001,
+        "minimum_sample_mm": 0.14681508340891944,
+        "witness_input_angles_deg": [
+          -0.6578796386720001
+        ],
+        "continuous_lower_mm": 0.028388008487205914,
+        "exact_tests": 19,
+        "movement_bound_mm_per_rad": [
+          149.7208420966293
+        ]
+      }
+    },
+    {
+      "angle_range_deg": [
+        2.1968078613279998,
+        12.995635986328
+      ],
+      "removed_contact_faces": 0,
+      "authorized_contact": "full exterior",
+      "proof": {
+        "status": "pass",
+        "criterion_mm": 0.0001,
+        "minimum_sample_mm": 0.45299579505323945,
+        "witness_input_angles_deg": [
+          2.3655395507811248
+        ],
+        "continuous_lower_mm": 0.012059363720970016,
+        "exact_tests": 63,
+        "movement_bound_mm_per_rad": [
+          149.7208420966293
+        ]
+      }
+    }
+  ],
+  "status": "pass"
+}

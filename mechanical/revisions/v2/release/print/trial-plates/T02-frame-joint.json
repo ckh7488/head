@@ -1,0 +1,62 @@
+{
+  "parts": [
+    {
+      "source": "../trial-coupons/Joint-A.stl",
+      "sha256": "cef50e6b08145d92b09abfc1d5a8bb587cda069fbe038260482c03bf10ef869a",
+      "rotation_xyz_deg": [
+        0,
+        0,
+        0
+      ],
+      "extents_mm": [
+        26.4919,
+        32.3588,
+        16.0
+      ],
+      "placed_name": "Joint-A.stl"
+    },
+    {
+      "source": "../trial-coupons/Joint-B.stl",
+      "sha256": "fe0790666177f8d7634fb44bce17d7adcfe6f3d23363454f30061dcca84e03ba",
+      "rotation_xyz_deg": [
+        0,
+        0,
+        0
+      ],
+      "extents_mm": [
+        26.4919,
+        24.7348,
+        12.0893
+      ],
+      "placed_name": "Joint-B.stl"
+    }
+  ],
+  "plates": [
+    {
+      "id": 1,
+      "seconds": 1968.8363037109375,
+      "warning": "",
+      "objects": [
+        "Joint-A.stl",
+        "Joint-B.stl"
+      ],
+      "grams": 5.870065689086914
+    }
+  ],
+  "printer": "Bambu Lab P2S 0.4 nozzle",
+  "material": [
+    "Bambu PETG HF @BBL P2S 0.4 nozzle"
+  ],
+  "layer_mm": 0.20000000298023224,
+  "profile": {
+    "wall_loops": "5",
+    "sparse_infill_density": "25%",
+    "support_type": "tree(auto)",
+    "enable_support": "1",
+    "support_on_build_plate_only": "0"
+  },
+  "project": "T02-frame-joint.3mf",
+  "project_sha256": "4ac59f9d1df1a8230d056789e2deaabd249309ccd3b4dc3a5fe76be642a36873",
+  "limit_seconds": 54000,
+  "support_review": null
+}

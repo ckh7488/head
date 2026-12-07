@@ -1,0 +1,23 @@
+{
+  "source": "FrameB",
+  "stl": "../../parts/FrameB.stl",
+  "sha256": "43a88ca4d18db1601757db86e7f2316689a1d6bb34b366680da7cf4ca9d2cd04",
+  "center_xyz_mm": [
+    28.336450820843798,
+    -21.341752680666826,
+    134.85757292436
+  ],
+  "cut_box_xyz_mm": [
+    38,
+    40,
+    32
+  ],
+  "surface_witness_xyz_mm": null,
+  "local_to_assembly_translation_mm": [
+    28.336450820843798,
+    -21.341752680666826,
+    134.85757292436
+  ],
+  "coupon_sha256": "fe0790666177f8d7634fb44bce17d7adcfe6f3d23363454f30061dcca84e03ba",
+  "volume_mm3": 2237.5361189566843
+}

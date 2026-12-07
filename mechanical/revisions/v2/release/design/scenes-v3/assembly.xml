@@ -1,0 +1,342 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="R5_V2_section17_motor_curve_coupling">
+  <!--Apply kinematic_model.Transmission at each motor sample. Link bodies have prescribed poses.-->
+  <compiler angle="degree" fusestatic="false" />
+  <option timestep=".001" gravity="0 0 -9.80665" integrator="implicitfast" solver="Newton" iterations="100" tolerance="1e-9">
+    <flag filterparent="disable" contact="disable" />
+  </option>
+  <default>
+    <geom friction=".5 .005 .0001" solref=".010 1" solimp=".90 .95 .001 .5 2" condim="3" />
+    <joint solreflimit=".010 1" solimplimit=".90 .95 .001 .5 2" />
+  </default>
+  <asset>
+    <mesh name="asset_Base" file="../../parts/Base.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_BearingSeat" file="../../parts/BearingSeat.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_YawBearing6816" file="../reference/stock/YawBearing6816.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_YawBracketL" file="../../parts/YawBracketL.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_YawBracketR" file="../../parts/YawBracketR.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_ID4Yaw" file="../reference/stock/ID4Yaw.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_HubA5" file="../reference/stock/HubA5.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_OpenRB" file="../reference/stock/OpenRB.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_OpenRBUSB" file="../reference/stock/OpenRBUSB.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_A5J1" file="../reference/stock/A5J1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_A5J2" file="../reference/stock/A5J2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_A5J3" file="../reference/stock/A5J3.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_A5J4" file="../reference/stock/A5J4.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_A5J5" file="../reference/stock/A5J5.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_A5J6" file="../reference/stock/A5J6.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_A5J7" file="../reference/stock/A5J7.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_A5J8" file="../reference/stock/A5J8.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_A5Plug5V" file="../reference/stock/A5Plug5V.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_A5Plug12V" file="../reference/stock/A5Plug12V.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_TopDeck" file="../../parts/TopDeck.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_YawRotor" file="../../parts/YawRotor.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_Yoke07" file="../../parts/Yoke07.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_PitchBearingL688" file="../reference/stock/PitchBearingL688.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_PitchBearingR688" file="../reference/stock/PitchBearingR688.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_ID5Pitch" file="../reference/stock/ID5Pitch.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_ID5PlugGuide" file="../../parts/ID5PlugGuide.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_PitchCoupling" file="../../parts/PitchCoupling.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_Mast" file="../../parts/Mast.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_StopFixed" file="../../parts/StopFixed.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_Cranium" file="meshes/relieved-shell.obj" scale="0.001 0.001 0.001" />
+    <mesh name="asset_CraniumCap" file="../../parts/CraniumCapB.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_BossLeft" file="../../parts/BossLeft.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_BossRight" file="../../parts/BossRight.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_BossRear" file="../../parts/BossRear.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_NoseCameraCarrier" file="../../parts/CameraCarrier.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_CameraCableCover" file="../../parts/CameraCableCover.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_NoseCameraBoard" file="../reference/stock/U20CAM_PCB.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_NoseCameraLens" file="../reference/stock/U20CAM_Lens.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_NoseCameraPlug" file="../reference/stock/OEM_Head_Tail.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_CameraHeadSplice" file="../reference/stock/Eaton_Head_Splice.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_CameraHeadFixedLeg" file="../reference/stock/Eaton_Head_Fixed_Leg.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_PitchShaftL" file="../reference/stock/PitchShaftL.stl" scale="0.001 0.001 0.001" />
+    <mesh name="asset_PitchShaftR" file="../reference/stock/PitchShaftR.stl" scale="0.001 0.001 0.001" />
+    <mesh name="stage3_GlobeL" file="meshes/GlobeL.stl" scale=".001 .001 .001" />
+    <mesh name="stage3_IrisL" file="../../parts/IrisL.stl" scale=".001 .001 .001" />
+    <mesh name="stage3_PupilL" file="../../parts/PupilL.stl" scale=".001 .001 .001" />
+    <mesh name="stage3_GlobeR" file="meshes/GlobeR.stl" scale=".001 .001 .001" />
+    <mesh name="stage3_IrisR" file="../../parts/IrisR.stl" scale=".001 .001 .001" />
+    <mesh name="stage3_PupilR" file="../../parts/PupilR.stl" scale=".001 .001 .001" />
+    <mesh name="stage3_LidL" file="meshes/LidL.stl" scale=".001 .001 .001" />
+    <mesh name="stage3_LidR" file="meshes/LidR.stl" scale=".001 .001 .001" />
+    <mesh name="ID6_mandible_asset" file="meshes/Mandible.obj" scale=".001 .001 .001" />
+    <mesh name="ID6_case_asset" file="meshes/ID6_case.obj" scale=".001 .001 .001" />
+    <mesh name="ID6_upper_crank_0_asset" file="meshes/ID6_upper_crank_0.obj" scale=".001 .001 .001" />
+    <mesh name="ID6_upper_crank_1_asset" file="meshes/ID6_upper_crank_1.obj" scale=".001 .001 .001" />
+    <mesh name="ID6_upper_crank_2_asset" file="meshes/ID6_upper_crank_2.obj" scale=".001 .001 .001" />
+    <mesh name="ID6_jaw_crank_0_asset" file="meshes/ID6_jaw_crank_0.obj" scale=".001 .001 .001" />
+    <mesh name="ID6_jaw_crank_1_asset" file="meshes/ID6_jaw_crank_1.obj" scale=".001 .001 .001" />
+    <mesh name="ID6_jaw_crank_2_asset" file="meshes/ID6_upper_crank_2.obj" scale=".001 .001 .001" />
+    <mesh name="ID6_pushrod_0_asset" file="meshes/ID6_pushrod_0.obj" scale=".001 .001 .001" />
+    <mesh name="ID6_pushrod_1_asset" file="meshes/ID6_pushrod_1.obj" scale=".001 .001 .001" />
+    <mesh name="ID6_pushrod_2_asset" file="meshes/ID6_pushrod_2.obj" scale=".001 .001 .001" />
+    <mesh name="ID6_pushrod_3_asset" file="meshes/ID6_pushrod_3.obj" scale=".001 .001 .001" />
+    <mesh name="ID6_pushrod_4_asset" file="meshes/ID6_pushrod_4.obj" scale=".001 .001 .001" />
+    <mesh name="ID6_pushrod_5_asset" file="meshes/ID6_pushrod_5.obj" scale=".001 .001 .001" />
+    <mesh name="ID6_pushrod_6_asset" file="meshes/ID6_pushrod_6.obj" scale=".001 .001 .001" />
+    <mesh name="ID6_pushrod_7_asset" file="meshes/ID6_pushrod_7.obj" scale=".001 .001 .001" />
+    <mesh name="ID6_pushrod_8_asset" file="meshes/ID6_pushrod_8.obj" scale=".001 .001 .001" />
+    <mesh name="ID6_pushrod_9_asset" file="meshes/ID6_pushrod_9.obj" scale=".001 .001 .001" />
+  </asset>
+  <worldbody>
+    <geom name="Base" type="mesh" mesh="asset_Base" pos="-0.004 -0.034 0.035" density="0" rgba=".34 .36 .38 1" contype="8" conaffinity="97" />
+    <geom name="BearingSeat" type="mesh" mesh="asset_BearingSeat" pos="-0.004 -0.034 0.035" density="0" rgba=".34 .36 .38 1" contype="8" conaffinity="97" />
+    <geom name="YawBearing6816" type="mesh" mesh="asset_YawBearing6816" pos="-0.004 -0.034 0.035" density="0" rgba=".34 .36 .38 1" contype="8" conaffinity="97" />
+    <geom name="YawBracketL" type="mesh" mesh="asset_YawBracketL" pos="-0.004 -0.034 0.035" density="0" rgba=".34 .36 .38 1" contype="8" conaffinity="97" />
+    <geom name="YawBracketR" type="mesh" mesh="asset_YawBracketR" pos="-0.004 -0.034 0.035" density="0" rgba=".34 .36 .38 1" contype="8" conaffinity="97" />
+    <geom name="ID4Yaw" type="mesh" mesh="asset_ID4Yaw" pos="-0.004 -0.034 0.035" density="0" rgba=".18 .19 .20 1" contype="8" conaffinity="97" />
+    <geom name="HubA5" type="mesh" mesh="asset_HubA5" pos="-0.004 -0.034 0.035" density="0" rgba=".34 .36 .38 1" contype="8" conaffinity="97" />
+    <geom name="OpenRB" type="mesh" mesh="asset_OpenRB" pos="-0.004 -0.034 0.035" density="0" rgba=".34 .36 .38 1" contype="8" conaffinity="97" />
+    <geom name="OpenRBUSB" type="mesh" mesh="asset_OpenRBUSB" pos="-0.004 -0.034 0.035" density="0" rgba=".34 .36 .38 1" contype="8" conaffinity="97" />
+    <geom name="A5J1" type="mesh" mesh="asset_A5J1" pos="-0.004 -0.034 0.035" density="0" rgba=".34 .36 .38 1" contype="8" conaffinity="97" />
+    <geom name="A5J2" type="mesh" mesh="asset_A5J2" pos="-0.004 -0.034 0.035" density="0" rgba=".34 .36 .38 1" contype="8" conaffinity="97" />
+    <geom name="A5J3" type="mesh" mesh="asset_A5J3" pos="-0.004 -0.034 0.035" density="0" rgba=".34 .36 .38 1" contype="8" conaffinity="97" />
+    <geom name="A5J4" type="mesh" mesh="asset_A5J4" pos="-0.004 -0.034 0.035" density="0" rgba=".34 .36 .38 1" contype="8" conaffinity="97" />
+    <geom name="A5J5" type="mesh" mesh="asset_A5J5" pos="-0.004 -0.034 0.035" density="0" rgba=".34 .36 .38 1" contype="8" conaffinity="97" />
+    <geom name="A5J6" type="mesh" mesh="asset_A5J6" pos="-0.004 -0.034 0.035" density="0" rgba=".34 .36 .38 1" contype="8" conaffinity="97" />
+    <geom name="A5J7" type="mesh" mesh="asset_A5J7" pos="-0.004 -0.034 0.035" density="0" rgba=".34 .36 .38 1" contype="8" conaffinity="97" />
+    <geom name="A5J8" type="mesh" mesh="asset_A5J8" pos="-0.004 -0.034 0.035" density="0" rgba=".34 .36 .38 1" contype="8" conaffinity="97" />
+    <geom name="A5Plug5V" type="mesh" mesh="asset_A5Plug5V" pos="-0.004 -0.034 0.035" density="0" rgba=".34 .36 .38 1" contype="8" conaffinity="97" />
+    <geom name="A5Plug12V" type="mesh" mesh="asset_A5Plug12V" pos="-0.004 -0.034 0.035" density="0" rgba=".34 .36 .38 1" contype="8" conaffinity="97" />
+    <geom name="TopDeck" type="mesh" mesh="asset_TopDeck" pos="-0.004 -0.034 0.035" density="0" rgba=".34 .36 .38 1" contype="8" conaffinity="97" />
+    <body name="neck_yaw" pos="-0.004 0.002 -0.073">
+      <joint name="ID4_neck_yaw" type="hinge" axis="0 0 1" limited="true" range="-55 55" />
+      <inertial pos="0.00389800961105 0.0206597088177 0.11920561119" mass="0.308049832856" fullinertia="0.00132890038741 0.00133978895739 0.000273654379194 2.84299006175e-05 -6.42867945683e-05 -4.96077229045e-05" />
+      <geom name="YawRotor" type="mesh" mesh="asset_YawRotor" pos="0 -0.036 0.108" density="0" rgba=".34 .36 .38 1" contype="16" conaffinity="33" />
+      <geom name="Yoke07" type="mesh" mesh="asset_Yoke07" pos="0.004 -0.002 0.073" density="0" rgba=".34 .36 .38 1" contype="16" conaffinity="33" />
+      <geom name="PitchBearingL688" type="mesh" mesh="asset_PitchBearingL688" pos="0.004 -0.002 0.073" density="0" rgba=".34 .36 .38 1" contype="16" conaffinity="33" />
+      <geom name="PitchBearingR688" type="mesh" mesh="asset_PitchBearingR688" pos="0.004 -0.002 0.073" density="0" rgba=".34 .36 .38 1" contype="16" conaffinity="33" />
+      <geom name="ID5Pitch" type="mesh" mesh="asset_ID5Pitch" pos="0.004 -0.002 0.073" density="0" rgba=".18 .19 .20 1" contype="16" conaffinity="33" />
+      <geom name="ID5PlugGuide" type="mesh" mesh="asset_ID5PlugGuide" pos="0.004 -0.002 0.073" density="0" rgba=".18 .19 .20 1" contype="16" conaffinity="33" />
+      <geom name="PitchCoupling" type="mesh" mesh="asset_PitchCoupling" pos="0.004 -0.002 0.073" density="0" rgba=".34 .36 .38 1" contype="16" conaffinity="33" />
+      <geom name="Mast" type="mesh" mesh="asset_Mast" pos="0.004 -0.002 0.073" density="0" rgba=".34 .36 .38 1" contype="16" conaffinity="33" />
+      <geom name="StopFixed" type="mesh" mesh="asset_StopFixed" pos="0.004 -0.002 0.073" density="0" rgba=".34 .36 .38 1" contype="16" conaffinity="33" />
+      <body name="head_pitch" pos="0.004 -0.0095 0.183">
+        <joint name="ID5_neck_pitch" type="hinge" axis="1 0 0" limited="true" range="-15 6" />
+        <inertial pos="-0.0013612335832 0.0109587560848 0.0285369325697" mass="0.449895535325" fullinertia="0.00376896173495 0.00263069130662 0.00377767869585 -4.64228209184e-07 9.43231496294e-06 -0.00016922010647" />
+        <geom name="Cranium" type="mesh" mesh="asset_Cranium" pos="0 0.0075 -0.11" density="0" rgba=".82 .78 .68 1" contype="32" conaffinity="25" group="2" />
+        <geom name="CraniumCap" type="mesh" mesh="asset_CraniumCap" pos="0 0.0075 -0.11" density="0" rgba=".82 .78 .68 1" contype="32" conaffinity="25" group="2" />
+        <geom name="BossLeft" type="mesh" mesh="asset_BossLeft" pos="0 0.0075 -0.11" density="0" rgba=".34 .36 .38 1" contype="32" conaffinity="25" />
+        <geom name="BossRight" type="mesh" mesh="asset_BossRight" pos="0 0.0075 -0.11" density="0" rgba=".34 .36 .38 1" contype="32" conaffinity="25" />
+        <geom name="BossRear" type="mesh" mesh="asset_BossRear" pos="0 0.0075 -0.11" density="0" rgba=".34 .36 .38 1" contype="32" conaffinity="25" />
+        <geom name="NoseCameraCarrier" type="mesh" mesh="asset_NoseCameraCarrier" pos="0 0.0075 -0.11" density="0" rgba=".10 .115 .125 1" contype="32" conaffinity="25" />
+        <geom name="CameraCableCover" type="mesh" mesh="asset_CameraCableCover" pos="0 0.0075 -0.11" density="0" rgba=".10 .115 .125 1" contype="32" conaffinity="25" />
+        <geom name="NoseCameraBoard" type="mesh" mesh="asset_NoseCameraBoard" pos="0 0.0075 -0.11" density="0" rgba=".10 .115 .125 1" contype="32" conaffinity="25" />
+        <geom name="NoseCameraLens" type="mesh" mesh="asset_NoseCameraLens" pos="0 0.0075 -0.11" density="0" rgba=".10 .115 .125 1" contype="32" conaffinity="25" />
+        <geom name="NoseCameraPlug" type="mesh" mesh="asset_NoseCameraPlug" pos="0 0.0075 -0.11" density="0" rgba=".10 .115 .125 1" contype="32" conaffinity="25" />
+        <geom name="CameraHeadSplice" type="mesh" mesh="asset_CameraHeadSplice" pos="0 0.0075 -0.11" density="0" rgba=".10 .115 .125 1" contype="32" conaffinity="25" />
+        <geom name="CameraHeadFixedLeg" type="mesh" mesh="asset_CameraHeadFixedLeg" pos="0 0.0075 -0.11" density="0" rgba=".10 .115 .125 1" contype="32" conaffinity="25" />
+        <geom name="PitchShaftL" type="mesh" mesh="asset_PitchShaftL" pos="0 0.0075 -0.11" density="0" rgba=".34 .36 .38 1" contype="64" conaffinity="9" />
+        <geom name="PitchShaftR" type="mesh" mesh="asset_PitchShaftR" pos="0 0.0075 -0.11" density="0" rgba=".34 .36 .38 1" contype="64" conaffinity="9" />
+        <site name="eye_left_reference" pos="-0.042 -0.0915 0.009" type="sphere" size=".0014" rgba=".1 .55 .72 .9" group="3" />
+        <site name="eye_right_reference" pos="0.042 -0.0915 0.009" type="sphere" size=".0014" rgba=".1 .55 .72 .9" group="3" />
+        <site name="jaw_axis_reference" pos="0 -0.0005 -0.0305" type="sphere" size=".0014" rgba=".1 .55 .72 .9" group="3" />
+        <site name="C1_bearing_center" pos="-0.0515 0 0" type="sphere" size=".0014" rgba=".1 .55 .72 .9" group="3" />
+        <site name="C2_bearing_center" pos="0.0515 0 0" type="sphere" size=".0014" rgba=".1 .55 .72 .9" group="3" />
+        <site name="shell_boss_seat_1" pos="-0.0737 0.026 0.035" type="sphere" size=".0014" rgba=".1 .55 .72 .9" group="3" />
+        <site name="shell_boss_seat_2" pos="0.0737 0.026 0.035" type="sphere" size=".0014" rgba=".1 .55 .72 .9" group="3" />
+        <site name="shell_boss_seat_3" pos="0 0.1115 0.035" type="sphere" size=".0014" rgba=".1 .55 .72 .9" group="3" />
+        <site name="shell_alignment_pin_1" pos="-0.0737 0.036 0.035" type="sphere" size=".0014" rgba=".1 .55 .72 .9" group="3" />
+        <site name="shell_alignment_pin_2" pos="0.0737 0.036 0.035" type="sphere" size=".0014" rgba=".1 .55 .72 .9" group="3" />
+        <camera name="U20CAM" mode="fixed" fovy="89.7291328611722" pos="0 -0.0935 -0.017" xyaxes="-1 0 0 0 0 1" />
+        <site name="U20CAM_lens_reference" size=".001" group="3" pos="0 -0.0935 -0.017" xyaxes="-1 0 0 0 0 1" />
+        <body name="ID1_eye_yaw_slot" pos="0 0 0" />
+        <body name="ID2_eye_pitch_slot" pos="0 0 0">
+          <body name="pitch_motor_rotor" pos="0.0234748075511 -0.0178975442164 0.0676873789057">
+            <inertial pos="0 0 0" mass=".0018" diaginertia="6.48e-8 6.48e-8 6.48e-8" />
+            <joint name="ID2_motor" type="hinge" axis="1 0 0" />
+          </body>
+        </body>
+        <body name="ID3_blink_slot" pos="0 0 0" />
+        <body name="ID6_jaw_slot" pos="0 0 0">
+          <body name="ID6_motor_rotor" pos="0.0304805564412 0.036022747037 0.0594180995568">
+            <joint name="ID6_input" type="hinge" axis="0.997524380978 0.0188210071882 -0.0677560258776" limited="false" frictionloss="0.0007123582" />
+            <inertial pos="0 0 0" mass=".004" diaginertia="2e-7 2e-7 2e-7" />
+            <body name="ID6_rigid_rod" pos="-0.00244404467809 -0.0038979580126 0.00352208304041">
+              <joint name="ID6_rod_pin" type="hinge" axis="0.997524380978 0.0188210071882 -0.0677560258776" limited="false" />
+              <site name="ID6_one_rod_closure_a" pos="0.00343527251201 -0.0358828327926 -0.0922218044366" size=".0011" />
+              <geom name="ID6_pushrod_0" type="mesh" mesh="ID6_pushrod_0_asset" density="0" contype="257" conaffinity="248" rgba=".24 .28 .32 1" group="4" />
+              <geom name="ID6_pushrod_1" type="mesh" mesh="ID6_pushrod_1_asset" density="0" contype="257" conaffinity="248" rgba=".24 .28 .32 1" group="4" />
+              <geom name="ID6_pushrod_2" type="mesh" mesh="ID6_pushrod_2_asset" density="0" contype="257" conaffinity="248" rgba=".24 .28 .32 1" group="4" />
+              <geom name="ID6_pushrod_3" type="mesh" mesh="ID6_pushrod_3_asset" density="0" contype="257" conaffinity="248" rgba=".24 .28 .32 1" group="4" />
+              <geom name="ID6_pushrod_4" type="mesh" mesh="ID6_pushrod_4_asset" density="0" contype="257" conaffinity="248" rgba=".24 .28 .32 1" group="4" />
+              <geom name="ID6_pushrod_5" type="mesh" mesh="ID6_pushrod_5_asset" density="0" contype="257" conaffinity="248" rgba=".24 .28 .32 1" group="4" />
+              <geom name="ID6_pushrod_6" type="mesh" mesh="ID6_pushrod_6_asset" density="0" contype="257" conaffinity="248" rgba=".24 .28 .32 1" group="4" />
+              <geom name="ID6_pushrod_7" type="mesh" mesh="ID6_pushrod_7_asset" density="0" contype="257" conaffinity="248" rgba=".24 .28 .32 1" group="4" />
+              <geom name="ID6_pushrod_8" type="mesh" mesh="ID6_pushrod_8_asset" density="0" contype="257" conaffinity="248" rgba=".24 .28 .32 1" group="4" />
+              <geom name="ID6_pushrod_9" type="mesh" mesh="ID6_pushrod_9_asset" density="0" contype="257" conaffinity="248" rgba=".24 .28 .32 1" group="4" />
+              <inertial pos="0.00822638690182 -0.0368482647988 -0.0468229587716" mass="0.00288925367409" fullinertia="3.13049977748e-06 2.51995346612e-06 7.83104131895e-07 2.06824726963e-07 3.01043373619e-07 -8.04576222143e-07" />
+            </body>
+            <geom name="ID6_upper_crank_0" type="mesh" mesh="ID6_upper_crank_0_asset" density="0" contype="257" conaffinity="248" rgba=".24 .28 .32 1" group="4" />
+            <geom name="ID6_upper_crank_1" type="mesh" mesh="ID6_upper_crank_1_asset" density="0" contype="257" conaffinity="248" rgba=".24 .28 .32 1" group="4" />
+            <geom name="ID6_upper_crank_2" type="mesh" mesh="ID6_upper_crank_2_asset" density="0" contype="257" conaffinity="248" rgba=".24 .28 .32 1" group="4" />
+          </body>
+          <body name="ID6_output_body" pos="0.0339158289533 0.000139914244398 -0.0328037048798">
+            <joint name="ID6_output" type="hinge" axis="0.997524380978 0.0188210071882 -0.0677560258776" limited="true" range="-0.803192138672 180" />
+            <inertial pos="-0.0339158289533 -0.0634123473191 -0.0157712951202" mass="0.0905358511" diaginertia="0.000339020816002 0.000339020816002 0.000339020816002" />
+            <geom name="ID6_mandible" contype="257" conaffinity="248" rgba=".30 .52 .68 1" type="mesh" mesh="ID6_mandible_asset" pos="-0.0339158289533 0.0074350857556 -0.0772712951202" density="0" />
+            <site name="ID6_one_rod_closure_b" pos="-0.00244404467809 -0.0038979580126 0.00352208304041" size=".0011" />
+            <geom name="ID6_jaw_crank_0" type="mesh" mesh="ID6_jaw_crank_0_asset" density="0" contype="257" conaffinity="248" rgba=".24 .28 .32 1" group="4" />
+            <geom name="ID6_jaw_crank_1" type="mesh" mesh="ID6_jaw_crank_1_asset" density="0" contype="257" conaffinity="248" rgba=".24 .28 .32 1" group="4" />
+            <geom name="ID6_jaw_crank_2" type="mesh" mesh="ID6_jaw_crank_2_asset" density="0" contype="257" conaffinity="248" rgba=".24 .28 .32 1" group="4" />
+            <site name="mandible_tip" pos="-0.0391575915914 -0.107296733397 -0.0623457627792" size=".0004" rgba="0 0 0 0" />
+          </body>
+          <geom name="ID6_case" type="mesh" mesh="ID6_case_asset" density="0" contype="257" conaffinity="248" rgba=".24 .28 .32 1" group="4" />
+        </body>
+        <geom name="ID2_case" type="box" pos="0.0379748075511 -0.0178975442164 0.0601873789057" xyaxes="0 1.22464679915e-16 -1 -0 -1 -1.22464679915e-16" size=".017 .010 .0145" mass="0" rgba=".70 .45 .24 1" contype="129" conaffinity="312" group="4" />
+        <body name="pitch_frame" pos="0 -0.0915 0.009">
+          <inertial pos="0 0 0" mass="0.032" diaginertia="4.8672e-05 4.8672e-05 4.8672e-05" />
+          <joint name="eye_pitch" type="hinge" axis="1 0 0" damping=".0001" limited="true" range="-13 13" />
+          <geom name="pitch_shoe_L_0" type="capsule" fromto="-0.0246999498382 0.0227762662075 0.0405063657117 -0.0246999498382 0.0206251127428 0.0416428708169" size="0.0015" mass="0" rgba=".10 .52 .45 1" contype="128" conaffinity="256" group="4" />
+          <geom name="pitch_shoe_L_1" type="capsule" fromto="-0.0246999498382 0.0206251127428 0.0416428708169 -0.0246999498382 0.0184174272777 0.0426652357077" size="0.0015" mass="0" rgba=".10 .52 .45 1" contype="128" conaffinity="256" group="4" />
+          <geom name="pitch_shoe_L_2" type="capsule" fromto="-0.0246999498382 0.0184174272777 0.0426652357077 -0.0246999498382 0.0161592609246 0.0435706581531" size="0.0015" mass="0" rgba=".10 .52 .45 1" contype="128" conaffinity="256" group="4" />
+          <geom name="pitch_shoe_L_3" type="capsule" fromto="-0.0246999498382 0.0161592609246 0.0435706581531 -0.0246999498382 0.0138568031605 0.044356656453" size="0.0015" mass="0" rgba=".10 .52 .45 1" contype="128" conaffinity="256" group="4" />
+          <geom name="pitch_fork_L_0" type="capsule" fromto="-0.042 0.003 0.01005 -0.04 0.017 0.001" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+          <geom name="pitch_fork_L_1" type="capsule" fromto="-0.04 0.017 0.001 -0.036 0.019 0.003" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+          <geom name="pitch_fork_L_2" type="capsule" fromto="-0.036 0.019 0.003 -0.036 0.017 0.029" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+          <geom name="pitch_fork_L_3" type="capsule" fromto="-0.036 0.017 0.029 -0.036 0.017 0.033" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+          <geom name="pitch_fork_L_4" type="capsule" fromto="-0.036 0.017 0.033 -0.0246999498382 0.0184174272777 0.0426652357077" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+          <geom name="pitch_shoe_R_0" type="capsule" fromto="0.0246999498382 0.0227762662075 0.0405063657117 0.0246999498382 0.0206251127428 0.0416428708169" size="0.0015" mass="0" rgba=".10 .52 .45 1" contype="128" conaffinity="256" group="4" />
+          <geom name="pitch_shoe_R_1" type="capsule" fromto="0.0246999498382 0.0206251127428 0.0416428708169 0.0246999498382 0.0184174272777 0.0426652357077" size="0.0015" mass="0" rgba=".10 .52 .45 1" contype="128" conaffinity="256" group="4" />
+          <geom name="pitch_shoe_R_2" type="capsule" fromto="0.0246999498382 0.0184174272777 0.0426652357077 0.0246999498382 0.0161592609246 0.0435706581531" size="0.0015" mass="0" rgba=".10 .52 .45 1" contype="128" conaffinity="256" group="4" />
+          <geom name="pitch_shoe_R_3" type="capsule" fromto="0.0246999498382 0.0161592609246 0.0435706581531 0.0246999498382 0.0138568031605 0.044356656453" size="0.0015" mass="0" rgba=".10 .52 .45 1" contype="128" conaffinity="256" group="4" />
+          <geom name="pitch_fork_R_0" type="capsule" fromto="0.042 0.003 0.01005 0.04 0.017 0.001" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+          <geom name="pitch_fork_R_1" type="capsule" fromto="0.04 0.017 0.001 0.036 0.019 0.003" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+          <geom name="pitch_fork_R_2" type="capsule" fromto="0.036 0.019 0.003 0.034 0.019 0.035" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+          <geom name="pitch_fork_R_3" type="capsule" fromto="0.034 0.019 0.035 0.0246999498382 0.0184174272777 0.0426652357077" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+          <body name="yaw_motor_rotor" pos="0.000828937733546 0.0267780973651 0.0569037924521">
+            <inertial pos="0 0 0" mass="0.0014" diaginertia="6.86e-08 6.86e-08 6.86e-08" />
+            <joint name="ID1_motor" type="hinge" axis="0 0 1" damping=".0001" />
+            <body name="yaw_tie" pos="0.000170976363988 0.0217206323589 0.0025">
+              <inertial pos="0 0 0" mass="0.004" diaginertia="3.136e-06 3.136e-06 3.136e-06" />
+              <joint name="yaw_tie_pivot" type="hinge" axis="0 0 1" damping=".0001" />
+              <geom name="yaw_beam_0" type="capsule" fromto="-0.0428289377335 -0.0267780973651 -0.0212704033069 -0.0338289377335 -0.0237780973651 -0.00327040330693" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+              <geom name="yaw_beam_1" type="capsule" fromto="-0.0338289377335 -0.0237780973651 -0.00327040330693 -0.0249999140975 -0.00949872972391 -0.00113504049182" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+              <geom name="yaw_beam_2" type="capsule" fromto="-0.0249999140975 -0.00949872972391 -0.00113504049182 0.0230000859025 -0.00949872972391 -0.00113504049182" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+              <geom name="yaw_beam_3" type="capsule" fromto="0.0230000859025 -0.00949872972391 -0.00113504049182 0.0321710622665 -0.0237780973651 -0.00327040330693" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+              <geom name="yaw_beam_4" type="capsule" fromto="0.0321710622665 -0.0237780973651 -0.00327040330693 0.0411710622665 -0.0267780973651 -0.0212704033069" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+              <geom name="yaw_branch_0" type="capsule" fromto="-0.000170976363988 -0.00949872972391 -0.00113504049182 0 -0.004 -0.004" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+              <geom name="yaw_branch_1" type="capsule" fromto="0 -0.004 -0.004 0 0 0" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+              <body name="yaw_slot_pin" pos="0.0411710622665 -0.0267780973651 -0.0212704033069">
+                <inertial pos="0 0 0" mass="0.00012" diaginertia="2.7e-10 2.7e-10 2.7e-10" />
+                <joint name="yaw_slot_slide" type="slide" axis="0 1 0" damping=".01" limited="true" range="-.00035 .00035" />
+                <site name="yaw_connect_R_a" pos="0 0 0" size=".001" rgba=".1 .45 .8 .75" />
+              </body>
+              <site name="yaw_connect_L_a" pos="-0.0428289377335 -0.0267780973651 -0.0212704033069" size=".001" rgba=".1 .45 .8 .75" />
+            </body>
+            <geom name="yaw_horn_0" type="capsule" fromto="0 0 0.0025 0.000170976363988 0.0217206323589 0.0025" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+          </body>
+          <geom name="ID1_case" type="box" pos="-0.00667106226645 0.0267780973651 0.0424037924521" xyaxes="-1 1.22464679915e-16 0 -1.22464679915e-16 -1 0" size=".017 .010 .0145" mass="0" rgba=".70 .45 .24 1" contype="129" conaffinity="312" group="4" />
+          <body name="yaw_globe_L" pos="-0.042 0 0">
+            <inertial pos="0 0 0" mass="0.0034" diaginertia="2.754e-07 2.754e-07 2.754e-07" />
+            <joint name="eye_yaw_L" type="hinge" axis="0 0 1" damping=".0001" />
+            <geom name="stage3_GlobeL" type="mesh" mesh="stage3_GlobeL" pos="0.042 0.099 -0.119" mass="0" contype="128" conaffinity="256" rgba=".80 .81 .78 1" group="3" />
+            <geom name="stage3_IrisL" type="mesh" mesh="stage3_IrisL" pos="0.042 0.099 -0.119" mass="0" contype="0" conaffinity="0" rgba=".25 .45 .68 1" group="3" />
+            <geom name="stage3_PupilL" type="mesh" mesh="stage3_PupilL" pos="0.042 0.099 -0.119" mass="0" contype="0" conaffinity="0" rgba=".12 .14 .16 1" group="3" />
+            <geom name="yaw_arm_L_0" type="capsule" fromto="0 0.0135 -0.00745 0 0.023 -0.001" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+            <geom name="yaw_arm_L_1" type="capsule" fromto="0 0.023 -0.001 0 0.017 0.025" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+            <geom name="yaw_arm_L_2" type="capsule" fromto="0 0.017 0.025 0.000170976363988 0.0217206323589 0.0381333891451" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+            <site name="yaw_connect_L_b" pos="0.000170976363988 0.0217206323589 0.0381333891451" size=".001" rgba=".1 .45 .8 .75" />
+            <site name="pupil_axis_L" pos="0.00158379438469 -0.0152510436756 -0.00139748677468" zaxis="0.102866411834 -0.990545335177 -0.0907658541329" size=".00035" group="5" rgba="0 0 0 0" />
+          </body>
+          <body name="yaw_globe_R" pos="0.042 0 0">
+            <inertial pos="0 0 0" mass="0.0034" diaginertia="2.754e-07 2.754e-07 2.754e-07" />
+            <joint name="eye_yaw_R" type="hinge" axis="0 0 1" damping=".0001" />
+            <geom name="stage3_GlobeR" type="mesh" mesh="stage3_GlobeR" pos="-0.042 0.099 -0.119" mass="0" contype="128" conaffinity="256" rgba=".80 .81 .78 1" group="3" />
+            <geom name="stage3_IrisR" type="mesh" mesh="stage3_IrisR" pos="-0.042 0.099 -0.119" mass="0" contype="0" conaffinity="0" rgba=".25 .45 .68 1" group="3" />
+            <geom name="stage3_PupilR" type="mesh" mesh="stage3_PupilR" pos="-0.042 0.099 -0.119" mass="0" contype="0" conaffinity="0" rgba=".12 .14 .16 1" group="3" />
+            <geom name="yaw_arm_R_0" type="capsule" fromto="0 0.0135 -0.00745 -0.008 0.019 0.003" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+            <geom name="yaw_arm_R_1" type="capsule" fromto="-0.008 0.019 0.003 -0.008 0.015 0.015" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+            <geom name="yaw_arm_R_2" type="capsule" fromto="-0.008 0.015 0.015 -0.002 0.015 0.015" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+            <geom name="yaw_arm_R_3" type="capsule" fromto="-0.002 0.015 0.015 -0.002 0.015 0.033" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+            <geom name="yaw_arm_R_4" type="capsule" fromto="-0.002 0.015 0.033 0.000170976363988 0.0217206323589 0.0381333891451" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+            <site name="yaw_connect_R_b" pos="0.000170976363988 0.0217206323589 0.0381333891451" size=".001" rgba=".1 .45 .8 .75" />
+            <site name="pupil_axis_R" pos="-0.00158380152164 -0.0152510427004 -0.00139748688247" zaxis="-0.102866876858 -0.990545286123 -0.0907658624424" size=".00035" group="5" rgba="0 0 0 0" />
+          </body>
+        </body>
+        <geom name="pitch_rail_L_0" type="capsule" fromto="-0.0246999498382 -0.0601955383454 0.0433446450853 -0.0246999498382 -0.0621405577447 0.0450214813129" size="0.003" mass="0" rgba=".25 .45 .68 1" contype="128" conaffinity="256" group="4" />
+        <geom name="pitch_rail_L_1" type="capsule" fromto="-0.0246999498382 -0.0621405577447 0.0450214813129 -0.0246999498382 -0.0641752367205 0.0465883130406" size="0.003" mass="0" rgba=".25 .45 .68 1" contype="128" conaffinity="256" group="4" />
+        <geom name="pitch_rail_L_2" type="capsule" fromto="-0.0246999498382 -0.0641752367205 0.0465883130406 -0.0246999498382 -0.0662933616517 0.0480403553864" size="0.003" mass="0" rgba=".25 .45 .68 1" contype="128" conaffinity="256" group="4" />
+        <geom name="pitch_rail_L_3" type="capsule" fromto="-0.0246999498382 -0.0662933616517 0.0480403553864 -0.0246999498382 -0.0684884640847 0.0493731740186" size="0.003" mass="0" rgba=".25 .45 .68 1" contype="128" conaffinity="256" group="4" />
+        <geom name="pitch_rail_L_4" type="capsule" fromto="-0.0246999498382 -0.0684884640847 0.0493731740186 -0.0246999498382 -0.0707538404877 0.0505826986981" size="0.003" mass="0" rgba=".25 .45 .68 1" contype="128" conaffinity="256" group="4" />
+        <geom name="pitch_rail_L_5" type="capsule" fromto="-0.0246999498382 -0.0707538404877 0.0505826986981 -0.0246999498382 -0.0730825727223 0.0516652357077" size="0.003" mass="0" rgba=".25 .45 .68 1" contype="128" conaffinity="256" group="4" />
+        <geom name="pitch_rail_L_6" type="capsule" fromto="-0.0246999498382 -0.0730825727223 0.0516652357077 -0.0246999498382 -0.0754675491702 0.0526174791329" size="0.003" mass="0" rgba=".25 .45 .68 1" contype="128" conaffinity="256" group="4" />
+        <geom name="pitch_rail_L_7" type="capsule" fromto="-0.0246999498382 -0.0754675491702 0.0526174791329 -0.0246999498382 -0.0779014864512 0.0534365209573" size="0.003" mass="0" rgba=".25 .45 .68 1" contype="128" conaffinity="256" group="4" />
+        <geom name="pitch_rail_L_8" type="capsule" fromto="-0.0246999498382 -0.0779014864512 0.0534365209573 -0.0246999498382 -0.0803769516657 0.054119859943" size="0.003" mass="0" rgba=".25 .45 .68 1" contype="128" conaffinity="256" group="4" />
+        <geom name="pitch_rail_L_9" type="capsule" fromto="-0.0246999498382 -0.0803769516657 0.054119859943 -0.0246999498382 -0.0828863850938 0.0546654092697" size="0.003" mass="0" rgba=".25 .45 .68 1" contype="128" conaffinity="256" group="4" />
+        <geom name="pitch_rail_L_10" type="capsule" fromto="-0.0246999498382 -0.0828863850938 0.0546654092697 -0.0246999498382 -0.0854221232813 0.055071502907" size="0.003" mass="0" rgba=".25 .45 .68 1" contype="128" conaffinity="256" group="4" />
+        <geom name="pitch_rail_L_11" type="capsule" fromto="-0.0246999498382 -0.0854221232813 0.055071502907 -0.0246999498382 -0.0879764224431 0.0553369007026" size="0.003" mass="0" rgba=".25 .45 .68 1" contype="128" conaffinity="256" group="4" />
+        <geom name="pitch_rail_R_0" type="capsule" fromto="0.0246999498382 -0.0601955383454 0.0433446450853 0.0246999498382 -0.0621405577447 0.0450214813129" size="0.003" mass="0" rgba=".25 .45 .68 1" contype="128" conaffinity="256" group="4" />
+        <geom name="pitch_rail_R_1" type="capsule" fromto="0.0246999498382 -0.0621405577447 0.0450214813129 0.0246999498382 -0.0641752367205 0.0465883130406" size="0.003" mass="0" rgba=".25 .45 .68 1" contype="128" conaffinity="256" group="4" />
+        <geom name="pitch_rail_R_2" type="capsule" fromto="0.0246999498382 -0.0641752367205 0.0465883130406 0.0246999498382 -0.0662933616517 0.0480403553864" size="0.003" mass="0" rgba=".25 .45 .68 1" contype="128" conaffinity="256" group="4" />
+        <geom name="pitch_rail_R_3" type="capsule" fromto="0.0246999498382 -0.0662933616517 0.0480403553864 0.0246999498382 -0.0684884640847 0.0493731740186" size="0.003" mass="0" rgba=".25 .45 .68 1" contype="128" conaffinity="256" group="4" />
+        <geom name="pitch_rail_R_4" type="capsule" fromto="0.0246999498382 -0.0684884640847 0.0493731740186 0.0246999498382 -0.0707538404877 0.0505826986981" size="0.003" mass="0" rgba=".25 .45 .68 1" contype="128" conaffinity="256" group="4" />
+        <geom name="pitch_rail_R_5" type="capsule" fromto="0.0246999498382 -0.0707538404877 0.0505826986981 0.0246999498382 -0.0730825727223 0.0516652357077" size="0.003" mass="0" rgba=".25 .45 .68 1" contype="128" conaffinity="256" group="4" />
+        <geom name="pitch_rail_R_6" type="capsule" fromto="0.0246999498382 -0.0730825727223 0.0516652357077 0.0246999498382 -0.0754675491702 0.0526174791329" size="0.003" mass="0" rgba=".25 .45 .68 1" contype="128" conaffinity="256" group="4" />
+        <geom name="pitch_rail_R_7" type="capsule" fromto="0.0246999498382 -0.0754675491702 0.0526174791329 0.0246999498382 -0.0779014864512 0.0534365209573" size="0.003" mass="0" rgba=".25 .45 .68 1" contype="128" conaffinity="256" group="4" />
+        <geom name="pitch_rail_R_8" type="capsule" fromto="0.0246999498382 -0.0779014864512 0.0534365209573 0.0246999498382 -0.0803769516657 0.054119859943" size="0.003" mass="0" rgba=".25 .45 .68 1" contype="128" conaffinity="256" group="4" />
+        <geom name="pitch_rail_R_9" type="capsule" fromto="0.0246999498382 -0.0803769516657 0.054119859943 0.0246999498382 -0.0828863850938 0.0546654092697" size="0.003" mass="0" rgba=".25 .45 .68 1" contype="128" conaffinity="256" group="4" />
+        <geom name="pitch_rail_R_10" type="capsule" fromto="0.0246999498382 -0.0828863850938 0.0546654092697 0.0246999498382 -0.0854221232813 0.055071502907" size="0.003" mass="0" rgba=".25 .45 .68 1" contype="128" conaffinity="256" group="4" />
+        <geom name="pitch_rail_R_11" type="capsule" fromto="0.0246999498382 -0.0854221232813 0.055071502907 0.0246999498382 -0.0879764224431 0.0553369007026" size="0.003" mass="0" rgba=".25 .45 .68 1" contype="128" conaffinity="256" group="4" />
+        <body name="blink_motor_rotor" pos="0.000218576304615 -0.0199126997106 0.0714550546734">
+          <inertial pos="0 0 0" mass="0.0014" diaginertia="3.5e-08 3.5e-08 3.5e-08" />
+          <joint name="ID3_motor" type="hinge" axis="1 0 0" damping=".0001" />
+          <geom name="blink_input_horn_0" type="capsule" fromto="0.0103997850996 0 0 0.0103997850996 -0.00265925560771 0.00777370810497" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+          <body name="blink_central_rod" pos="0.0103997850996 -0.00265925560771 0.00777370810497">
+            <inertial pos="0 0 0" mass="0.0007" diaginertia="3.43e-08 3.43e-08 3.43e-08" />
+            <joint name="blink_central_pivot" type="hinge" axis="1 0 0" damping=".0001" />
+            <geom name="blink_central_rod_0" type="capsule" fromto="0 0 0 0 -0.0146041855933 -0.0297910555294" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+            <site name="blink_central_connect_a" pos="0 -0.0146041855933 -0.0297910555294" size=".001" rgba=".1 .45 .8 .75" />
+          </body>
+        </body>
+        <geom name="ID3_case" type="box" pos="-0.0142814236954 -0.0274126997106 0.0714550546734" xyaxes="0 -1 6.12323399574e-17 0 -6.12323399574e-17 -1" size=".017 .010 .0145" mass="0" rgba=".70 .45 .24 1" contype="129" conaffinity="312" group="4" />
+        <body name="blink_c3" pos="0 -0.0345168853039 0.041663999144">
+          <inertial pos="0 0 0" mass="0.005" diaginertia="4.5e-08 4.5e-08 4.5e-08" />
+          <joint name="c3_blink" type="hinge" axis="1 0 0" damping=".0001" />
+          <geom name="c3_shaft_0" type="capsule" fromto="-0.056 0 0 0.056 0 0" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+          <geom name="blink_c3_horn_0" type="capsule" fromto="0.0106183614042 0 0 0.0106183614042 -0.00265925560771 0.00777370810497" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+          <site name="blink_central_connect_b" pos="0.0106183614042 -0.00265925560771 0.00777370810497" size=".001" rgba=".1 .45 .8 .75" />
+          <geom name="c3_crank_L_0" type="capsule" fromto="-0.0539 0 0 -0.0539 0.00416069117928 -0.0177330718634" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+          <body name="blink_rod_L" pos="-0.0539 0.00416069117928 -0.0177330718634">
+            <inertial pos="0 0 0" mass="0.002" diaginertia="6.48e-07 6.48e-07 6.48e-07" />
+            <joint name="blink_rod_pivot_L" type="hinge" axis="1 0 0" damping=".0001" />
+            <geom name="blink_rod_L_0" type="capsule" fromto="0 0 0 0.0141870839834 -0.0135202206442 0.00358385643008" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+            <geom name="blink_rod_L_1" type="capsule" fromto="0.0141870839834 -0.0135202206442 0.00358385643008 0.0346476096643 -0.0390963375054 -0.00874857419127" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+            <geom name="blink_rod_L_2" type="capsule" fromto="0.0346476096643 -0.0390963375054 -0.00874857419127 0.0346476096643 -0.063024149067 -0.0184923993828" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+            <site name="blink_side_connect_L_a" pos="0.0346476096643 -0.063024149067 -0.0184923993828" size=".001" rgba=".1 .45 .8 .75" />
+          </body>
+          <geom name="c3_crank_R_0" type="capsule" fromto="0.05415 0 0 0.05415 0.00416069117928 -0.0177330718634" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+          <body name="blink_rod_R" pos="0.05415 0.00416069117928 -0.0177330718634">
+            <inertial pos="0 0 0" mass="0.002" diaginertia="6.48e-07 6.48e-07 6.48e-07" />
+            <joint name="blink_rod_pivot_R" type="hinge" axis="1 0 0" damping=".0001" />
+            <geom name="blink_rod_R_0" type="capsule" fromto="0 0 0 -0.0257996077925 -0.0135202206442 0.00358385643008" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+            <geom name="blink_rod_R_1" type="capsule" fromto="-0.0257996077925 -0.0135202206442 0.00358385643008 -0.0342046782998 -0.0390963375054 -0.00874857419127" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+            <geom name="blink_rod_R_2" type="capsule" fromto="-0.0342046782998 -0.0390963375054 -0.00874857419127 -0.0342046782998 -0.063024149067 -0.0184923993828" size="0.002" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+            <site name="blink_side_connect_R_a" pos="-0.0342046782998 -0.063024149067 -0.0184923993828" size=".001" rgba=".1 .45 .8 .75" />
+          </body>
+        </body>
+        <body name="lid_L" pos="-0.0192523903357 -0.0915 0.009">
+          <inertial pos="0 0 0" mass="0.0024" diaginertia="2.904e-07 2.904e-07 2.904e-07" />
+          <joint name="lid_blink_L" type="hinge" axis="1 0 0" damping=".0001" limited="true" range="-2 89" />
+          <geom name="stage3_LidL" type="mesh" mesh="stage3_LidL" pos="0.0192523903357 0.099 -0.119" mass="0" contype="128" conaffinity="256" rgba=".60 .50 .42 1" group="5" />
+          <geom name="lid_crank_L_0" type="capsule" fromto="0 0 0 0 -0.00188034319159 -0.00356147210215" size="0.0017" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+          <site name="blink_side_connect_L_b" pos="0 -0.00188034319159 -0.00356147210215" size=".001" rgba=".1 .45 .8 .75" />
+        </body>
+        <body name="lid_R" pos="0.0199453217002 -0.0915 0.009">
+          <inertial pos="0 0 0" mass="0.0024" diaginertia="2.904e-07 2.904e-07 2.904e-07" />
+          <joint name="lid_blink_R" type="hinge" axis="1 0 0" damping=".0001" limited="true" range="-2 89" />
+          <geom name="stage3_LidR" type="mesh" mesh="stage3_LidR" pos="-0.0199453217002 0.099 -0.119" mass="0" contype="128" conaffinity="256" rgba=".60 .50 .42 1" group="5" />
+          <geom name="lid_crank_R_0" type="capsule" fromto="0 0 0 0 -0.00188034319159 -0.00356147210215" size="0.0017" mass="0" rgba=".10 .52 .45 1" contype="129" conaffinity="312" group="4" />
+          <site name="blink_side_connect_R_b" pos="0 -0.00188034319159 -0.00356147210215" size=".001" rgba=".1 .45 .8 .75" />
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <visual>
+    <global offwidth="960" offheight="640" />
+    <headlight ambient=".35 .35 .36" diffuse=".72 .72 .70" specular=".14 .14 .14" />
+    <quality shadowsize="2048" offsamples="4" />
+  </visual>
+</mujoco>

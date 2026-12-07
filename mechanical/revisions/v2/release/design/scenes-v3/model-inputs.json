@@ -1,0 +1,74 @@
+{
+  "inputs_sha256": {
+    "../../../history/instruction-motion-first.md": "c6fdc9e8bfaf2c92c102ff0f450226a60a1fe298a8b1a5011168e26de4420dde",
+    "archive:r5-v2-motion/model/scenes-v2/assembly.xml": "e6e7252a84edf45852a16c0e3912002aa71350fc3f585f2d14bc544ef717b360",
+    "../eyes/v4/params.toml": "0b331394f3cf969406158c368e1ef85155fa3ab14c8d9d5a2ea45d8ccc55be11",
+    "../eyes/v4/firmware-table.md": "3266db8d1e2a8470c1368dc49ebe690e7023e6603e1acd08794a044590e75838",
+    "../jaw/v4/params.toml": "eb3a05688cf0af6854af44f8c98c59cab18685ea78977d38c3a1f6d1f7a95996",
+    "../jaw/v4/firmware-table.md": "a080c4879b1f7a8d56636b2b7dd24ffc61d19165b5c76af4dc7ebb4dde135ec9",
+    "archive:r5-v2-motion/integration/shell-relief/CraniumBodyB-relieved.stl": "39150fda7b58f5925540c3205d11074b36ddfdecd29474bb6b8b5c2e34e5b531",
+    "../../parts/TopDeck.stl": "10f87f6371daa53b63d9f5078d8c025b622f5bc91c1185ce5cfada54154a5126",
+    "meshes/relieved-shell.obj": "85822accaa08b66d1dc4fd7eb302d7d0d31b6d85685c7e426b60ee6a4b4e3110",
+    "../spec/axes.toml": "4229f5aa51aa3b96f1a6eff219b5fd8231da8f1f2fc8a8216e562d638cd7610f",
+    "../spec/motors.toml": "3a38face80d21ba1d91a07d9a853603a2cbd4d4fe810ca0938c7c5913dacd304",
+    "../../../../../../spec/criteria.toml": "53a8ec48ba445ea3903f6f038b2ffaee073e842ea806fe43ceb2c00b746bf8ae"
+  },
+  "assembly_sha256": "6b8f4fddf40fde4144daa5415cdaf8ae097034897799a3167292df476720410d",
+  "load_model_sha256": "6fbc301ea7c64393be1daf870ed60b45b766fdbcd01e17689ce6d0329d5dd271",
+  "motor_joint_order": [
+    "ID1_motor",
+    "ID2_motor",
+    "ID3_motor",
+    "ID4_neck_yaw",
+    "ID5_neck_pitch",
+    "ID6_input"
+  ],
+  "load_joints": [
+    "ID4_neck_yaw",
+    "ID5_neck_pitch",
+    "ID2_motor",
+    "ID6_input",
+    "ID6_output",
+    "eye_pitch",
+    "ID1_motor",
+    "eye_yaw_L",
+    "eye_yaw_R",
+    "ID3_motor",
+    "c3_blink",
+    "lid_blink_L",
+    "lid_blink_R"
+  ],
+  "followers_for_pose_only": [
+    "yaw_tie",
+    "yaw_slot_pin",
+    "blink_central_rod",
+    "blink_rod_L",
+    "blink_rod_R",
+    "ID6_rigid_rod"
+  ],
+  "motor_to_output_table_error_deg": {
+    "eye_pitch": 2.362554596402333e-13,
+    "lid_blink_L": 3.444711182964966e-11,
+    "lid_blink_R": 3.444711182964966e-11
+  },
+  "lid_command_deg": [
+    5,
+    85,
+    87
+  ],
+  "lid_motor_correspondence_deg": [
+    0.8251371988418725,
+    17.24218307287137,
+    17.5843762831403
+  ],
+  "jaw_tooth_stop_deg": -0.803192138672,
+  "jaw_opening_ticks": 157,
+  "jaw_opening_deg": 12.995635986328,
+  "timestep_s": 0.001,
+  "left_link_shell_pair": [
+    "Cranium",
+    "blink_rod_L_*"
+  ],
+  "load_reflection": "J.T @ qfrc_inverse, signs preserved, plus output friction through the same Jacobian",
+  "portable_assembly_sha256": "414ddc83cfe42936a336c06f600021b3739d58fac40fad41e8bf70c6a63639c8"
+}

@@ -1,0 +1,258 @@
+{
+  "revision": "22",
+  "radius_mm": 16.96,
+  "phase_from_v6_deg": -156.37,
+  "radial_xyz_mm": [
+    -0.6477137274067367,
+    16.180466439092417,
+    -5.041286813972484
+  ],
+  "ratio_input_to_output": 1.0,
+  "crank_width_mm": 2.0,
+  "interfaces": {
+    "mandible_mate_plane_centers_mm": {
+      "L": [
+        -61.7250551373863,
+        -17.425,
+        61.675
+      ],
+      "R": [
+        50.85842344955375,
+        -15.425,
+        52.675
+      ]
+    },
+    "bearing_centers_mm": {
+      "L": [
+        -43.89107276303533,
+        -8.828124316280197,
+        82.48126513861543
+      ],
+      "R": [
+        37.656545381922356,
+        -7.289506978645966,
+        76.94221002311971
+      ]
+    },
+    "stock_horn_mount_centers_mm": [
+      [
+        24.881246302734485,
+        34.41816748953795,
+        169.79458815041005
+      ],
+      [
+        24.587636190597863,
+        28.415401046192542,
+        163.80454740524831
+      ]
+    ],
+    "pushrod_pin_centers_mm": [
+      [
+        30.52492317815813,
+        8.768622913723238,
+        72.34133737735178
+      ],
+      [
+        27.08965066614658,
+        44.6514557063718,
+        164.56314181395476
+      ]
+    ],
+    "shaft_axes_mm": {
+      "TMJ": [
+        33.915828953254575,
+        -7.3600857556016654,
+        77.1962951201608
+      ],
+      "ID6": [
+        30.48055644124302,
+        28.522747037046898,
+        169.41809955676376
+      ]
+    },
+    "parallel_axis_xyz": [
+      0.9975243809780757,
+      0.018821007188186314,
+      -0.06775602587762349
+    ],
+    "pin_bore_mm": 4.15,
+    "mr104_mm": [
+      4.0,
+      10.0,
+      4.0
+    ],
+    "mr104_pocket_mm": 10.15,
+    "mr104_quantity_used": 1,
+    "tmj_right_shaft_t_span_mm": [
+      32.85,
+      42.85
+    ],
+    "right_pin_flat_plane_from_axis_mm": 1.35,
+    "pin_rigid_key_in_crank_and_arm": true
+  },
+  "parts": {
+    "ID6Horn": {
+      "stl": "../../../parts/ID6Horn.stl",
+      "step": "../../../parts/ID6Horn.step",
+      "stl_sha256": "9c7eddf5b6966efab38f99b4b97901969571e469c7a2087428e7d9b9854f4f21",
+      "step_sha256": "f5b5613942618c8dbd9a8cbac9cce503a66f7ce918fff494e18c5a44d51adebb",
+      "freecad_solid_valid": true,
+      "volume_mm3": 212.64132206567382,
+      "assembly_bounds_xyz_mm": [
+        [
+          24.394276673330182,
+          25.665974784163577,
+          160.76274285369206
+        ],
+        [
+          29.46369509134289,
+          37.24963821325121,
+          172.53826618810476
+        ]
+      ]
+    },
+    "ID6UpperCrank": {
+      "stl": "../../../parts/ID6UpperCrank.stl",
+      "stl_sha256": "34bef3f19cdd8597b3e05e93ffcf616a6dbdc5d84b819f2ae34a40ecdb321e86",
+      "step": "../../../parts/ID6UpperCrank.step",
+      "step_sha256": "73c76f3e8fe5a2eabab1ef9eaf47d6ae17830375af5c14887628d33ead58cb67",
+      "volume_mm3": 372.60494914270726,
+      "assembly_bounds_xyz_mm": [
+        [
+          28.447324536576787,
+          23.20316909025906,
+          160.21175779976394
+        ],
+        [
+          31.950433630094583,
+          48.82221963430787,
+          174.7804470396953
+        ]
+      ]
+    },
+    "TMJLowerCrank": {
+      "stl": "../../../parts/TMJLowerCrank.stl",
+      "stl_sha256": "64354f84fca262e9fd01a6129a3a14ea5d0c6e614e37a6e32f003884907639a7",
+      "step": "../../../parts/TMJLowerCrank.step",
+      "step_sha256": "77a57ef32400f4ed7567bab61359bc48d6d0cfc0001438d27a25eb0a853f6451",
+      "volume_mm3": 292.23787835955176,
+      "assembly_bounds_xyz_mm": [
+        [
+          31.88254505233379,
+          -12.329536158665071,
+          67.99009718461684
+        ],
+        [
+          35.36110543739687,
+          12.93948947367807,
+          82.20944721647663
+        ]
+      ]
+    },
+    "MandibleArmL": {
+      "stl": "../../../parts/MandibleArmL.stl",
+      "step": "../../../parts/MandibleArmL.step",
+      "stl_sha256": "a0280e90dd29089cf6679993694168ffc12863e7fcf05ac5a1a5fc40121cdc73",
+      "step_sha256": "27451ab51f8132dbccdcfa608510fc724fde9a3c24fc442e3c53e58ff5187d0f",
+      "freecad_solid_valid": true,
+      "volume_mm3": 1523.2650967577433,
+      "assembly_bounds_xyz_mm": [
+        [
+          -63.0050551373863,
+          -22.674697013840095,
+          56.425
+        ],
+        [
+          -46.432934102360655,
+          -4.0348833119219085,
+          87.8106959107451
+        ]
+      ]
+    },
+    "JawPinSeatL": {
+      "stl": "../../../parts/JawPinSeatL.stl",
+      "step": "../../../parts/JawPinSeatL.step",
+      "stl_sha256": "bba33062ec87ea748a8d939584c1fdb734f4545af9ddee7400654063f567cda0",
+      "step_sha256": "1e062548f1d57325d1aa3b53d00eafd224d3551b737c9b32cf19fe09bdf8396c",
+      "freecad_solid_valid": true,
+      "volume_mm3": 661.6875202106144,
+      "assembly_bounds_xyz_mm": [
+        [
+          -46.91212260157252,
+          -14.48741059280457,
+          70.57980008815392
+        ],
+        [
+          -40.870041686446015,
+          -3.168501060207043,
+          94.3828937361014
+        ]
+      ]
+    },
+    "MandibleArmR": {
+      "stl": "../../../parts/MandibleArmR.stl",
+      "step": "../../../parts/MandibleArmR.step",
+      "stl_sha256": "0a1c36a2dfe22038db0f9c7e760b09bd71881b8177f6f00509c49c001633848c",
+      "step_sha256": "29790dd1cf7b67205f5c46def88ccbd26a4af072388df40be974c246751114fb",
+      "freecad_solid_valid": true,
+      "volume_mm3": 1552.2972247295136,
+      "assembly_bounds_xyz_mm": [
+        [
+          39.89725471825935,
+          -20.67491499791841,
+          47.42602765569841
+        ],
+        [
+          52.13842344955375,
+          -2.3013230797007918,
+          81.51681187958582
+        ]
+      ]
+    },
+    "JawPinSeatR": {
+      "stl": "../../../parts/JawPinSeatR.stl",
+      "step": "../../../parts/JawPinSeatR.step",
+      "stl_sha256": "e105d84051b929142a8a1df3b3419966cdc453defc35ea73396905b322100bc5",
+      "step_sha256": "907b3d00ed8c98871a09cf83418925272e6a3971cb1397573fe0ed11406de089",
+      "freecad_solid_valid": true,
+      "volume_mm3": 839.1614855110854,
+      "assembly_bounds_xyz_mm": [
+        [
+          34.62872770517289,
+          -18.897353016468976,
+          64.5102134768753
+        ],
+        [
+          41.417593394569586,
+          2.7385823345541733,
+          84.16682039972058
+        ]
+      ]
+    },
+    "JawBentPushrod": {
+      "stl": "../../../parts/JawBentPushrod.stl",
+      "stl_sha256": "9b20296a5ca6fcd0c1f22851ae88d789d59c8e7c82aa2c96238dc79f35cf9a10",
+      "step": "../../../parts/JawBentPushrod.step",
+      "step_sha256": "669ca7e44a9bd61d0c41de336b8461f0c17c3394aced9b800813fe99fbe30285",
+      "volume_mm3": 2041.018799479517,
+      "assembly_bounds_xyz_mm": [
+        [
+          24.664990361955414,
+          4.649858478360643,
+          67.56909469353099
+        ],
+        [
+          37.90281691483048,
+          48.77040658958351,
+          168.7282479713468
+        ]
+      ]
+    }
+  },
+  "upper_crank_width_mm": 5.4,
+  "lower_crank_flare_width_mm": 3.5,
+  "lower_crank_positive_half_width_mm": 2.3,
+  "source_params_v4_sha256": "eb3a05688cf0af6854af44f8c98c59cab18685ea78977d38c3a1f6d1f7a95996",
+  "source_v6a_manifest_sha256": "7b6a3ff1d4e94378b83a0df8d80136f904bba1f27e074d4f3168b9ea70af0960",
+  "source_v6a_stl_sha256": "3047a4e74b7336a4f48a11659e20c6f0654908ea18792681575c4a315c3b88a1"
+}

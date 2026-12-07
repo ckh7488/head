@@ -1,0 +1,36 @@
+{
+  "L": {
+    "centre_yz_mm": [
+      -17.5,
+      61.75
+    ],
+    "face_x_mm": -61.7250551373863,
+    "witness_outer_wall_min_mm": 7.31953382878694,
+    "boss_outer_stop_x_mm": -69.34918468103119,
+    "boss_diameter_mm": 10.8,
+    "blind_pilot_diameter_mm": 4.15,
+    "pilot_depth_mm": 3.95,
+    "insertion_axis": [
+      -1.0,
+      0.0,
+      0.0
+    ]
+  },
+  "R": {
+    "centre_yz_mm": [
+      -15.5,
+      52.75
+    ],
+    "face_x_mm": 50.85842344955375,
+    "witness_outer_wall_min_mm": 7.305195470531532,
+    "boss_outer_stop_x_mm": 58.40525157935641,
+    "boss_diameter_mm": 10.8,
+    "blind_pilot_diameter_mm": 4.15,
+    "pilot_depth_mm": 3.95,
+    "insertion_axis": [
+      1.0,
+      0.0,
+      0.0
+    ]
+  }
+}

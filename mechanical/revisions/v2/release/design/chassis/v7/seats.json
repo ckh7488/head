@@ -1,0 +1,470 @@
+{
+  "seats": {
+    "shell_boss_3": {
+      "owner": "FrameA",
+      "original_material_mm3": 372.96023999184644,
+      "part_mm3": {
+        "FrameA": 372.9602151497244,
+        "FrameB": 0.0
+      },
+      "missing_from_owner_mm3": 2.484212205899894e-05,
+      "ok": true,
+      "source_sha256": "1a6c98d8349ae9718f9d9c32b39b9849fda8a12235e935ff476a23949f26751c",
+      "actual_face_xyz_mm": [
+        0.0,
+        104.0,
+        145.0
+      ]
+    },
+    "id6_back_m2_1": {
+      "owner": "FrameA",
+      "original_material_mm3": 149.74916414545729,
+      "part_mm3": {
+        "FrameA": 149.7491126043625,
+        "FrameB": 0.0
+      },
+      "missing_from_owner_mm3": 5.154109479121871e-05,
+      "ok": true,
+      "source_sha256": "0e1c649bd7bfed1d057b8a0ca4a5818430f8b1cdab2a16d62ad26fca08439874",
+      "actual_face_xyz_mm": [
+        -4.792277830283872,
+        35.86345134616911,
+        164.29157805584012
+      ]
+    },
+    "id6_back_m2_2": {
+      "owner": "FrameA",
+      "original_material_mm3": 149.74915150849455,
+      "part_mm3": {
+        "FrameA": 149.74903683411108,
+        "FrameB": 0.0
+      },
+      "missing_from_owner_mm3": 0.00011467438346812742,
+      "ok": true,
+      "source_sha256": "273cb98f2dfbf1224df78d7c5109bd124de91068c83a355d35aef1e1af2583d8",
+      "actual_face_xyz_mm": [
+        -4.491141715272896,
+        19.866288700766237,
+        164.28136351898857
+      ]
+    },
+    "id6_back_m2_4": {
+      "owner": "FrameA",
+      "original_material_mm3": 149.74917835211107,
+      "part_mm3": {
+        "FrameA": 149.7490389355422,
+        "FrameB": 0.0
+      },
+      "missing_from_owner_mm3": 0.0001394165688850535,
+      "ok": true,
+      "source_sha256": "e67d8f674878ff777b2dbe241fa130216c0ffd9c68c0c32749dd26a2681fbc35",
+      "actual_face_xyz_mm": [
+        -2.4584609389441923,
+        19.885440957362896,
+        194.21241498820046
+      ]
+    },
+    "id6_back_m2_3": {
+      "owner": "FrameA",
+      "original_material_mm3": 149.74914173768144,
+      "part_mm3": {
+        "FrameA": 149.74911627607239,
+        "FrameB": 0.0
+      },
+      "missing_from_owner_mm3": 2.5461609055810186e-05,
+      "ok": true,
+      "source_sha256": "7ebc5901c2c735c69f5c0b4cb3e1f52d27726d8209e7e2d132d200ea21349963",
+      "actual_face_xyz_mm": [
+        -2.7595970539551686,
+        35.88260360276577,
+        194.222629525052
+      ]
+    },
+    "eyes_id2_mount_1": {
+      "owner": "FrameA",
+      "original_material_mm3": 291.02199937455435,
+      "part_mm3": {
+        "FrameA": 291.02184865153384,
+        "FrameB": 0.0
+      },
+      "missing_from_owner_mm3": 0.000150723020510668,
+      "ok": true,
+      "source_sha256": "18e46eff461c7234aa290d6bbe1ea10450da9a82c3b82b0f1cda7972a5b133a3",
+      "actual_face_xyz_mm": [
+        20.474807551130652,
+        -8.397544216364619,
+        155.18737890571356
+      ]
+    },
+    "eyes_id2_mount_2": {
+      "owner": "FrameA",
+      "original_material_mm3": 291.0219853339499,
+      "part_mm3": {
+        "FrameA": 291.0213589955586,
+        "FrameB": 0.0
+      },
+      "missing_from_owner_mm3": 0.0006263383912710196,
+      "ok": true,
+      "source_sha256": "4eaf178ee05a7e5a7a3728db65323c3a0765e1838ce39bfbe17d44ca8e9a01b3",
+      "actual_face_xyz_mm": [
+        20.474807551130652,
+        -22.64754421636462,
+        147.18737890571356
+      ]
+    },
+    "eyes_mr104seat_r_mount": {
+      "owner": "FrameA",
+      "original_material_mm3": 252.3925371130404,
+      "part_mm3": {
+        "FrameA": 252.39133371479534,
+        "FrameB": 0.0
+      },
+      "missing_from_owner_mm3": 0.0012033982450532221,
+      "ok": true,
+      "source_sha256": "4aa52c94163cb61178fc58ad72f258394258710778f67fbc40f2ab5d6a029911",
+      "actual_face_xyz_mm": [
+        17.0,
+        -31.516885303892195,
+        144.36399914398788
+      ]
+    },
+    "eyes_id3_mount_2": {
+      "owner": "FrameA",
+      "original_material_mm3": 291.0220825991996,
+      "part_mm3": {
+        "FrameA": 291.02201879056497,
+        "FrameB": 0.0
+      },
+      "missing_from_owner_mm3": 6.380863464983122e-05,
+      "ok": true,
+      "source_sha256": "4397da8775b72ccec331eab301d2bc527105882cf2ddc1e2ab63417141127898",
+      "actual_face_xyz_mm": [
+        -8.781423695385456,
+        -49.912699710577726,
+        164.45505467336625
+      ]
+    },
+    "eyes_mr104seat_l_mount": {
+      "owner": "FrameA",
+      "original_material_mm3": 252.39249638259284,
+      "part_mm3": {
+        "FrameA": 252.39182819379354,
+        "FrameB": 0.0
+      },
+      "missing_from_owner_mm3": 0.0006681887992954216,
+      "ok": true,
+      "source_sha256": "df040196d992adc543ee56e18ec99ccddffb692f869af837465094643cb62fcc",
+      "actual_face_xyz_mm": [
+        -31.6,
+        -31.516885303892195,
+        144.36399914398788
+      ]
+    },
+    "eyes_pitch_guide_l_1": {
+      "owner": "FrameA",
+      "original_material_mm3": 160.0620393985092,
+      "part_mm3": {
+        "FrameA": 160.0620025020569,
+        "FrameB": 0.0
+      },
+      "missing_from_owner_mm3": 3.6896452286327985e-05,
+      "ok": true,
+      "source_sha256": "bf8d1f5aa9786e5e0cb0eb4a68446f63715e50dcf7d32ed1398a427138382d56",
+      "actual_face_xyz_mm": [
+        -29.299949838221075,
+        -70.69532510378482,
+        149.51436157845328
+      ]
+    },
+    "eyes_pitch_guide_l_2": {
+      "owner": "FrameA",
+      "original_material_mm3": 160.062130013019,
+      "part_mm3": {
+        "FrameA": 160.06208947864903,
+        "FrameB": 0.0
+      },
+      "missing_from_owner_mm3": 4.0534369958322714e-05,
+      "ok": true,
+      "source_sha256": "bf34e6a61cb2fe7562fd38120d2bc25bf9d6091fcc0a7679561ff6830946a517",
+      "actual_face_xyz_mm": [
+        -29.299949838221075,
+        -99.47719406267527,
+        160.96796569214743
+      ]
+    },
+    "camera_m3_L": {
+      "owner": "FrameA",
+      "original_material_mm3": 942.0400405852905,
+      "part_mm3": {
+        "FrameA": 942.0390317945179,
+        "FrameB": 0.0
+      },
+      "missing_from_owner_mm3": 0.0010087907726301637,
+      "ok": true,
+      "source_sha256": "0c9de348bd2108696ddab378349703b6a83087d4f53945e6637310f9d41567d9",
+      "actual_face_xyz_mm": [
+        -12.0,
+        -62.0,
+        117.0
+      ]
+    },
+    "camera_m3_R": {
+      "owner": "FrameA",
+      "original_material_mm3": 1018.0379456390554,
+      "part_mm3": {
+        "FrameA": 1018.0367665210657,
+        "FrameB": 0.0
+      },
+      "missing_from_owner_mm3": 0.0011791179896363246,
+      "ok": true,
+      "source_sha256": "585c5076fd229528c5f9b1c7270f46b72d10687fbfdbd2c41b86f1f9ed7cc4d0",
+      "actual_face_xyz_mm": [
+        12.0,
+        -62.0,
+        117.0
+      ]
+    },
+    "eyes_lid_axis_r": {
+      "owner": "FrameA",
+      "original_material_mm3": 288.3621356252995,
+      "part_mm3": {
+        "FrameA": 288.3614087796914,
+        "FrameB": 0.0
+      },
+      "missing_from_owner_mm3": 0.0007268456081419572,
+      "ok": true,
+      "source_sha256": "332ac7a31b598228b83fdf7e98d3da0b360d978f32c517390cbfd5e2caa30edd",
+      "actual_face_xyz_mm": [
+        14.295321700153872,
+        -90.8,
+        114.7
+      ]
+    },
+    "eyes_lid_axis_l": {
+      "owner": "FrameA",
+      "original_material_mm3": 288.18650440328076,
+      "part_mm3": {
+        "FrameA": 288.1863762786931,
+        "FrameB": 0.0
+      },
+      "missing_from_owner_mm3": 0.00012812458766120471,
+      "ok": true,
+      "source_sha256": "56d9d75a1e0fa529a840b729ee9982b1d5b6dc05d035cb282c91f0435fc5a187",
+      "actual_face_xyz_mm": [
+        -13.602390335742383,
+        -90.8,
+        114.7
+      ]
+    },
+    "eyes_pitch_guide_r_1": {
+      "owner": "FrameA",
+      "original_material_mm3": 160.06204938477538,
+      "part_mm3": {
+        "FrameA": 160.0620252241982,
+        "FrameB": 0.0
+      },
+      "missing_from_owner_mm3": 2.4160577169141106e-05,
+      "ok": true,
+      "source_sha256": "d6272c123efaad38fc8181356c5efe04efc424832971cd7a3358df5c2571b9da",
+      "actual_face_xyz_mm": [
+        29.299949838221075,
+        -70.69532510378482,
+        149.51436157845328
+      ]
+    },
+    "C1": {
+      "owner": "FrameA",
+      "original_material_mm3": 857.0285075910498,
+      "part_mm3": {
+        "FrameA": 857.0284112234232,
+        "FrameB": 0.0
+      },
+      "missing_from_owner_mm3": 9.636762661102694e-05,
+      "ok": true,
+      "source_sha256": "ee88cbcff823ec6c6b70f7b0dbbb8ef2c74d89692dc5c06d6b08ca2b477e92e8",
+      "actual_face_xyz_mm": [
+        -60.06,
+        -7.5,
+        110.0
+      ]
+    },
+    "jaw_pin_seat_L_2": {
+      "owner": "FrameA",
+      "original_material_mm3": 186.48002459215155,
+      "part_mm3": {
+        "FrameA": 186.47996514767652,
+        "FrameB": 0.0
+      },
+      "missing_from_owner_mm3": 5.944447502770345e-05,
+      "ok": true,
+      "source_sha256": "d173b9743fc703a10f019d0b95f59710ea5c5659c5e6feaedeeffb5831657439",
+      "actual_face_xyz_mm": [
+        -41.147744612074135,
+        -7.117782820803598,
+        90.13707225641788
+      ]
+    },
+    "jaw_pin_seat_L_1": {
+      "owner": "FrameA",
+      "original_material_mm3": 186.4800465959838,
+      "part_mm3": {
+        "FrameA": 186.4799831980511,
+        "FrameB": 0.0
+      },
+      "missing_from_owner_mm3": 6.339793270626615e-05,
+      "ok": true,
+      "source_sha256": "3c00ea8de9b4447d5886d034a594a15afcb1acf078a51beacb78306827527cc8",
+      "actual_face_xyz_mm": [
+        -42.145541199595186,
+        -10.45377127940996,
+        74.52055590436366
+      ]
+    },
+    "shell_boss_1": {
+      "owner": "FrameA",
+      "original_material_mm3": 372.9602853879343,
+      "part_mm3": {
+        "FrameA": 372.9600690745978,
+        "FrameB": 0.0
+      },
+      "missing_from_owner_mm3": 0.00021631333646610074,
+      "ok": true,
+      "source_sha256": "e045124b69b7cc510da277ea17541d23bfecfe8ab79619bc6b1357f3272e8f82",
+      "actual_face_xyz_mm": [
+        -73.7,
+        18.5,
+        145.0
+      ]
+    },
+    "shell_pin_L": {
+      "owner": "FrameA",
+      "original_material_mm3": 356.0076151943262,
+      "part_mm3": {
+        "FrameA": 356.0074556105874,
+        "FrameB": 0.0
+      },
+      "missing_from_owner_mm3": 0.00015958373882085652,
+      "ok": true,
+      "source_sha256": "0ab683347d4535a334e0c69a0ae5b9ba120eee2a965657a8f1f19e4837b3859b",
+      "actual_face_xyz_mm": [
+        -73.7,
+        28.5,
+        145.0
+      ]
+    },
+    "C2": {
+      "owner": "FrameB",
+      "original_material_mm3": 703.5858099969894,
+      "part_mm3": {
+        "FrameA": 0.0,
+        "FrameB": 703.5856459813825
+      },
+      "missing_from_owner_mm3": 0.00016401560685608274,
+      "ok": true,
+      "source_sha256": "8bc142956ac636b7fba38f3a82d7a66af8bf16cc5f5b9267c7a6a9ea69d7d583",
+      "actual_face_xyz_mm": [
+        60.06,
+        -7.5,
+        110.0
+      ]
+    },
+    "shell_boss_2": {
+      "owner": "FrameB",
+      "original_material_mm3": 372.9602651709378,
+      "part_mm3": {
+        "FrameA": 0.0,
+        "FrameB": 372.960084543861
+      },
+      "missing_from_owner_mm3": 0.0001806270768156537,
+      "ok": true,
+      "source_sha256": "bce917c054582701994b4d69402fec6a682158f3006534ab9f60fe5b9eff9597",
+      "actual_face_xyz_mm": [
+        73.7,
+        18.5,
+        145.0
+      ]
+    },
+    "shell_pin_R": {
+      "owner": "FrameB",
+      "original_material_mm3": 420.8307023288629,
+      "part_mm3": {
+        "FrameA": 0.0,
+        "FrameB": 420.83060797565616
+      },
+      "missing_from_owner_mm3": 9.43532067481101e-05,
+      "ok": true,
+      "source_sha256": "03761872b35c7beedc9c26536b3ec5e31b98eb5b8bc20c4fe5ed437a9a7d05ca",
+      "actual_face_xyz_mm": [
+        73.7,
+        28.5,
+        145.0
+      ]
+    },
+    "jaw_pin_seat_R_1": {
+      "owner": "FrameB",
+      "original_material_mm3": 186.48008656509546,
+      "part_mm3": {
+        "FrameA": 0.0,
+        "FrameB": 186.48004056106905
+      },
+      "missing_from_owner_mm3": 4.600402641585788e-05,
+      "ok": true,
+      "source_sha256": "b57a576cf1860bd64d63a7e4099c1236303af09590470c0006bc627bfe8e5843",
+      "actual_face_xyz_mm": [
+        35.26034797956564,
+        -14.948916916738504,
+        70.23545392130804
+      ]
+    },
+    "jaw_pin_seat_R_2": {
+      "owner": "FrameB",
+      "original_material_mm3": 186.48009352139618,
+      "part_mm3": {
+        "FrameA": 0.0,
+        "FrameB": 186.4800731371424
+      },
+      "missing_from_owner_mm3": 2.038425378714237e-05,
+      "ok": true,
+      "source_sha256": "cb5a69e256f136ae67a26d2b3e2a4425747ed33a294d51c0d19cfd8147500137",
+      "actual_face_xyz_mm": [
+        34.90644017912363,
+        -1.3102181977980105,
+        68.81362299653478
+      ]
+    },
+    "eyes_pitch_guide_r_2": {
+      "owner": "FrameA",
+      "original_material_mm3": 160.0621077794235,
+      "part_mm3": {
+        "FrameA": 160.06209619000225,
+        "FrameB": 0.0
+      },
+      "missing_from_owner_mm3": 1.158942126266993e-05,
+      "ok": true,
+      "source_sha256": "49ec34b4f5ff7aef7eeea81c2bfa20e19aece14965c8b30d5095340bfec02932",
+      "actual_face_xyz_mm": [
+        29.299949838221075,
+        -99.47719406267527,
+        160.96796569214743
+      ]
+    },
+    "eyes_id3_mount_1": {
+      "owner": "FrameA",
+      "original_material_mm3": 291.02208168184814,
+      "part_mm3": {
+        "FrameA": 291.0220816406567,
+        "FrameB": 0.0
+      },
+      "missing_from_owner_mm3": 4.1191412947227946e-08,
+      "ok": true,
+      "source_sha256": "b537a6fe5ee98f5a60a39aafd26e4321d4ab0a5a3191eaa2f35c9fb1aa447bda",
+      "actual_face_xyz_mm": [
+        -8.781423695385456,
+        -49.912699710577726,
+        198.45505467336625
+      ]
+    }
+  },
+  "frozen_mesh_sha256": "f93071aade147df5ccac565e97502538edd388ac2053e2f8d2e485b15f2bc74a",
+  "frame_common_mm3": 1.1532384430042403e-13
+}

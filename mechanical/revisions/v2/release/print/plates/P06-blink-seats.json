@@ -1,0 +1,126 @@
+{
+  "parts": [
+    {
+      "source": "../../parts/LidCrank_L.stl",
+      "sha256": "89073cd325fad9bfa74a84e1f68687c9f2c7a9bc3aa5ad9de0fedc03dedf3232",
+      "rotation_xyz_deg": [
+        0,
+        -90,
+        0
+      ],
+      "extents_mm": [
+        30.3627,
+        29.0874,
+        41.3212
+      ],
+      "placed_name": "LidCrank_L.stl"
+    },
+    {
+      "source": "../../parts/LidCrank_R.stl",
+      "sha256": "d1de9f730f50741751f5486e7569425d488ea8757b8a3a7941371890a1916693",
+      "rotation_xyz_deg": [
+        0,
+        -90,
+        0
+      ],
+      "extents_mm": [
+        30.3627,
+        29.0874,
+        40.6283
+      ],
+      "placed_name": "LidCrank_R.stl"
+    },
+    {
+      "source": "../../parts/LidPinSeat_L.stl",
+      "sha256": "21805321d76edfeaf9105aea11336411a0dc6b25202e237a7bbaa57cddcada03",
+      "rotation_xyz_deg": [
+        0,
+        90,
+        0
+      ],
+      "extents_mm": [
+        7.0557,
+        13.9793,
+        6.83
+      ],
+      "placed_name": "LidPinSeat_L.stl"
+    },
+    {
+      "source": "../../parts/LidPinSeat_R.stl",
+      "sha256": "b98f01a23c3c5331ca3c8c27835b4dc9d83a1e9cf2a638a2112b121e33155d52",
+      "rotation_xyz_deg": [
+        0,
+        90,
+        0
+      ],
+      "extents_mm": [
+        7.0556,
+        13.9793,
+        6.8299
+      ],
+      "placed_name": "LidPinSeat_R.stl"
+    },
+    {
+      "source": "../../parts/MR104Seat_L.stl",
+      "sha256": "5a6ca8afacb73b1038ee9504a5fe1d75c99433ddf78114d7386f11eac1bfe2a8",
+      "rotation_xyz_deg": [
+        8,
+        82,
+        0
+      ],
+      "extents_mm": [
+        16.9872,
+        23.6827,
+        8.7041
+      ],
+      "placed_name": "MR104Seat_L.stl"
+    },
+    {
+      "source": "../../parts/MR104Seat_R.stl",
+      "sha256": "442b0702e2cd07d2f7eeac31c95f567cca8618977aa8de948b8c556727dcb675",
+      "rotation_xyz_deg": [
+        8,
+        82,
+        0
+      ],
+      "extents_mm": [
+        16.9872,
+        23.6827,
+        8.7041
+      ],
+      "placed_name": "MR104Seat_R.stl"
+    }
+  ],
+  "plates": [
+    {
+      "id": 1,
+      "seconds": 3920.6572265625,
+      "warning": "",
+      "objects": [
+        "LidCrank_R.stl",
+        "LidCrank_L.stl",
+        "MR104Seat_L.stl",
+        "MR104Seat_R.stl",
+        "LidPinSeat_R.stl",
+        "LidPinSeat_L.stl"
+      ],
+      "grams": 10.301706314086914
+    }
+  ],
+  "printer": "Bambu Lab P2S 0.4 nozzle",
+  "material": [
+    "Bambu PETG HF @BBL P2S 0.4 nozzle"
+  ],
+  "layer_mm": 0.20000000298023224,
+  "profile": {
+    "wall_loops": "5",
+    "sparse_infill_density": "25%",
+    "support_type": "tree(auto)",
+    "enable_support": "1",
+    "support_on_build_plate_only": "0"
+  },
+  "project": "P06-blink-seats.3mf",
+  "project_sha256": "290857bca02b98db74975a1f4532adc6cbe692c173f333c1eecdb084e97bffa4",
+  "limit_seconds": 54000,
+  "support_review": null
+}

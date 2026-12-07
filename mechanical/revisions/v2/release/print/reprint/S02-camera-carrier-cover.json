@@ -1,0 +1,67 @@
+{
+  "parts": [
+    {
+      "source": "../../parts/CameraCarrier.stl",
+      "sha256": "2305f04bd5266b33845dc76214dd32155c480a7515d32b8f8b70c5b841452dd7",
+      "rotation_xyz_deg": [
+        0,
+        0,
+        0
+      ],
+      "extents_mm": [
+        36.2995,
+        29.0,
+        40.9
+      ],
+      "placed_name": "CameraCarrier.stl"
+    },
+    {
+      "source": "../../parts/CameraCableCover.stl",
+      "sha256": "96bc1e33d1d950dbd0f438bcf377c2f303c16f6349059388c2fcc0d56b196eed",
+      "rotation_xyz_deg": [
+        0,
+        0,
+        0
+      ],
+      "extents_mm": [
+        21.35,
+        28.65,
+        5.0
+      ],
+      "placed_name": "CameraCableCover.stl"
+    }
+  ],
+  "plates": [
+    {
+      "id": 1,
+      "seconds": 3536.78076171875,
+      "warning": "",
+      "objects": [
+        "CameraCarrier.stl",
+        "CameraCableCover.stl"
+      ],
+      "grams": 10.349964141845703
+    }
+  ],
+  "printer": "Bambu Lab P2S 0.4 nozzle",
+  "material": [
+    "Bambu PETG HF @BBL P2S 0.4 nozzle"
+  ],
+  "layer_mm": 0.20000000298023224,
+  "profile": {
+    "wall_loops": "5",
+    "sparse_infill_density": "25%",
+    "support_type": "tree(auto)",
+    "enable_support": "1",
+    "support_on_build_plate_only": "0"
+  },
+  "project": "S02-camera-carrier-cover.3mf",
+  "project_sha256": "b89d515656f109358e18c8af86ebc8a3115f2946d79181187da2ea5f507a04cc",
+  "limit_seconds": 54000,
+  "support_review": null,
+  "stage7_names": [
+    "NoseCameraCarrier",
+    "CameraCableCover"
+  ],
+  "verified_receipt": "archive:r5-v2-motion/base/print/full/S02-camera-carrier-cover.json"
+}

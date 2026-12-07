@@ -1,0 +1,101 @@
+{
+  "parts": [
+    {
+      "source": "../../parts/YawRotor.stl",
+      "sha256": "ee5ca4eeedfd25335709fe5d02e0981a869bbec88019465cfda69ea0569b4471",
+      "rotation_xyz_deg": [
+        0,
+        0,
+        0
+      ],
+      "extents_mm": [
+        89.5962,
+        93.2319,
+        17.2759
+      ],
+      "placed_name": "YawRotor.stl"
+    },
+    {
+      "source": "../../parts/Yoke07.stl",
+      "sha256": "8b63dac000048afb02a79594681986f41627a511f3b8396b3acd911fc20b7f9a",
+      "rotation_xyz_deg": [
+        0,
+        0,
+        0
+      ],
+      "extents_mm": [
+        119.0,
+        73.8814,
+        54.1552
+      ],
+      "placed_name": "Yoke07.stl"
+    },
+    {
+      "source": "../../parts/ID5PlugGuide.stl",
+      "sha256": "29c3adc69b195dd3c57af8e8121e0493b6ada5c57740f4c16fbfec8ba5dedcdb",
+      "rotation_xyz_deg": [
+        0,
+        0,
+        0
+      ],
+      "extents_mm": [
+        12.0495,
+        28.7254,
+        19.1538
+      ],
+      "placed_name": "ID5PlugGuide.stl"
+    },
+    {
+      "source": "../../parts/PitchCoupling.stl",
+      "sha256": "32a0d8ac79593f0f394c083e7ed94254f9be5844e0136f15db679a48007f77d2",
+      "rotation_xyz_deg": [
+        0,
+        0,
+        0
+      ],
+      "extents_mm": [
+        12.45,
+        23.1948,
+        23.1974
+      ],
+      "placed_name": "PitchCoupling.stl"
+    }
+  ],
+  "plates": [
+    {
+      "id": 1,
+      "seconds": 20086.6484375,
+      "warning": "",
+      "objects": [
+        "Yoke07.stl",
+        "YawRotor.stl",
+        "ID5PlugGuide.stl",
+        "PitchCoupling.stl"
+      ],
+      "grams": 101.52218627929688
+    }
+  ],
+  "printer": "Bambu Lab P2S 0.4 nozzle",
+  "material": [
+    "Bambu PETG HF @BBL P2S 0.4 nozzle"
+  ],
+  "layer_mm": 0.20000000298023224,
+  "profile": {
+    "wall_loops": "5",
+    "sparse_infill_density": "25%",
+    "support_type": "tree(auto)",
+    "enable_support": "1",
+    "support_on_build_plate_only": "0"
+  },
+  "project": "F06-neck-yaw-pitch.3mf",
+  "project_sha256": "dfdfb3aaace7e35f3d4ad7a0bfff2ae8872d7dc58669ad54753fd26aa5df9ccc",
+  "limit_seconds": 54000,
+  "support_review": null,
+  "stage7_names": [
+    "YawRotor",
+    "Yoke07",
+    "ID5PlugGuide",
+    "PitchCoupling"
+  ],
+  "verified_receipt": "archive:r5-v2-motion/base/print/fixed/F06-neck-yaw-pitch.json"
+}

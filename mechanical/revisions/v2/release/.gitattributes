@@ -1,0 +1,8 @@
+# Preserve the byte hashes published in manifest.json on every checkout.
+* -text whitespace=cr-at-eol
+*.stl -diff
+*.step -diff
+*.obj -diff
+viewer.html -diff
+# A unified diff carries a literal space on blank context lines.
+firmware/v2.patch whitespace=-blank-at-eol,cr-at-eol
