@@ -1,8 +1,0 @@
-{
-  "name": "r5-review",
-  "private": true,
-  "type": "module",
-  "dependencies": {
-    "three": "0.175.0"
-  }
-}

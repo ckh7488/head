@@ -1,0 +1,411 @@
+{
+  "elapsed_s": 173.7,
+  "designed_coaxial_bearing_mm": {
+    "visor_vs_frame_radial": 0.2,
+    "visor_vs_cradle_axial": 0.5
+  },
+  "summary": {
+    "total": 33,
+    "pass_ge_1mm": 27,
+    "tight_0p5_to_1mm": 6,
+    "fail_lt_0p5mm": 0
+  },
+  "ranked_clearances": [
+    {
+      "cat": "A_Eye3Axis",
+      "pair": "EyeAll+HW_vs_NewFrontSkull",
+      "min_mm": 0.683,
+      "pose": "EP=-20°, EY=-25°",
+      "point_mm": [
+        46.6,
+        -63.0,
+        179.8
+      ],
+      "status": "TIGHT"
+    },
+    {
+      "cat": "A_Eye3Axis",
+      "pair": "EyeAll+HW_vs_HeadSpine+Bolts",
+      "min_mm": 0.724,
+      "pose": "EP=+16°, EY=+10°",
+      "point_mm": [
+        -8.9,
+        -14.9,
+        201.7
+      ],
+      "status": "TIGHT"
+    },
+    {
+      "cat": "C_Neck2Axis",
+      "pair": "Pitch(-20..+20°)_HeadSpine_vs_RealPitchMotorCase",
+      "min_mm": 0.749,
+      "pose": "NP=-6.0°",
+      "point_mm": [
+        18.9,
+        11.1,
+        154.3
+      ],
+      "status": "TIGHT"
+    },
+    {
+      "cat": "C_Neck2Axis",
+      "pair": "Pitch(-20..+20°)_HeadSpine_vs_Col+Cap(PitchStoppers)",
+      "min_mm": 0.766,
+      "pose": "NP=-20.0°",
+      "point_mm": [
+        -22.6,
+        8.5,
+        144.6
+      ],
+      "status": "TIGHT"
+    },
+    {
+      "cat": "B_JawSweep",
+      "pair": "JawShell_vs_HeadSpine(1.5..18°)",
+      "min_mm": 0.886,
+      "pose": "Jaw=+18.0°",
+      "point_mm": [
+        -53.8,
+        4.1,
+        172.9
+      ],
+      "status": "TIGHT"
+    },
+    {
+      "cat": "C_Neck2Axis",
+      "pair": "Yaw(-45..+45°_1deg)_NeckCol+Motor_vs_Base+YawMotor",
+      "min_mm": 0.989,
+      "pose": "NY=+45°",
+      "point_mm": [
+        16.4,
+        22.8,
+        23.5
+      ],
+      "status": "TIGHT"
+    },
+    {
+      "cat": "A_Eyelid",
+      "pair": "EyelidAll_vs_NewFrontSkull",
+      "min_mm": 1.043,
+      "pose": "Blink=54.0°",
+      "point_mm": [
+        24.0,
+        -79.1,
+        215.4
+      ],
+      "status": "PASS"
+    },
+    {
+      "cat": "A_Eye3Axis",
+      "pair": "EyeAll+HW_vs_HeadWires",
+      "min_mm": 1.093,
+      "pose": "EP=-20°, EY=-25°",
+      "point_mm": [
+        11.9,
+        -55.1,
+        155.3
+      ],
+      "status": "PASS"
+    },
+    {
+      "cat": "B_JawSweep",
+      "pair": "JawShell_vs_NewFrontSkull(0..20°)",
+      "min_mm": 1.102,
+      "pose": "Jaw=+0.0°",
+      "point_mm": [
+        -18.6,
+        -78.7,
+        111.3
+      ],
+      "status": "PASS"
+    },
+    {
+      "cat": "C_Neck2Axis",
+      "pair": "Yaw(-45..+45°_1deg)_YawHorns_vs_BaseStand+Clamp",
+      "min_mm": 1.192,
+      "pose": "NY=-37°",
+      "point_mm": [
+        -2.7,
+        25.2,
+        -13.5
+      ],
+      "status": "PASS"
+    },
+    {
+      "cat": "A_Eye3Axis",
+      "pair": "Eyeballs+Links_vs_EyelidSwept(0..58°)",
+      "min_mm": 1.475,
+      "pose": "EP=+4°, EY=-5°",
+      "point_mm": [
+        -24.8,
+        -77.9,
+        196.2
+      ],
+      "status": "PASS"
+    },
+    {
+      "cat": "A_Eyelid",
+      "pair": "EyelidVisor_vs_EyeFrame(NonBearing)",
+      "min_mm": 1.484,
+      "pose": "Blink=0.0°",
+      "point_mm": [
+        -17.9,
+        -63.8,
+        204.8
+      ],
+      "status": "PASS"
+    },
+    {
+      "cat": "B_JawSweep",
+      "pair": "JawAll_vs_HeadWires(1.5..18°)",
+      "min_mm": 1.501,
+      "pose": "Jaw=+1.5°",
+      "point_mm": [
+        36.0,
+        -11.7,
+        154.0
+      ],
+      "status": "PASS"
+    },
+    {
+      "cat": "B_JawSweep",
+      "pair": "JawShell_vs_NewFrontSkull(1.5..18°)",
+      "min_mm": 1.623,
+      "pose": "Jaw=+1.5°",
+      "point_mm": [
+        -50.7,
+        -6.4,
+        176.3
+      ],
+      "status": "PASS"
+    },
+    {
+      "cat": "C_Neck2Axis",
+      "pair": "Pitch(±23.5°_PowerOff)_FullHeadNoSpine_vs_Col+Motor",
+      "min_mm": 1.956,
+      "pose": "NP=+23.5° (Full Eye+Lid+Jaw1.5..18° Env)",
+      "point_mm": [
+        -16.7,
+        26.5,
+        45.7
+      ],
+      "status": "PASS"
+    },
+    {
+      "cat": "A_Eye3Axis",
+      "pair": "EyeAll+HW_vs_CameraUSB",
+      "min_mm": 2.09,
+      "pose": "EP=-20°, EY=-25°",
+      "point_mm": [
+        -12.0,
+        -63.7,
+        180.1
+      ],
+      "status": "PASS"
+    },
+    {
+      "cat": "B_JawSweep",
+      "pair": "JawMech_vs_HeadSpine(0..20°)",
+      "min_mm": 3.129,
+      "pose": "Jaw=+20.0°",
+      "point_mm": [
+        -36.8,
+        2.9,
+        163.8
+      ],
+      "status": "PASS"
+    },
+    {
+      "cat": "B_JawSweep",
+      "pair": "JawMech_vs_NewFrontSkull(0..20°)",
+      "min_mm": 4.6,
+      "pose": "Jaw=+0.0°",
+      "point_mm": [
+        -41.7,
+        -1.6,
+        173.7
+      ],
+      "status": "PASS"
+    },
+    {
+      "cat": "B_JawSweep",
+      "pair": "JawMech_vs_RearSkull(0..20°)",
+      "min_mm": 4.732,
+      "pose": "Jaw=+0.0°",
+      "point_mm": [
+        -36.1,
+        25.4,
+        175.5
+      ],
+      "status": "PASS"
+    },
+    {
+      "cat": "C_Neck2Axis",
+      "pair": "Pitch(-20..+20°)_FullHeadNoSpine_vs_Col+RealPitchMotor",
+      "min_mm": 4.791,
+      "pose": "NP=+20.0° (Full Eye+Lid+Jaw1.5..18° Env)",
+      "point_mm": [
+        -1.7,
+        9.6,
+        29.9
+      ],
+      "status": "PASS"
+    },
+    {
+      "cat": "C_Neck2Axis",
+      "pair": "Pitch(-20..+20°)xYaw(±45°)_FullHead(Jaw18)_vs_BaseStand",
+      "min_mm": 5.821,
+      "pose": "NP=+20°, NY=+45°, Jaw=+18°",
+      "point_mm": [
+        20.8,
+        20.0,
+        29.4
+      ],
+      "status": "PASS"
+    },
+    {
+      "cat": "C_Neck2Axis",
+      "pair": "Pitch(+23.8°_PowerOff)xYaw(±45°)_FullHead(Jaw18)_vs_Base",
+      "min_mm": 5.973,
+      "pose": "NP=+23.8°(OFF), NY=-45°, Jaw=+18°",
+      "point_mm": [
+        -16.5,
+        24.0,
+        29.4
+      ],
+      "status": "PASS"
+    },
+    {
+      "cat": "B_JawSweep",
+      "pair": "JawShell_vs_RearSkull(0..20°)",
+      "min_mm": 6.325,
+      "pose": "Jaw=+20.0°",
+      "point_mm": [
+        -50.6,
+        9.3,
+        157.9
+      ],
+      "status": "PASS"
+    },
+    {
+      "cat": "A_Eye3Axis",
+      "pair": "EyeAll+HW_vs_JawStatic",
+      "min_mm": 7.999,
+      "pose": "EP=+16°, EY=+0°",
+      "point_mm": [
+        -5.7,
+        -11.0,
+        201.7
+      ],
+      "status": "PASS"
+    },
+    {
+      "cat": "B_JawSweep",
+      "pair": "JawMech_vs_SpineAnchorBolts(0..20°)",
+      "min_mm": 8.109,
+      "pose": "Jaw=+20.0°",
+      "point_mm": [
+        -43.9,
+        12.9,
+        188.2
+      ],
+      "status": "PASS"
+    },
+    {
+      "cat": "C_Neck2Axis",
+      "pair": "Pitch(-20..+20°)_HeadSpine_vs_NeckSTS3215Wire",
+      "min_mm": 8.4,
+      "pose": "NP=+16.0°",
+      "point_mm": [
+        19.0,
+        14.5,
+        139.6
+      ],
+      "status": "PASS"
+    },
+    {
+      "cat": "A_Eye3Axis",
+      "pair": "EyeAll+HW_vs_JawSwept(1.5..18°)",
+      "min_mm": 21.23,
+      "pose": "EP=+8°, EY=-25°",
+      "point_mm": [
+        -27.2,
+        -22.4,
+        157.2
+      ],
+      "status": "PASS"
+    },
+    {
+      "cat": "B_JawSweep",
+      "pair": "JawAll_vs_EyeSweptEnv(0..20°)",
+      "min_mm": 21.25,
+      "pose": "Jaw=+0.0°",
+      "point_mm": [
+        -27.2,
+        -14.8,
+        169.3
+      ],
+      "status": "PASS"
+    },
+    {
+      "cat": "C_Neck2Axis",
+      "pair": "Pitch(+23.8°_PowerOff)xYaw(±45°)_FullHead(Jaw1.5)_vs_Base",
+      "min_mm": 22.443,
+      "pose": "NP=+23.8°(OFF), NY=-45°, Jaw=+1.5°",
+      "point_mm": [
+        -29.8,
+        10.7,
+        30.0
+      ],
+      "status": "PASS"
+    },
+    {
+      "cat": "A_Eyelid",
+      "pair": "EyelidAll_vs_HeadSpine",
+      "min_mm": 25.63,
+      "pose": "Blink=8.0°",
+      "point_mm": [
+        -10.0,
+        -23.9,
+        213.1
+      ],
+      "status": "PASS"
+    },
+    {
+      "cat": "A_Eyelid",
+      "pair": "EyelidAll_vs_JawStatic",
+      "min_mm": 29.484,
+      "pose": "Blink=4.0°",
+      "point_mm": [
+        -7.7,
+        -19.1,
+        215.9
+      ],
+      "status": "PASS"
+    },
+    {
+      "cat": "B_JawSweep",
+      "pair": "JawAll_vs_CameraUSB(0..20°)",
+      "min_mm": 35.318,
+      "pose": "Jaw=+0.0°",
+      "point_mm": [
+        -16.8,
+        -61.7,
+        133.3
+      ],
+      "status": "PASS"
+    },
+    {
+      "cat": "A_Eye3Axis",
+      "pair": "EyeAll+HW_vs_RearSkull",
+      "min_mm": 40.749,
+      "pose": "EP=+20°, EY=-25°",
+      "point_mm": [
+        -30.8,
+        -3.7,
+        170.1
+      ],
+      "status": "PASS"
+    }
+  ]
+}

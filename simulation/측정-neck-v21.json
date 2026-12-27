@@ -1,0 +1,134 @@
+{
+  "parts": {
+    "목_바닥_받침": {
+      "solids": 1,
+      "valid": true,
+      "vol_cm3": 282.92,
+      "size_mm": [
+        180.0,
+        179.7,
+        46.5
+      ]
+    },
+    "목_좌우_고정덮개": {
+      "solids": 1,
+      "valid": true,
+      "vol_cm3": 2.19,
+      "size_mm": [
+        47.0,
+        12.0,
+        4.0
+      ]
+    },
+    "목_중간_기둥": {
+      "solids": 1,
+      "valid": true,
+      "vol_cm3": 56.38,
+      "size_mm": [
+        51.6,
+        53.5,
+        124.2
+      ]
+    },
+    "목_상하_고정바": {
+      "solids": 1,
+      "valid": true,
+      "vol_cm3": 5.76,
+      "size_mm": [
+        51.6,
+        19.1,
+        52.1
+      ]
+    },
+    "머리_메인_척추": {
+      "solids": 1,
+      "valid": true,
+      "vol_cm3": 28.86,
+      "size_mm": [
+        112.0,
+        29.2,
+        169.2
+      ]
+    }
+  },
+  "skulls": {
+    "앞해골_풀가공": {
+      "parts": 1,
+      "status": "No error",
+      "tris": 135678
+    },
+    "뒤해골_정비덮개": {
+      "parts": 1,
+      "status": "No error",
+      "tris": 107680
+    }
+  },
+  "static_overlaps": [],
+  "sweeps": {
+    "pitch_col_vs_FrontSkull_mm": 30.273,
+    "pitch_col_vs_RearSkull_mm": 13.994,
+    "pitch_col_vs_Jaw18_mm": 4.791,
+    "pitch_col_printed_vs_HeadSpine_mm": 0.766,
+    "pitch_motor_case_vs_HeadSpine_mm": 0.747,
+    "pitch_stopper_at_pos24p5_mm": 0.0,
+    "pitch_stopper_at_neg24p5_mm": 0.0,
+    "pitch_base_vs_Jaw18_mm": 12.439,
+    "yaw45_col_vs_Base_mm": 0.989,
+    "yaw45_Jaw18Pitch20_vs_Base_mm": 5.821,
+    "yaw_stopper_at_45deg_mm": 0.989,
+    "yaw_stopper_at_48deg_mm": 0.0
+  },
+  "wrench_probes": {
+    "SpineBridge_L(M3x20)": 0.0,
+    "SpineBridge_R(M3x20)": 0.0,
+    "Mastoid_L(M3x12)": 0.0,
+    "Mastoid_R(M3x12)": 0.0,
+    "Crown_Top(M3x12)": 0.0,
+    "YawClamp_L(M3x12)": 0.0,
+    "YawClamp_R(M3x12)": 0.0,
+    "PitchBar_L(M3x12)": 0.0,
+    "PitchBar_R(M3x12)": 0.0,
+    "YawHorn_Arch_LKey_24mm": 0.0,
+    "PitchHorn_L_4xM3": 0.0,
+    "PitchHorn_R_4xM3": 0.0,
+    "CtrlBoard_M2_1": 0.0,
+    "CtrlBoard_M2_2": 0.0,
+    "CtrlBoard_M2_3": 0.0,
+    "CtrlBoard_M2_4": 0.0
+  },
+  "cg_tipping": {
+    "base_R_mm": 90.0,
+    "max_cg_offset_mm": 35.0,
+    "stability_margin_mm": 55.0
+  },
+  "motor_fit": {
+    "yaw_horn_gap_mm": 0.0,
+    "pitch_horn_L_gap_mm": 0.0,
+    "pitch_horn_R_gap_mm": 0.0,
+    "pitch_M3x6_to_case_mm": 1.44,
+    "yaw_M3x6_to_case_mm": 2.7,
+    "pitch_lift_1mm_lock_mm3": 186.73
+  },
+  "rev4_assembly_and_wobble": {
+    "step1_spine_45deg_vs_pitch_motor_mm": 0.2,
+    "step2_motor_spine_vertical_into_yawcol_mm": 0.188,
+    "step3_pitchbar_rear_vs_motor_spine_mm": 0.188,
+    "step3_pitchbar_rear_vs_yawcol_0p5mm_mm": 0.462,
+    "yaw_motor_pocket_min_gap_mm": 0.16,
+    "pitch_motor_pocket_min_gap_mm": 0.188,
+    "yaw_motor_total_free_rock_deg": 0.9,
+    "pitch_motor_total_free_rock_deg": 0.9,
+    "yaw_stopper_margin_under_rock_deg": 2.35,
+    "id4_plug_5264_vertical_pass_mm": 0.65,
+    "ctrl_m2_head_to_components_mm": 0.95
+  },
+  "jaw_compatibility": {
+    "new_FrontSkull_vs_Jaw_0_20_mm": 1.102,
+    "HeadSpine_vs_Jaw_18_mm": 0.886,
+    "HeadSpine_vs_Jaw_20_mm": 0.666,
+    "Anchors_vs_Jaw_0_20_mm": 6.294,
+    "insert_43deg_FrontSkull_mm": 1.861,
+    "insert_43deg_HeadSpine_mm": 0.886
+  },
+  "captive_nut_insertion_max_mm3": 0.0
+}

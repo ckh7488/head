@@ -1,0 +1,111 @@
+<mujoco model="R5_V21_Full_6Axis_Head_Neck">
+  <compiler angle="radian" balanceinertia="true"/>
+  <option timestep="0.0005" gravity="0 0 -9.81" integrator="implicitfast" solver="Newton" iterations="120" tolerance="1e-12"/>
+  <default>
+    <joint damping="0.00015" frictionloss="0.0015" armature="0.00001"/>
+    <geom contype="0" conaffinity="0" rgba="0.52 0.55 0.59 1"/>
+  </default>
+  <worldbody>
+    <!-- NECK YAW COLUMN (STS3215 #1 at (0, +35 mm), Z-axis) -->
+    <body name="neck_yaw_col" pos="0.000000 0.035000 0.000000">
+      <inertial pos="-0.000342 -0.014535 0.113506" mass="0.133911" diaginertia="2.193456e-04 2.191733e-04 4.821728e-05"/>
+      <joint name="j_neck_yaw" type="hinge" axis="0 0 1" range="-0.82 0.82" damping="0.005" frictionloss="0.008" armature="0.002"/>
+      <geom type="capsule" fromto="0 0 0.025 0 -0.020500 0.154000" size="0.012" rgba="0.56 0.60 0.65 1"/>
+
+      <!-- FULL HEAD CHASSIS (STS3215 #2 at (0, +14.5, 154.0 mm), X-axis) -->
+      <body name="head_chassis" pos="0.000000 -0.020500 0.154000">
+        <inertial pos="-0.001940 -0.015364 0.064121" mass="0.437346" diaginertia="2.279499e-03 1.674796e-03 2.091234e-03"/>
+        <joint name="j_neck_pitch" type="hinge" axis="1 0 0" range="-0.38 0.38" damping="0.005" frictionloss="0.008" armature="0.002"/>
+        <geom type="sphere" pos="-0.001940 -0.015364 0.064121" size="0.070" rgba="0.84 0.83 0.80 0.25"/>
+
+        <!-- 1. EYE PITCH CRADLE + LIVE EYE YAW PARALLELOGRAM -->
+        <body name="eye_cradle" pos="0.000000 -0.087320 0.044090">
+          <inertial pos="-0.000172 0.027425 -0.018355" mass="0.027146" diaginertia="1.305250e-05 1.560553e-05 1.512149e-05"/>
+          <joint name="j_eye_pitch" type="hinge" axis="1 0 0" range="-0.40 0.40" frictionloss="0.003"/>
+          <site name="s_pitch_lug" pos="0.010550 0.035820 0.000000" size="0.002"/>
+          <body name="eyeball_L" pos="-0.038450 0.000000 0.000000">
+            <inertial pos="0.000000 -0.001212 -0.000210" mass="0.011972" diaginertia="1.797095e-06 1.548054e-06 1.813388e-06"/>
+            <joint name="j_eye_yaw_L" type="hinge" axis="0 0 1" range="-0.55 0.55"/>
+            <body name="tie_bar" pos="0.000000 0.013500 -0.009490">
+              <inertial pos="0.036208 0.008519 -0.002046" mass="0.002095" diaginertia="3.863810e-07 1.249568e-06 1.630361e-06"/>
+              <joint name="j_tie_L" type="hinge" axis="0 0 1"/>
+              <site name="s_tie_R" pos="0.076900 0.000000 0.000000" size="0.0015"/>
+              <site name="s_tie_H" pos="0.032750 0.037820 0.000000" size="0.0015"/>
+            </body>
+          </body>
+          <body name="eyeball_R" pos="0.038450 0.000000 0.000000">
+            <inertial pos="0.000000 -0.001212 -0.000210" mass="0.011972" diaginertia="1.797095e-06 1.548054e-06 1.813388e-06"/>
+            <joint name="j_eye_yaw_R" type="hinge" axis="0 0 1" range="-0.55 0.55"/>
+            <site name="s_eyeR_pin" pos="0.000000 0.013500 -0.009490" size="0.0015"/>
+          </body>
+          <body name="eye_yaw_horn" pos="-0.005700 0.037820 -0.011190">
+            <inertial pos="-0.000000 0.006848 -0.004015" mass="0.000729" diaginertia="3.299345e-08 7.752984e-09 3.739605e-08"/>
+            <joint name="j_mot_eyeyaw" type="hinge" axis="0 0 1" frictionloss="0.0005" armature="0.00012"/>
+            <site name="s_horn_pin" pos="0.000000 0.013500 0.001700" size="0.0015"/>
+          </body>
+        </body>
+
+        <body name="pitch_crank" pos="0.010550 -0.035000 0.067000">
+          <inertial pos="0.001480 -0.009610 0.000446" mass="0.000760" diaginertia="5.854434e-08 7.477970e-09 5.309259e-08"/>
+          <joint name="j_mot_eyepitch" type="hinge" axis="1 0 0" frictionloss="0.0005" armature="0.00012"/>
+          <body name="pitch_link" pos="0.000000 -0.019479 0.000904">
+            <inertial pos="-0.001500 0.001490 -0.011907" mass="0.000636" diaginertia="6.609498e-08 5.895345e-08 8.837176e-09"/>
+            <joint name="j_pitch_link" type="hinge" axis="1 0 0"/>
+            <site name="s_pitch_link_end" pos="0.000000 0.002979 -0.023814" size="0.002"/>
+          </body>
+        </body>
+
+        <!-- 2. EYELID VISOR + 4-BAR -->
+        <body name="eyelid_visor" pos="0.000000 -0.087320 0.044090">
+          <inertial pos="-0.000275 -0.000084 0.011490" mass="0.008082" diaginertia="1.569536e-06 9.194721e-06 9.290886e-06"/>
+          <joint name="j_eyelid" type="hinge" axis="1 0 0" range="-0.05 1.10" frictionloss="0.003"/>
+          <site name="s_lid_lug" pos="-0.009050 0.011737 0.022074" size="0.002"/>
+        </body>
+        <body name="lid_crank" pos="-0.009050 -0.062500 0.081500">
+          <inertial pos="-0.002941 0.006565 -0.003457" mass="0.000619" diaginertia="4.099749e-08 1.473569e-08 2.791251e-08"/>
+          <joint name="j_mot_eyelid" type="hinge" axis="1 0 0" frictionloss="0.0005" armature="0.00012"/>
+          <body name="lid_link" pos="0.000000 0.013715 -0.007221">
+            <inertial pos="-0.000039 -0.013878 -0.004202" mass="0.000750" diaginertia="9.744018e-08 1.899347e-08 8.044726e-08"/>
+            <joint name="j_lid_link" type="hinge" axis="1 0 0"/>
+            <site name="s_lid_link_end" pos="0.000000 -0.026798 -0.008115" size="0.002"/>
+          </body>
+        </body>
+
+        <!-- 3. JAW ASSEMBLY + LEFT TEMPLE 4-BAR -->
+        <body name="jaw_assembly" pos="0.000000 -0.018710 0.022760">
+          <inertial pos="-0.000308 -0.032403 -0.061328" mass="0.082904" diaginertia="1.630040e-04 1.894824e-04 1.805346e-04"/>
+          <joint name="j_jaw" type="hinge" axis="1 0 0" range="-0.02 0.38" frictionloss="0.003"/>
+          <site name="s_jaw_lug" pos="-0.035300 0.025605 0.004515" size="0.002"/>
+        </body>
+        <body name="jaw_crank" pos="-0.035300 0.004500 0.058000">
+          <inertial pos="-0.002924 -0.004565 -0.004691" mass="0.000564" diaginertia="3.431857e-08 1.815374e-08 1.767013e-08"/>
+          <joint name="j_mot_jaw" type="hinge" axis="1 0 0" frictionloss="0.0005" armature="0.00012"/>
+          <body name="jaw_link" pos="0.000000 -0.009764 -0.010033">
+            <inertial pos="0.000000 0.006080 -0.010346" mass="0.000636" diaginertia="7.206530e-08 4.851234e-08 2.524861e-08"/>
+            <joint name="j_jaw_link" type="hinge" axis="1 0 0"/>
+            <site name="s_jaw_link_end" pos="0.000000 0.012159 -0.020692" size="0.002"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <equality>
+    <connect name="eq_eye_R" site1="s_tie_R" site2="s_eyeR_pin" solref="0.001 1" solimp="0.995 0.999 0.00005"/>
+    <connect name="eq_eye_H" site1="s_tie_H" site2="s_horn_pin" solref="0.001 1" solimp="0.995 0.999 0.00005"/>
+    <connect name="eq_pitch" site1="s_pitch_link_end" site2="s_pitch_lug" solref="0.001 1" solimp="0.995 0.999 0.00005"/>
+    <connect name="eq_lid"   site1="s_lid_link_end"   site2="s_lid_lug"   solref="0.001 1" solimp="0.995 0.999 0.00005"/>
+    <connect name="eq_jaw"   site1="s_jaw_link_end"   site2="s_jaw_lug"   solref="0.001 1" solimp="0.995 0.999 0.00005"/>
+  </equality>
+
+  <actuator>
+    <!-- 2x Feetech STS3215-C001 (6.0V stall = +-1.6181 N*m!) -->
+    <position name="act_neckyaw"   joint="j_neck_yaw"     kp="18.0" kv="0.55"  forcerange="-1.6181 1.6181"/>
+    <position name="act_neckpitch" joint="j_neck_pitch"   kp="22.0" kv="0.65"  forcerange="-1.6181 1.6181"/>
+    <!-- 4x Feetech SCS0009 (6V stall = +-0.2256 N*m!) -->
+    <position name="act_eyeyaw"    joint="j_mot_eyeyaw"   kp="1.5"  kv="0.035" forcerange="-0.2256 0.2256"/>
+    <position name="act_eyepitch"  joint="j_mot_eyepitch" kp="1.8"  kv="0.045" forcerange="-0.2256 0.2256"/>
+    <position name="act_eyelid"    joint="j_mot_eyelid"   kp="1.5"  kv="0.035" forcerange="-0.2256 0.2256"/>
+    <position name="act_jaw"       joint="j_mot_jaw"      kp="2.0"  kv="0.050" forcerange="-0.2256 0.2256"/>
+  </actuator>
+</mujoco>

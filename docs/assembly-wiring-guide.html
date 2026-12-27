@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="head V2 6축 해골 로봇의 9단계 조립절차서, 6.0V 배선도, 볼트 6종 및 25종 STL 출력 체크리스트">
+  <title>head V2 · 조립절차서 &amp; 배선도 | ATLAS</title>
+    <style>body{font-family:"Malgun Gothic",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;}</style>
+  <style>
+    :root {
+      --bg: var(--sc-page, #f4f6f7);
+      --surface: var(--sc-surface, #ffffff);
+      --surface-2: #edf2f4;
+      --fg: var(--sc-ink, #172e33);
+      --muted: var(--sc-muted, #5f737b);
+      --border: var(--sc-line, #d9e1e4);
+      --accent: var(--sc-accent, #197d71);
+      --accent-soft: var(--sc-accent-soft, #eaf4f1);
+      --warn: #b84a1e;
+      --warn-soft: #fdf2ec;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font-size: 14.5px; line-height: 1.6; word-break: keep-all; }
+    .mast { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--border); }
+    .mast .inner { max-width: 1136px; margin: 0 auto; padding: 0 24px; min-height: 3.6rem; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .mast a { text-decoration: none; font-weight: 700; color: var(--accent); font-size: .9rem; }
+    .mast a:hover { text-decoration: underline; }
+    .mast .sep { color: var(--border); }
+    .mast .crumb { color: var(--muted); font-size: .88rem; font-weight: 600; margin-right: auto; }
+    .wrap { max-width: 1136px; margin: 0 auto; padding: 24px 24px 60px; }
+    .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 18px; }
+    .head h1 { margin: 0; font-size: clamp(1.45rem, 2.8vw, 1.9rem); letter-spacing: -0.03em; }
+    .subtitle { margin: 5px 0 0; font-size: 13.5px; color: var(--muted); }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-variant-numeric: tabular-nums; }
+    .pill.accent { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+
+    .mode-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .mode-btn { padding: 8px 14px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .mode-btn:hover { border-color: var(--accent); color: var(--fg); }
+    .mode-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .nav-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; }
+    .step-tab { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .step-tab:hover { border-color: var(--accent); color: var(--fg); }
+    .step-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .step-tab .num { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; font-size: 11px; font-weight: 700; background: var(--surface-2); color: var(--fg); }
+    .step-tab.active .num { background: rgba(255,255,255,0.22); color: #fff; }
+    .step-tab.done .num { background: var(--accent-soft); color: var(--accent); }
+
+    .grid { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .wrap, .mast .inner { padding-inline: 16px; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .card-title { margin: 0 0 12px; font-size: 15.5px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .stage-wrap { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px; overflow: hidden; }
+    svg { width: 100%; height: auto; display: block; }
+    .hw-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+    .hw-tag { font-size: 12px; padding: 3px 8px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); color: var(--fg); }
+    .hw-tag.key { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+    .warn-box { margin: 12px 0 0; padding: 11px 13px; border-radius: 8px; background: var(--warn-soft); border-left: 3px solid var(--warn); font-size: 13px; color: var(--fg); }
+    .info-box { margin: 12px 0 0; padding: 11px 13px; border-radius: 8px; background: var(--accent-soft); border-left: 3px solid var(--accent); font-size: 13px; color: var(--fg); }
+    .chk-list { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-direction: column; gap: 7px; }
+    .chk-item { display: flex; align-items: flex-start; gap: 9px; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); cursor: pointer; font-size: 13.2px; }
+    .chk-item input { margin-top: 3px; accent-color: var(--accent); }
+    .chk-item.checked { opacity: 0.62; text-decoration: line-through; }
+    .foot-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; gap: 8px; }
+    .btn { padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--fg); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn:disabled { opacity: 0.4; cursor: default; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 8px 9px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-size: 12px; color: var(--muted); font-weight: 700; background: var(--bg); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.2px; }
+    .hidden { display: none !important; }
+    .node-hit { cursor: pointer; }
+    .node-hit:hover rect { stroke-width: 2.3; }
+  </style>
+</head>
+<body>
+  <header class="mast">
+    <div class="inner">
+      <a href="https://ckh7488.github.io/showcase/">← ATLAS</a>
+      <span class="sep">/</span>
+      <a href="https://ckh7488.github.io/showcase/reports/r5-head/">head V2 보고서</a>
+      <span class="crumb">조립절차서 · 6.0V 배선도 · BOM</span>
+      <a href="https://ckh7488.github.io/showcase/reports/r5-head/v2/viewer.html">3D 6축 뷰어 ↗</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="head">
+      <div>
+        <h1>head V2 · 전체 6축 조립절차서 &amp; 배선도</h1>
+        <p class="subtitle">눈 Rev7 + 턱 Rev4 + 목 Rev5(공식 Waveshare 방향 · 6×12 출구 · 볼트 6종 64개) · 외주 금속가공 0건</p>
+      </div>
+      <div class="pills">
+        <span class="pill accent">6.0V 5A 시험 전원</span>
+        <span class="pill">볼트 6종 64개 · 렌치 1.3/2.0 mm</span>
+        <span class="pill">25개 STL (고유 23종)</span>
+        <span id="progPill" class="pill accent">완료 0 / 9단계</span>
+      </div>
+    </div>
+
+    <div class="mode-bar" role="tablist">
+      <button id="mAssy" class="mode-btn active" type="button" role="tab" aria-selected="true">1. 전체 6축 조립절차서 (Step 0~8)</button>
+      <button id="mWire" class="mode-btn" type="button" role="tab" aria-selected="false">2. 6.0V 배선도 &amp; 서보 ID · 프로토콜</button>
+      <button id="mBom" class="mode-btn" type="button" role="tab" aria-selected="false">3. 구매 부품표 · 볼트 6종 · 출력 체크</button>
+    </div>
+
+    <!-- VIEW 1: ASSEMBLY MANUAL -->
+    <section id="viewAssy">
+      <div id="stepTabs" class="nav-bar"></div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-title">
+            <span id="sTitle">Step</span>
+            <span id="sBadge" class="pill">도식</span>
+          </div>
+          <div class="stage-wrap">
+            <svg id="assySvg" viewBox="0 0 600 350"></svg>
+          </div>
+          <div id="sWarn" class="warn-box"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>사용 부품 · 볼트 · 공구</span>
+            <span id="sTool" class="pill accent">2.0 mm</span>
+          </div>
+          <div id="sHw" class="hw-row"></div>
+          <p id="sDesc" style="margin:0 0 8px; color:var(--muted); font-size:13.2px;"></p>
+          <ul id="sChecks" class="chk-list"></ul>
+          <div class="foot-nav">
+            <button id="prevBtn" class="btn" type="button">← 이전 단계</button>
+            <button id="nextBtn" class="btn primary" type="button">다음 단계 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: WIRING DIAGRAM -->
+    <section id="viewWire" class="hidden">
+      <div class="grid">
+        <div class="card">
+          <div class="card-title">
+            <span>head V2 전체 6축 배선도 (노드 클릭 → 상세)</span>
+            <span class="pill accent">6.0V 5A · TTL 1 Mbps</span>
+          </div>
+          <div class="stage-wrap">
+            <svg id="wireSvg" viewBox="0 0 640 390"></svg>
+          </div>
+          <div class="warn-box">
+            <strong>펌웨어 &amp; 실물 사전 시험 핵심:</strong> <code>STS3215 (ID 4·5)</code>는 <strong>Little-Endian 12-bit (0~4095, 중립 2048)</strong>,
+            <code>SCS0009 (ID 1·2·3·6)</code>는 <strong>Big-Endian 10-bit (0~1023, 중립 512)</strong>을 사용합니다.
+            Waveshare 공식 안내상 두 포트는 DATA·전원을 공유하며 ST·SC 혼용을 권장하지 않으므로, <strong>조립 전 ST 1대 + SC 1대 혼합 읽기/쓰기 시험</strong>을 먼저 확인하세요.
+            패킷 누락이나 리셋이 생기면 <strong>Port 2의 40 cm 머리선 1개만 별도 어댑터로 분리</strong>하면 기구 수정 없이 즉시 해결됩니다.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span id="wTitle">선택 노드 상세</span>
+            <span id="wId" class="pill accent">INFO</span>
+          </div>
+          <div id="wBody" style="font-size:13.2px; line-height:1.6;"></div>
+          <hr style="border:0; border-top:1px solid var(--border); margin:14px 0;">
+          <div style="font-weight:700; font-size:13.5px; margin-bottom:8px;">전체 6축 ID · 가동 범위 · 전용 6.0V MuJoCo 피크</div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr><th>ID</th><th>축 / 모델</th><th>프로토콜</th><th>SW 범위</th><th>6V 피크</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono">1</td><td>눈 좌우 · SCS0009</td><td>SCS (10b)</td><td class="mono">±25°</td><td>6.9%</td></tr>
+                <tr><td class="mono">2</td><td>눈 상하 · SCS0009</td><td>SCS (10b)</td><td class="mono">±20°</td><td>8.8%</td></tr>
+                <tr><td class="mono">3</td><td>눈꺼풀 · SCS0009</td><td>SCS (10b)</td><td class="mono">0~58° (≥0.30s)</td><td>8.0%</td></tr>
+                <tr><td class="mono">4</td><td>목 좌우 · STS3215</td><td>STS (12b)</td><td class="mono">±45°</td><td>4.2%</td></tr>
+                <tr><td class="mono">5</td><td>목 상하 · STS3215</td><td>STS (12b)</td><td class="mono">±20°</td><td>19.3%</td></tr>
+                <tr><td class="mono">6</td><td>아래턱 · SCS0009</td><td>SCS (10b)</td><td class="mono">+1.5~+18°</td><td>16.7%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: BOM & PRINT CHECKLIST -->
+    <section id="viewBom" class="hidden">
+      <div class="grid">
+        <div class="card">
+          <div class="card-title">
+            <span>전장 · 액추에이터 · 배선 분배기 구매 목록</span>
+            <span class="pill accent">외주 금속가공 0건</span>
+          </div>
+          <table>
+            <thead><tr><th>품목</th><th>수량</th><th>필수 확인 사양</th></tr></thead>
+            <tbody>
+              <tr><td>Feetech SCS0009</td><td class="mono">4</td><td>4.8~6.0V 정격 · 고정 리드 · 순정 1암 POM 혼 포함</td></tr>
+              <tr><td>FEETECH STS3215-C001</td><td class="mono">2</td><td><strong>6.0~7.4V 버전</strong> · Ø14 BCD 4-M3 원판 혼 2개씩 포함</td></tr>
+              <tr><td>Waveshare Bus Servo Adapter (A)</td><td class="mono">1</td><td>SKU 25514 (42×33 mm, 홀 28×37) · 점퍼 <strong>B</strong></td></tr>
+              <tr><td>3핀 패시브 1:5 서보 분배 보드</td><td class="mono">2</td><td>5A+ PCB형 · 목 데크(ID 4·5) 1개 + 머리 후면(4× SCS0009) 1개</td></tr>
+              <tr><td>3핀 서보 연장선 (25 cm / 40 cm)</td><td class="mono">각 1</td><td>25 cm → ID 5 목상하 / 40 cm → 머리 후면 분배 보드</td></tr>
+              <tr><td>6.0V 5A DC 전원 어댑터</td><td class="mono">1</td><td>DC 5.5×2.1 mm (센터 +) · 시험 전원 후보 (실측 확인 필수)</td></tr>
+              <tr><td>32×32 mm UVC USB 카메라</td><td class="mono">1</td><td>M12 렌즈 · USB-A 케이블</td></tr>
+            </tbody>
+          </table>
+          <div class="info-box">
+            <strong>출력 설정 · 공용품 요약 (25개 파일 · 고유 형상 23종 · ~633 g PLA):</strong><br>
+            • <strong>완전 동일 공용품:</strong> <code>03 = 04</code> (안구 ×2), <code>08 = 16</code> (24 mm 링크 ×2)<br>
+            • <strong>서포트 OFF (완전 평면):</strong> <code>00, 07, 08, 10, 11, 13, 14, 15, 16, 18, 20</code><br>
+            • <strong>트리 서포트 ON:</strong> <code>02, 05, 12, 17, 19, 22, 23</code><br>
+            • <strong>트리 서포트 + 외곽 브림 6 mm 권장/필수:</strong> <code>01, 03, 04, 06, 09, 21, 24</code><br>
+            &nbsp;&nbsp;(접지면이 작은 <code>03, 04, 09</code>는 4시간 초과 대형 출력물과 별도 판으로 분리!)
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>표준 육각볼트 · 너트 · 부싱 목록 (6종 64개)</span>
+            <span class="pill">렌치 1.3 / 2.0 mm</span>
+          </div>
+          <table>
+            <thead><tr><th>규격</th><th>수량(+여유)</th><th>주요 체결 위치</th></tr></thead>
+            <tbody>
+              <tr><td>ISO 7380 <strong>M2×5</strong></td><td class="mono">20 (+5)</td><td>SCS0009 혼4·귀8 + 카메라4 + <strong>제어보드4</strong></td></tr>
+              <tr><td>ISO 7380 <strong>M3×6</strong></td><td class="mono">12 (+4)</td><td>STS3215 목좌우 혼4 + 목상하 양측 혼8</td></tr>
+              <tr><td>ISO 10642 <strong>M3×10</strong> 접시</td><td class="mono">4 (+2)</td><td>눈 타이바 양끝2 + 눈 동축2</td></tr>
+              <tr><td>ISO 10642 <strong>M3×12</strong> 접시</td><td class="mono">9 (+3)</td><td>눈 타이바 중앙1 + 눈/턱 링크6 + TMJ 2</td></tr>
+              <tr><td>ISO 7380 <strong>M3×12</strong> 둥근</td><td class="mono">11 (+4)</td><td>목 클램프4 + 앞해골 3점 + 뒤덮개 4</td></tr>
+              <tr><td>ISO 7380 <strong>M3×20</strong> 둥근</td><td class="mono"><strong>8 (+2)</strong></td><td>안구 수직축2 + 아래턱 뺨4 + <strong>척추·턱·눈 3층 관통2</strong></td></tr>
+              <tr><td>DIN 125 <strong>M2 평와셔</strong></td><td class="mono">4 (+4)</td><td>SCS0009 혼 중앙 4곳 (Ø5×0.3)</td></tr>
+              <tr><td><strong>M3 원통 부싱</strong></td><td class="mono">11 (+4)</td><td>ID3.1×OD5×L3 (눈7 + 턱4)</td></tr>
+              <tr><td>DIN 985 <strong>M3 록너트</strong></td><td class="mono">15 (+5)</td><td>눈7 + 턱 링크/TMJ/뺨8 (5.5 mm)</td></tr>
+              <tr><td>DIN 934 <strong>M3 일반너트</strong></td><td class="mono">17 (+5)</td><td>포획 홈 11곳 + 안구/동축/척추 6곳</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+  (function () {
+    const STORAGE_KEY = "head_v2_atlas_checks_v2";
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (e) {}
+
+    const steps = [
+      {
+        num: 0, short: "공차·ID 세팅", title: "Step 0 · 20분 공차 게이지 & 서보 ID 1~6 사전 세팅",
+        badge: "출력·조립 전 필수", tool: "캘리퍼스 · PC",
+        hw: ["00 공차게이지", "SCS0009 ×4", "STS3215-C001 ×2", "Waveshare Adapter (A)", "6.0V 5A 시험 전원"],
+        desc: "본품 ~633g을 출력하기 전에 20분 게이지로 프린터 공차를 먼저 보고, 6개 서보를 하나씩 꽂아 ID(1~6) 세팅과 ST+SC 혼합 통신 벤치 시험까지 끝냅니다.",
+        warn: "① Ø1.95 M2 직결 구멍에 일괄 X-Y 구멍 확대를 걸지 말고 00 게이지에 실제 M2×5가 잘 물리는지 먼저 확인하세요. ② STS3215 양쪽 혼 바깥 폭(37.25 vs 36.4 mm)을 1회 실측하세요. ③ 03·04·09는 4시간 초과 대형 부품과 별도 판 분리 + 6 mm 브림 권장!",
+        checks: [
+          "00 공차게이지(20분) 출력 후 Ø5.2 부싱·포획너트·4-M3 혼·Ø1.95 M2×5 물림 확인 (전체 일괄 구멍 확대 금지)",
+          "01·03·04·06·09·21·24는 외곽 브림 6 mm 권장, 특히 03·04·09는 4시간 초과 대형 출력물과 별도 판 분리",
+          "Waveshare 보드 점퍼 B(USB-SERVO) + 6.0V 5A 시험 전원 연결 → 서보 1개씩 ID 1~6 및 중립(SCS=512, STS=2048) 세팅",
+          "혼합 통신 벤치 시험: ST 1대 + SC 1대를 같은 버스에 연결해 쓰기/읽기·누락/리셋 여부 확인 (이상 시 Port 2 별도 어댑터 분리)"
+        ],
+        draw: () => `
+          <rect x="28" y="34" width="245" height="125" rx="8" fill="#ffffff" stroke="#d9e1e4" />
+          <text x="150" y="56" text-anchor="middle" fill="#172e33" font-size="13" font-weight="700">1) 00 공차 게이지 (68×30 mm · 20분)</text>
+          <rect x="52" y="74" width="196" height="62" rx="4" fill="#eaf4f1" stroke="#197d71" stroke-width="1.2" />
+          <circle cx="78" cy="105" r="9" fill="#ffffff" stroke="#172e33" />
+          <rect x="102" y="96" width="18" height="18" rx="9" fill="#ffffff" stroke="#172e33" />
+          <polygon points="145,95 154,100 154,110 145,115 136,110 136,100" fill="#ffffff" stroke="#172e33" />
+          <circle cx="205" cy="105" r="10" fill="#ffffff" stroke="#b84a1e" stroke-width="1.5" />
+          <circle cx="205" cy="87" r="3.5" fill="#ffffff" stroke="#172e33" />
+          <circle cx="205" cy="123" r="3.5" fill="#ffffff" stroke="#172e33" />
+          <circle cx="187" cy="105" r="3.5" fill="#ffffff" stroke="#172e33" />
+          <circle cx="223" cy="105" r="3.5" fill="#ffffff" stroke="#172e33" />
+          <text x="150" y="152" text-anchor="middle" fill="#5f737b" font-size="12">부싱 · 장공 · 포획너트 · 4-M3 혼 · Ø1.95 M2 검증</text>
+
+          <rect x="305" y="34" width="268" height="282" rx="8" fill="#ffffff" stroke="#d9e1e4" />
+          <text x="439" y="58" text-anchor="middle" fill="#172e33" font-size="13" font-weight="700">2) 조립 전 ID 1~6 세팅 &amp; 혼합 시험</text>
+          <rect x="335" y="78" width="208" height="44" rx="6" fill="#eaf4f1" stroke="#197d71" stroke-width="1.4" />
+          <text x="439" y="98" text-anchor="middle" fill="#172e33" font-size="12.5" font-weight="700">Waveshare Adapter (A) · 점퍼 B</text>
+          <text x="439" y="114" text-anchor="middle" fill="#5f737b" font-size="11.5">PC USB-C + 6.0V 5A 시험 전원</text>
+          <line x1="439" y1="122" x2="439" y2="152" stroke="#197d71" stroke-width="2" />
+          <rect x="344" y="152" width="190" height="58" rx="6" fill="#f4f6f7" stroke="#5f737b" />
+          <text x="439" y="176" text-anchor="middle" fill="#172e33" font-size="12.5" font-weight="700">1개씩 ID 부여 → ST+SC 1:1 시험</text>
+          <text x="439" y="196" text-anchor="middle" fill="#5f737b" font-size="11.5">중립 정렬 (SCS=512, STS=2048)</text>
+          <text x="439" y="242" text-anchor="middle" fill="#172e33" font-size="12">SCS0009: ID 1, 2, 3, 6 (10-bit BE)</text>
+          <text x="439" y="262" text-anchor="middle" fill="#172e33" font-size="12">STS3215: ID 4, 5 (12-bit LE)</text>
+          <text x="439" y="294" text-anchor="middle" fill="#b84a1e" font-size="11.8" font-weight="700">※ STS3215 양축 혼 폭 37.25 vs 36.4 실측!</text>
+
+          <rect x="28" y="182" width="245" height="134" rx="8" fill="#ffffff" stroke="#d9e1e4" />
+          <text x="150" y="206" text-anchor="middle" fill="#172e33" font-size="13" font-weight="700">3) 출력 3단계 권장 순서 (~633 g)</text>
+          <text x="44" y="234" fill="#172e33" font-size="12.2">① 00 공차 게이지 (20분 · 5g)</text>
+          <text x="44" y="258" fill="#172e33" font-size="12.2">② 01~21 구동부 (03·04·09 별도 판!)</text>
+          <text x="44" y="282" fill="#172e33" font-size="12.2">③ 22~24 해골 외피 (~390g)</text>
+        `
+      },
+      {
+        num: 1, short: "눈 좌우 코어", title: "Step 1 · 눈 좌우 평행사변형 코어 조립 (02~06)",
+        badge: "요람 탑재형", tool: "1.3 / 2.0 mm",
+        hw: ["02 요람", "03=04 안구(×2)", "05 타이바", "06 구동암", "ID 1 SCS0009", "M3 부싱 ×3", "M2 평와셔 ×1"],
+        desc: "윌 코글리 방식으로 좌우 모터(ID 1)를 요람(02) 중앙에 직접 태우고, 공용 안구(03=04)와 타이바를 M3 원통 부싱으로 부드럽게 연결합니다.",
+        warn: "모든 SCS0009 구동암(06, 07, 10, 15)은 순정 1암 POM 혼 끝을 8.4 mm로 자른 뒤 포켓에 압입하고, 중앙에 DIN 125 M2 평와셔 + M2×5 나사를 체결합니다.",
+        checks: [
+          "02 요람 중앙에 ID 1(눈좌우) SCS0009를 M2×5 2개로 고정 (와이어 출구 왼쪽 −X 확인)",
+          "03·04 안구(완전 동일 공용품) 위쪽 육각 홈에 M3 일반너트 2개 삽입 후, 아래에서 M3×20 볼트로 요람 결합",
+          "06 구동암에 절단 POM 혼(8.4 mm) 압입 → ID 1 중립(512) 상태로 M2 평와셔 + M2×5 체결",
+          "05 타이바(양끝 단차 아래로)를 M3 원통 부싱 3개 + 접시볼트(양끝 M3×10, 중앙 장공 M3×12) + 록너트 3개로 결합",
+          "손으로 양쪽 안구를 ±25° 돌렸을 때 걸림 없이 매끄러운지 확인"
+        ],
+        draw: () => `
+          <text x="300" y="26" text-anchor="middle" fill="#172e33" font-size="13" font-weight="700">눈 좌우 평행사변형 (위에서 본 모습 · 요람 탑재형)</text>
+          <rect x="85" y="128" width="430" height="86" rx="10" fill="#eaf4f1" stroke="#197d71" stroke-width="1.4" />
+          <text x="300" y="205" text-anchor="middle" fill="#5f737b" font-size="12">02 눈상하 요람 (안구 + ID 1 모터 일체 지지)</text>
+          <circle cx="145" cy="128" r="44" fill="#ffffff" stroke="#172e33" stroke-width="1.6" />
+          <circle cx="455" cy="128" r="44" fill="#ffffff" stroke="#172e33" stroke-width="1.6" />
+          <text x="145" y="114" text-anchor="middle" fill="#172e33" font-size="12.5" font-weight="700">03 안구 좌</text>
+          <text x="455" y="114" text-anchor="middle" fill="#172e33" font-size="12.5" font-weight="700">04 안구 우</text>
+          <rect x="260" y="148" width="80" height="52" rx="5" fill="#172e33" fill-opacity="0.16" stroke="#172e33" />
+          <text x="300" y="178" text-anchor="middle" fill="#172e33" font-size="12" font-weight="700">ID 1 모터</text>
+          <path d="M 145 178 L 285 256 L 315 256 L 455 178" fill="none" stroke="#b84a1e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" />
+          <line x1="300" y1="178" x2="300" y2="256" stroke="#172e33" stroke-width="6" stroke-linecap="round" />
+          <circle cx="145" cy="178" r="6" fill="#ffffff" stroke="#172e33" stroke-width="2" />
+          <circle cx="455" cy="178" r="6" fill="#ffffff" stroke="#172e33" stroke-width="2" />
+          <rect x="292" y="248" width="16" height="16" rx="6" fill="#ffffff" stroke="#172e33" stroke-width="2" />
+          <text x="145" y="294" text-anchor="middle" fill="#5f737b" font-size="12">부싱+M3×10 (좌)</text>
+          <text x="300" y="294" text-anchor="middle" fill="#b84a1e" font-size="12" font-weight="700">중앙 장공 + 부싱 + M3×12</text>
+          <text x="455" y="294" text-anchor="middle" fill="#5f737b" font-size="12">부싱+M3×10 (우)</text>
+          <text x="300" y="328" text-anchor="middle" fill="#5f737b" font-size="12">※ 세 회전팔 길이 13.5 mm 동일 · 원통 부싱이 경질 스톱 역할이라 록너트 체결 후에도 매끄럽게 회전</text>
+        `
+      },
+      {
+        num: 2, short: "눈 프레임·눈꺼풀", title: "Step 2 · 눈 통합프레임 동축 결합 & 눈상하/눈꺼풀 링크 (01, 07~11)",
+        badge: "3층 동축 결합", tool: "1.3 / 2.0 mm",
+        hw: ["01 통합프레임", "09 바이저(-1.1mm)", "07·08(=16) 눈상하", "10·11 눈꺼풀", "ID 2·3 SCS0009", "M3 부싱 ×4"],
+        desc: "01 통합프레임에 요람(02)과 눈꺼풀 바이저(09)를 한 축에 동축 결합하고, 오른쪽은 눈상하(ID 2)·왼쪽은 눈꺼풀(ID 3) 4절 링크를 겁니다.",
+        warn: "09 바이저 양옆을 1.1 mm씩 다듬어 안와 측면 여유가 1.75 mm로 확보되었습니다. 동축 C-스냅(0.20 mm 베어링)이 살짝 뻑뻑하면 01 프레임 동축 턱만 가볍게 다듬어 주세요.",
+        checks: [
+          "01 프레임 앞쪽 포획 홈 2곳에 M3 일반너트 2개(동축용) + 뒤쪽 중앙 리브 2곳에 M3 일반너트 2개(Step 6 척추용) 미리 삽입",
+          "01 프레임 오른쪽에 ID 2(눈상하), 왼쪽에 ID 3(눈꺼풀) SCS0009를 M2×5 각 2개로 고정",
+          "02 요람을 01 프레임 동축에 맞추고 M3×10 접시볼트 2개로 결합 → 상하 ±20° 회전 확인",
+          "09 일체형 바이저를 동축 원통에 C-스냅 결합 → 0~58° 안구와 1.5 mm 간격 확인",
+          "우측 07·08(24 mm 공용)과 좌측 10·11(28 mm) 4절 링크를 부싱 4개 + M3×12 + 록너트 4개로 체결"
+        ],
+        draw: () => `
+          <text x="300" y="26" text-anchor="middle" fill="#172e33" font-size="13" font-weight="700">3층 동축 스택 &amp; 좌우 분리 4절 링크</text>
+          <line x1="65" y1="150" x2="535" y2="150" stroke="#197d71" stroke-width="1.6" stroke-dasharray="6 4" />
+          <text x="530" y="138" text-anchor="end" fill="#197d71" font-size="12" font-weight="700">공통 동축 (눈상하 + 눈꺼풀)</text>
+          <rect x="200" y="72" width="200" height="156" rx="8" fill="#ffffff" stroke="#172e33" stroke-width="1.3" />
+          <text x="300" y="96" text-anchor="middle" fill="#172e33" font-size="12.5" font-weight="700">01 눈 통합 프레임 (고정)</text>
+          <rect x="135" y="116" width="52" height="68" rx="6" fill="#eaf4f1" stroke="#197d71" />
+          <rect x="413" y="116" width="52" height="68" rx="6" fill="#eaf4f1" stroke="#197d71" />
+          <text x="161" y="155" text-anchor="middle" fill="#172e33" font-size="12" font-weight="700">02 요람</text>
+          <text x="439" y="155" text-anchor="middle" fill="#172e33" font-size="12" font-weight="700">02 요람</text>
+          <rect x="82" y="124" width="42" height="52" rx="6" fill="#fdf2ec" stroke="#b84a1e" stroke-width="1.5" />
+          <rect x="476" y="124" width="42" height="52" rx="6" fill="#fdf2ec" stroke="#b84a1e" stroke-width="1.5" />
+          <text x="103" y="155" text-anchor="middle" fill="#b84a1e" font-size="12" font-weight="700">09</text>
+          <text x="497" y="155" text-anchor="middle" fill="#b84a1e" font-size="12" font-weight="700">09</text>
+          <rect x="65" y="250" width="215" height="64" rx="8" fill="#ffffff" stroke="#d9e1e4" />
+          <text x="172" y="274" text-anchor="middle" fill="#172e33" font-size="12.5" font-weight="700">좌측 (−X): ID 3 눈꺼풀 4절 링크</text>
+          <text x="172" y="296" text-anchor="middle" fill="#5f737b" font-size="12">10 크랭크 + 11 링크(28mm) · 부싱 2개</text>
+          <rect x="320" y="250" width="215" height="64" rx="8" fill="#ffffff" stroke="#d9e1e4" />
+          <text x="427" y="274" text-anchor="middle" fill="#172e33" font-size="12.5" font-weight="700">우측 (+X): ID 2 눈상하 4절 링크</text>
+          <text x="427" y="296" text-anchor="middle" fill="#5f737b" font-size="12">07 크랭크 + 08 링크(24mm) · 부싱 2개</text>
+        `
+      },
+      {
+        num: 3, short: "턱 구동부", title: "Step 3 · 턱 구동부 작업대 선조립 (12~16)",
+        badge: "동일 평면 4절", tool: "1.3 / 2.0 mm",
+        hw: ["12 턱 브릿지", "13 좌구동암", "14 우지지암", "15 크랭크", "16(=08) 링크24mm", "ID 6 SCS0009", "M3 부싱 ×4"],
+        desc: "턱 구동부는 해골에 넣기 전에 작업대에서 통째로 선조립합니다. 왼쪽(−X) 평면 4절 링크로 당기고 오른쪽(+X) 대칭 지지암이 무게를 나눠 받습니다.",
+        warn: "13·14 턱 암 안쪽 면이 X=±36.8 동일 평면이라 지그재그 꺾임 없이 일직선으로 붙고 바닥 무서포트 출력됩니다. 록너트는 부싱에 닿을 때까지만 조여 주세요.",
+        checks: [
+          "12 브릿지 왼쪽 하우징에 ID 6(턱) SCS0009를 M2×5 2개로 고정 (와이어 출구 뒤쪽 +Y 확인)",
+          "12 브릿지 양쪽 TMJ 다리에 13(좌)·14(우) 턱 암을 부싱 2개 + M3×12 접시 2개 + 록너트 2개로 결합",
+          "15 크랭크에 POM 혼(8.4 mm) 압입 후 ID 6 중립에 M2 평와셔 + M2×5 체결",
+          "15 크랭크 ↔ 13 턱 암 꼬리를 16 링크(24 mm 공용) + 부싱 2개 + M3×12 2개 + 록너트 2개로 연결",
+          "손으로 턱 암을 +1.5°~+18° 부드럽게 여닫아 보고 걸림 없음 확인"
+        ],
+        draw: () => `
+          <text x="300" y="26" text-anchor="middle" fill="#172e33" font-size="13" font-weight="700">턱 구동부 (왼쪽 −X 측면 · 동일 평면 4절 링크)</text>
+          <path d="M 150 68 L 410 68 L 410 156 L 360 156 L 360 102 L 195 102 L 195 190 L 150 190 Z" fill="#eaf4f1" stroke="#197d71" stroke-width="1.4" />
+          <text x="280" y="88" text-anchor="middle" fill="#172e33" font-size="12" font-weight="700">12 턱 마운트 브릿지 (심플 U아치)</text>
+          <rect x="348" y="96" width="66" height="46" rx="5" fill="#172e33" fill-opacity="0.18" stroke="#172e33" />
+          <text x="381" y="124" text-anchor="middle" fill="#172e33" font-size="12" font-weight="700">ID 6</text>
+          <line x1="381" y1="119" x2="342" y2="152" stroke="#b84a1e" stroke-width="7" stroke-linecap="round" />
+          <line x1="342" y1="152" x2="322" y2="232" stroke="#b84a1e" stroke-width="7" stroke-linecap="round" opacity="0.82" />
+          <path d="M 172 190 L 322 232 L 172 282 L 125 282 Z" fill="#ffffff" stroke="#172e33" stroke-width="1.5" />
+          <circle cx="172" cy="190" r="7" fill="#ffffff" stroke="#b84a1e" stroke-width="2.2" />
+          <circle cx="342" cy="152" r="5" fill="#ffffff" stroke="#172e33" stroke-width="2" />
+          <circle cx="322" cy="232" r="5" fill="#ffffff" stroke="#172e33" stroke-width="2" />
+          <circle cx="155" cy="266" r="4.5" fill="#ffffff" stroke="#172e33" />
+          <circle cx="200" cy="266" r="4.5" fill="#ffffff" stroke="#172e33" />
+          <text x="115" y="194" text-anchor="end" fill="#b84a1e" font-size="12" font-weight="700">TMJ 축</text>
+          <text x="415" y="198" fill="#b84a1e" font-size="12" font-weight="700">15 크랭크 + 16 링크(24mm)</text>
+          <text x="235" y="308" text-anchor="middle" fill="#5f737b" font-size="12">13 좌구동암 (뺨 볼트 M3×20 구멍 2곳 · 14 우지지암 대칭)</text>
+        `
+      },
+      {
+        num: 4, short: "바닥·좌우목·보드", title: "Step 4 · 목 바닥받침 + 좌우 모터(ID 4) + Waveshare 보드(공식 방향) (17, 18)",
+        badge: "공식 STEP 정렬", tool: "1.3 / 2.0 mm",
+        hw: ["17 바닥받침 Ø180", "18 좌우고정덮개", "ID 4 STS3215", "Waveshare Adapter (A)", "M3×12 ×2 + 너트 ×2", "M2×5 ×4"],
+        desc: "Ø180 바닥받침에 ID 4 모터를 끼우고 6×12 mm 출구로 선을 먼저 위로 올린 뒤, 우측 뒤 보스 4개에 Waveshare 보드를 공식 STEP 방향(USB-C/DC 오른쪽 +X, 3핀 포트 왼쪽)으로 장착합니다.",
+        warn: "받침을 책상에 고정하기 전에 ID 4 3핀 커넥터(기본 15 cm 선 1줄)를 6×12 mm 구멍(최소 0.65 mm 여유)으로 먼저 통과시키고, 모터 아래에서 선이 바닥을 눌러 받침이 뜨지 않는지 확인하세요.",
+        checks: [
+          "17 바닥받침 양옆 포획 홈에 M3 일반너트 2개 직선 삽입",
+          "ID 4 (STS3215) 바닥 3핀 선(1줄)을 6×12 mm 구멍으로 위로 올린 뒤 포켓에 안착 (바닥 들뜸 없음 확인)",
+          "18 좌우 고정덮개를 얹고 위에서 M3×12 둥근머리 2개 체결 (조립 후 유격 기준 초과 시에만 0.1 mm PET 시임 보정)",
+          "우측 뒤 보스 4개(28×37 mm)에 Waveshare 보드를 3핀 포트 왼쪽(출구 쪽) · USB-C/단자대/6V DC 오른쪽(+X) 방향으로 얹고 M2×5 4개 체결",
+          "오른쪽으로 나오는 USB-C·6V DC 선은 기판 바깥에서 뒤쪽으로 돌리고, 필요 시 외곽 4× Ø4.5로 책상 고정"
+        ],
+        draw: () => `
+          <text x="300" y="26" text-anchor="middle" fill="#172e33" font-size="13" font-weight="700">17 바닥받침 (Ø180 위에서 본 공식 STEP 배치 · ↑ 뒤 +Y, → 우 +X)</text>
+          <circle cx="275" cy="185" r="140" fill="#ffffff" stroke="#172e33" stroke-width="1.4" />
+          <circle cx="190" cy="100" r="5" fill="#f4f6f7" stroke="#5f737b" />
+          <circle cx="360" cy="100" r="5" fill="#f4f6f7" stroke="#5f737b" />
+          <circle cx="190" cy="270" r="5" fill="#f4f6f7" stroke="#5f737b" />
+          <circle cx="360" cy="270" r="5" fill="#f4f6f7" stroke="#5f737b" />
+          <rect x="247" y="114" width="56" height="106" rx="5" fill="#edf2f4" stroke="#172e33" stroke-width="1.4" />
+          <circle cx="275" cy="196" r="18" fill="#fdf2ec" stroke="#b84a1e" stroke-width="1.6" />
+          <text x="275" y="200" text-anchor="middle" fill="#b84a1e" font-size="12" font-weight="700">ID 4</text>
+          <rect x="233" y="128" width="84" height="22" rx="3" fill="#d9e1e4" stroke="#172e33" />
+          <text x="275" y="143" text-anchor="middle" fill="#172e33" font-size="11.5" font-weight="700">18 덮개 (M3×12×2)</text>
+          <rect x="314" y="146" width="13" height="28" rx="2" fill="#fdf2ec" stroke="#b84a1e" stroke-width="1.5" />
+          <text x="320" y="138" text-anchor="middle" fill="#b84a1e" font-size="10.5" font-weight="700">6×12</text>
+          <rect x="336" y="136" width="66" height="84" rx="4" fill="#eaf4f1" stroke="#197d71" stroke-width="1.6" />
+          <rect x="338" y="156" width="12" height="20" rx="2" fill="#b84a1e" fill-opacity="0.35" stroke="#b84a1e" />
+          <rect x="338" y="182" width="12" height="20" rx="2" fill="#172e33" fill-opacity="0.25" stroke="#172e33" />
+          <rect x="388" y="145" width="14" height="16" rx="2" fill="#172e33" />
+          <rect x="388" y="166" width="14" height="16" rx="2" fill="#197d71" />
+          <rect x="376" y="188" width="26" height="20" rx="2" fill="#0f2524" />
+          <text x="369" y="130" text-anchor="middle" fill="#172e33" font-size="11.5" font-weight="700">Waveshare (M2×5 ×4)</text>
+          <line x1="402" y1="153" x2="446" y2="153" stroke="#172e33" stroke-width="2" />
+          <polygon points="452,153 443,148 443,158" fill="#172e33" />
+          <text x="458" y="157" fill="#172e33" font-size="11.5" font-weight="700">USB-C (+X)</text>
+          <line x1="402" y1="198" x2="446" y2="198" stroke="#b84a1e" stroke-width="2.2" />
+          <polygon points="452,198 443,193 443,203" fill="#b84a1e" />
+          <text x="458" y="202" fill="#b84a1e" font-size="11.5" font-weight="700">6V DC (+X)</text>
+          <text x="458" y="178" fill="#5f737b" font-size="11">단자대 · 선은 뒤로 돌림</text>
+          <text x="295" y="340" text-anchor="middle" fill="#5f737b" font-size="12">왼쪽 3P 포트(Port 1·2)가 6×12 구멍 바로 옆 · 나사 머리↔부품 최소 0.95 mm</text>
+        `
+      },
+      {
+        num: 5, short: "목 상하·45° 홈", title: "Step 5 · 21번 척추 45° 대각선 결합 & 19·20 목 기둥 완성 (핵심!)",
+        badge: "3단계 순서 엄수", tool: "2.0 mm L-렌치",
+        hw: ["19 중간기둥", "20 상하고정바", "21 메인척추", "ID 5 STS3215 + 양쪽 혼", "M3×6 ×12", "M3×12 ×2 + 너트 ×2"],
+        desc: "오른쪽 원판보다 0.55 mm 튀어나온 아이들러 축 끝이 안 걸리도록, 반드시 아래 3단계 순서대로 (21번+ID 5)를 먼저 묶은 뒤 19번 기둥에 내려 꽂습니다.",
+        warn: "21번 척추를 위에서 수직으로 내리면 0.55 mm 축 끝에 걸립니다. 반드시 오른쪽 팔 안쪽 45° 홈 방향(앞·위 → 뒤·아래)으로 밀어 끼운 뒤 M3×6 8개를 조이세요.",
+        checks: [
+          "[1단계] ID 5 (STS3215) 양쪽에 알루미늄 원판 혼 2개를 미리 장착 (중립 2048 확인)",
+          "[1단계] 21번 척추를 앞·위에서 뒤·아래 45° 대각선으로 밀어 오른쪽 축 끝 통과(+0.20 mm) → 양쪽 M3×6 8개 체결",
+          "[2단계] 19번 기둥 뒤쪽 포획 홈 2곳에 M3 일반너트 2개 삽입 → (21번+ID 5)를 19번 포켓에 수직 하강 (커넥터 +X 개방)",
+          "[3단계] 20번 L자 상하 고정바를 뒤에서 수평 삽입하고 M3×12 2개로 잠금 (위쪽 이탈 100% 차단)",
+          "완성된 19번 기둥 하단 플랜지를 ID 4 원판 혼 위에 올리고, 오픈 아치로 2.0 mm L-렌치를 넣어 M3×6 4개 체결"
+        ],
+        draw: () => `
+          <text x="300" y="24" text-anchor="middle" fill="#172e33" font-size="13" font-weight="700">목 상하부 3단계 조립 순서 (Rev4 45° 조립 홈)</text>
+          <rect x="18" y="42" width="180" height="275" rx="8" fill="#ffffff" stroke="#197d71" stroke-width="1.5" />
+          <text x="108" y="64" text-anchor="middle" fill="#197d71" font-size="12.2" font-weight="700">① 21번을 45° 대각선 슬라이드</text>
+          <circle cx="108" cy="175" r="46" fill="#eaf4f1" stroke="#172e33" stroke-width="1.3" />
+          <g transform="translate(108,175) rotate(45)">
+            <rect x="0" y="-14" width="52" height="28" fill="#ffffff" stroke="#b84a1e" stroke-width="1.4" stroke-dasharray="3 2" />
+          </g>
+          <circle cx="108" cy="175" r="14" fill="#ffffff" stroke="#172e33" />
+          <circle cx="108" cy="144" r="5" fill="#ffffff" stroke="#172e33" />
+          <circle cx="108" cy="206" r="5" fill="#ffffff" stroke="#172e33" />
+          <circle cx="77" cy="175" r="5" fill="#ffffff" stroke="#172e33" />
+          <circle cx="139" cy="175" r="5" fill="#ffffff" stroke="#172e33" />
+          <line x1="158" y1="225" x2="122" y2="189" stroke="#b84a1e" stroke-width="2.5" />
+          <polygon points="118,185 127,187 121,193" fill="#b84a1e" />
+          <text x="108" y="260" text-anchor="middle" fill="#172e33" font-size="12">45° 홈 (+0.20 mm 여유)</text>
+          <text x="108" y="280" text-anchor="middle" fill="#5f737b" font-size="12">안착 후 M3×6 ×8 체결</text>
+
+          <rect x="210" y="42" width="180" height="275" rx="8" fill="#ffffff" stroke="#d9e1e4" />
+          <text x="300" y="64" text-anchor="middle" fill="#172e33" font-size="12.2" font-weight="700">② (21+ID 5) 수직 하강</text>
+          <rect x="268" y="88" width="64" height="72" rx="4" fill="#edf2f4" stroke="#172e33" />
+          <text x="300" y="128" text-anchor="middle" fill="#172e33" font-size="12" font-weight="700">21 + ID 5</text>
+          <line x1="300" y1="166" x2="300" y2="202" stroke="#197d71" stroke-width="2.4" />
+          <polygon points="300,208 294,198 306,198" fill="#197d71" />
+          <path d="M 250 212 L 266 212 L 266 266 L 334 266 L 334 212 L 350 212 L 350 284 L 250 284 Z" fill="#eaf4f1" stroke="#172e33" />
+          <text x="300" y="304" text-anchor="middle" fill="#5f737b" font-size="12">19번 기둥 포켓에 안착</text>
+
+          <rect x="402" y="42" width="180" height="275" rx="8" fill="#ffffff" stroke="#d9e1e4" />
+          <text x="492" y="64" text-anchor="middle" fill="#172e33" font-size="12.2" font-weight="700">③ 20번 L자 고정바 잠금</text>
+          <rect x="444" y="138" width="52" height="92" rx="4" fill="#edf2f4" stroke="#172e33" />
+          <path d="M 526 122 L 552 122 L 552 240 L 534 240 L 534 138 L 526 138 Z" fill="#fdf2ec" stroke="#b84a1e" stroke-width="1.5" />
+          <line x1="566" y1="184" x2="536" y2="184" stroke="#b84a1e" stroke-width="2.4" />
+          <polygon points="530,184 540,178 540,190" fill="#b84a1e" />
+          <text x="492" y="268" text-anchor="middle" fill="#172e33" font-size="12">뒤에서 수평 삽입 → M3×12×2</text>
+          <text x="492" y="288" text-anchor="middle" fill="#5f737b" font-size="12">L자 후크로 상단 이탈 차단</text>
+        `
+      },
+      {
+        num: 6, short: "척추+눈턱 합체", title: "Step 6 · 머리 척추(21) ↔ 턱 브릿지(12) ↔ 눈 프레임(01) 3층 샌드위치 체결",
+        badge: "M3×20 통일", tool: "2.0 mm 렌치",
+        hw: ["조립된 눈 모듈", "조립된 턱 모듈", "21 머리 척추", "ISO 7380 M3×20 ×2"],
+        desc: "눈·턱 모듈과 목 척추를 보유 규격 ISO 7380 M3×20 둥근머리 볼트 2개로 3층 관통 결합합니다. 21번 뒤쪽 Ø8 평받침(+1.30 mm) 덕분에 타이바 간섭 없이 딱 맞습니다.",
+        warn: "21번 뒤쪽 두 곳에 +1.30 mm 원형 평받침이 올라와 있어 M3×20을 조여도 앞쪽 너트 밖으로 +0.65 mm만 돌출되며 눈 타이바와 최소 0.72 mm가 확보됩니다.",
+        checks: [
+          "01 눈 프레임 앞쪽 리브 2곳에 M3 일반너트 2개가 제대로 들어 있는지 확인",
+          "21번 척추 중앙 선반(Z=194.75) 위에 12 턱 브릿지 + 01 눈 프레임을 순서대로 밀착",
+          "뒤쪽(+Y) Ø8 평받침 2곳에서 ISO 7380 M3×20 둥근머리 볼트 2개를 2.0 mm 렌치로 직선 진입해 3층 관통 체결",
+          "눈을 아래+대각선(P=+16°, Y=+10°)으로 움직여 타이바가 볼트 끝과 걸리지 않는지 확인 (최소 0.72 mm)"
+        ],
+        draw: () => `
+          <text x="300" y="26" text-anchor="middle" fill="#172e33" font-size="13" font-weight="700">3층 관통 샌드위치 체결 (측면 단면 · M3×20 + 21번 Ø8 평받침)</text>
+          <rect x="130" y="96" width="90" height="145" rx="6" fill="#ffffff" stroke="#172e33" stroke-width="1.4" />
+          <text x="175" y="122" text-anchor="middle" fill="#172e33" font-size="12.5" font-weight="700">01 눈 프레임</text>
+          <text x="175" y="224" text-anchor="middle" fill="#5f737b" font-size="11.5">포획 너트 리브</text>
+          <rect x="224" y="106" width="96" height="135" rx="6" fill="#edf2f4" stroke="#172e33" stroke-width="1.4" />
+          <text x="272" y="132" text-anchor="middle" fill="#172e33" font-size="12.5" font-weight="700">12 턱 브릿지</text>
+          <rect x="324" y="84" width="84" height="178" rx="6" fill="#eaf4f1" stroke="#197d71" stroke-width="1.4" />
+          <rect x="408" y="148" width="16" height="48" rx="3" fill="#197d71" fill-opacity="0.28" stroke="#197d71" stroke-width="1.4" />
+          <text x="366" y="110" text-anchor="middle" fill="#172e33" font-size="12.5" font-weight="700">21 메인 척추</text>
+          <text x="416" y="140" text-anchor="middle" fill="#197d71" font-size="10.5" font-weight="700">+1.30</text>
+          <rect x="224" y="241" width="100" height="21" rx="3" fill="#eaf4f1" stroke="#197d71" />
+          <text x="274" y="256" text-anchor="middle" fill="#5f737b" font-size="11">하중 지지 선반</text>
+          <rect x="424" y="156" width="14" height="32" rx="5" fill="#b84a1e" />
+          <rect x="148" y="166" width="276" height="12" fill="#b84a1e" fill-opacity="0.88" />
+          <rect x="152" y="156" width="24" height="32" rx="3" fill="#ffffff" stroke="#172e33" stroke-width="1.8" />
+          <text x="164" y="176" text-anchor="middle" fill="#172e33" font-size="11" font-weight="700">너트</text>
+          <line x1="528" y1="172" x2="448" y2="172" stroke="#b84a1e" stroke-width="2.4" />
+          <polygon points="442,172 452,166 452,178" fill="#b84a1e" />
+          <text x="506" y="154" text-anchor="middle" fill="#b84a1e" font-size="12.5" font-weight="700">M3×20 ×2</text>
+          <text x="506" y="196" text-anchor="middle" fill="#5f737b" font-size="12">둥근머리 통일</text>
+          <text x="300" y="305" text-anchor="middle" fill="#5f737b" font-size="12">← 앞쪽 (−Y · 너트 밖 +0.65 mm, 타이바 최소 0.72 mm)  |  뒤쪽 (+Y) →</text>
+        `
+      },
+      {
+        num: 7, short: "카메라·앞해골·턱", title: "Step 7 · 카메라 장착 + 22 앞해골 (−10 mm 진입) + 24 아래턱 43° 삽입",
+        badge: "외피 결합", tool: "1.3 / 2.0 mm",
+        hw: ["22 앞해골", "24 아래턱", "32×32 카메라", "M2×5 ×4", "M3×12 ×3 + 너트 ×7", "M3×20 ×4 + 록너트 ×4"],
+        desc: "앞해골(22)에 카메라와 포획 너트 7개를 먼저 채워 두고, 약 10 mm 낮춰 밀어 안구를 통과한 뒤 위로 올려 고정하고 마지막에 아래턱(24)을 43°로 끼웁니다.",
+        warn: "① 22 앞해골을 곧장 수평으로 밀면 귀뒤 보스가 양쪽 안구에 걸립니다. 반드시 약 10 mm 낮춘 채 뒤로 밀어 안구를 지난 뒤 위로 올려 안착하세요. ② 24 아래턱은 턱 암을 +18° 연 채 앞·아래 43°로 삽입합니다.",
+        checks: [
+          "22 앞해골 코 안쪽 보스 4개에 32×32 UVC 카메라를 M2×5 4개로 직결",
+          "22 앞해골 안쪽 포획 홈 7곳(귀뒤 2 · 정수리 1 · 뒤덮개 혀 4)에 M3 일반너트 7개 삽입",
+          "22 앞해골을 약 10 mm 낮춘 상태로 뒤로 밀어 양쪽 안구를 통과한 뒤 위로 올려 21 척추에 밀착",
+          "뒤쪽(+Y)에서 21 척추 귀뒤 2곳(Z=187.5) + 정수리 1곳에 M3×12 둥근머리 3개 체결",
+          "13·14 턱 암을 +18°로 벌린 채 24 아래턱을 앞·아래 43°로 밀어 끼우고 뺨 M3×20 ×4 + 록너트 ×4 체결"
+        ],
+        draw: () => `
+          <text x="300" y="24" text-anchor="middle" fill="#172e33" font-size="13" font-weight="700">앞해골 (−10 mm 진입) &amp; 아래턱 43° 슬라이드 조립</text>
+          <path d="M 155 245 C 125 180, 145 72, 265 62 C 335 56, 372 108, 372 195 L 372 248 L 245 248 Z" fill="#ffffff" stroke="#172e33" stroke-width="1.5" />
+          <text x="242" y="138" text-anchor="middle" fill="#172e33" font-size="12.5" font-weight="700">22 앞해골</text>
+          <circle cx="350" cy="76" r="6" fill="#197d71" />
+          <text x="412" y="80" fill="#197d71" font-size="12" font-weight="700">정수리 M3×12 (1곳)</text>
+          <circle cx="350" cy="192" r="6" fill="#197d71" />
+          <text x="412" y="196" fill="#197d71" font-size="12" font-weight="700">귀뒤 M3×12 (좌우 2곳)</text>
+          <path d="M 55 150 L 112 150 L 112 118" fill="none" stroke="#197d71" stroke-width="2.4" />
+          <polygon points="112,112 106,122 118,122" fill="#197d71" />
+          <text x="80" y="102" text-anchor="middle" fill="#197d71" font-size="11.5" font-weight="700">10mm 낮춰 진입→올림</text>
+          <rect x="148" y="176" width="28" height="36" rx="3" fill="#172e33" fill-opacity="0.25" stroke="#172e33" />
+          <text x="116" y="198" text-anchor="end" fill="#5f737b" font-size="11.5">카메라(M2×5×4)</text>
+          <g transform="translate(-38, 38)">
+            <path d="M 178 242 L 296 242 L 320 198 L 348 210 L 315 282 L 195 282 Z" fill="#fdf2ec" stroke="#b84a1e" stroke-width="1.6" />
+            <text x="258" y="268" text-anchor="middle" fill="#b84a1e" font-size="12.5" font-weight="700">24 아래턱 (M3×20 ×4)</text>
+          </g>
+          <line x1="168" y1="306" x2="220" y2="256" stroke="#b84a1e" stroke-width="2.5" />
+          <polygon points="225,251 215,254 221,260" fill="#b84a1e" />
+          <text x="128" y="328" text-anchor="middle" fill="#b84a1e" font-size="12" font-weight="700">43° 대각선 삽입 (+18° 개구)</text>
+        `
+      },
+      {
+        num: 8, short: "배선·통전·뒤덮개", title: "Step 8 · 통일 배선(분배 보드 2개) + 6.0V 벤치 점검 + 23 뒤해골 마감",
+        badge: "최종 시운전", tool: "2.0 mm 렌치",
+        hw: ["23 뒤해골 덮개", "M3×12 ×4", "1:5 분배 보드 ×2", "25 cm · 40 cm 연장선", "USB-C + 카메라 USB + 6V 5A"],
+        desc: "뒤해골을 닫기 전에 Port 1(목 데크 분배)과 Port 2(머리 후면 1:5 분배)를 연결하고, 6.0V 시험 전원으로 6축 전류·전압·동작을 확인한 뒤 마지막에 23 뒤해골을 닫습니다.",
+        warn: "눈꺼풀(ID 3) 깜빡임 ≥ 0.30초, 턱(ID 6) 닫힘 영점 +1.5° 설정 필수! 6축 동시 가감속 시 공급 전류·말단 전압·리셋 여부를 확인하고, ST+SC 혼합 오류가 있으면 Port 2의 40 cm 선만 별도 어댑터로 분리하세요.",
+        checks: [
+          "Port 1(상단 좌측 · 목 ST): Adapter Port 1 → 데크 1:5 분배 보드 → ID 4(6×12 구멍 1줄 통과, 15 cm) + ID 5(목 뒤 25 cm 선)",
+          "Port 2(하단 좌측 · 머리 SC): Adapter Port 2 → 목 뒤 40 cm 선 → 머리 후면 1:5 분배 보드 → 4× SCS0009 고정 리드(ID 6, 2, 3, 1)",
+          "카메라 USB 선도 목 뒤 한 다발로 내려와(19번 매립 타이 홈 1곳 선택 사용) 바닥 위 데크 뒤로 배출, 어댑터 USB-C/6V DC는 오른쪽(+X)에서 뒤로 돌림",
+          "6.0V 5A 시험 전원 투입 → 저속 6축 개별/동시 구동, 리미트(±25/±20/0~58/+1.5~18/±45/±20°), 말단 전압·전류 확인",
+          "이상 없으면 23 뒤해골 정비덮개를 씌우고 양측 원형 자리 4곳에 M3×12 둥근머리 4개 체결 완료"
+        ],
+        draw: () => `
+          <text x="300" y="26" text-anchor="middle" fill="#172e33" font-size="13" font-weight="700">뒤해골(23) 개방 상태 배선 정리 &amp; 4점 측면 마감</text>
+          <rect x="85" y="54" width="180" height="236" rx="12" fill="#ffffff" stroke="#172e33" stroke-width="1.4" />
+          <text x="175" y="80" text-anchor="middle" fill="#172e33" font-size="12.5" font-weight="700">앞해골 + 6축 구동부</text>
+          <text x="175" y="114" text-anchor="middle" fill="#5f737b" font-size="12">• 머리 후면 1:5 분배 보드</text>
+          <text x="175" y="138" text-anchor="middle" fill="#5f737b" font-size="12">• 목 뒤 매립 타이 홈 1곳(선택)</text>
+          <text x="175" y="162" text-anchor="middle" fill="#5f737b" font-size="12">• 고개 숙임 여유 루프</text>
+          <rect x="112" y="196" width="126" height="64" rx="6" fill="#eaf4f1" stroke="#197d71" />
+          <text x="175" y="224" text-anchor="middle" fill="#197d71" font-size="12" font-weight="700">통전·전류 벤치 점검</text>
+          <text x="175" y="244" text-anchor="middle" fill="#5f737b" font-size="11.5">6축 리미트·말단 전압 확인</text>
+          <path d="M 380 62 C 470 62, 515 115, 515 178 C 515 242, 468 286, 380 286 Z" fill="#edf2f4" stroke="#172e33" stroke-width="1.5" />
+          <text x="444" y="178" text-anchor="middle" fill="#172e33" font-size="12.5" font-weight="700">23 뒤해골 덮개</text>
+          <line x1="364" y1="175" x2="288" y2="175" stroke="#197d71" stroke-width="2.5" />
+          <polygon points="282,175 292,169 292,181" fill="#197d71" />
+          <circle cx="394" cy="108" r="5.5" fill="#197d71" />
+          <circle cx="394" cy="238" r="5.5" fill="#197d71" />
+          <text x="444" y="202" text-anchor="middle" fill="#197d71" font-size="12" font-weight="700">측면 M3×12 ×4 (정비 개폐)</text>
+          <text x="300" y="324" text-anchor="middle" fill="#5f737b" font-size="12">앞해골 외면 구멍 0개 · 정비는 뒤덮개 볼트 4개만 풀면 내부 전체 접근 가능</text>
+        `
+      }
+    ];
+
+    const wireNodes = {
+      pc: {
+        title: "호스트 PC (얼굴 추적 · 6축 제어)", id: "USB ×2",
+        html: `<p><strong>연결선 2개:</strong> ① 카메라 USB-A (얼굴 좌표 인식), ② Waveshare 어댑터 USB-C (시리얼 1 Mbps).</p>
+               <p><strong>혼합 버스 유의:</strong> <code>ID 4·5</code>는 STS(Little-Endian 12-bit), <code>ID 1·2·3·6</code>은 SCS(Big-Endian 10-bit)입니다. 벤치에서 ST 1대 + SC 1대 혼합 읽기/쓰기를 먼저 확인하고, 누락이 있으면 Port 2 머리선(40 cm)을 별도 어댑터로 분리합니다.</p>`
+      },
+      psu: {
+        title: "6.0V 5A DC 전원 어댑터 (시험 전원 후보)", id: "6.0V · 30W",
+        html: `<p><strong>선정 이유:</strong> <code>SCS0009</code> 정격 상한(6.0V)과 <code>STS3215-C001</code> 동작 전압(6.0~7.4V)이 겹치는 단일 계통입니다. 전용 6.0V MuJoCo에서 목 상하 정상 피크 19.3% / RMS 57.0%로 토크 통과했습니다.</p>
+               <p><strong>벤치 실측 필수:</strong> 6V 정격 전류 합은 <code>2.6 A</code>(전 축 동시 고착 공칭 합 <code>8 A</code>)입니다. 실제 기동·동시 가감속 시 전류, 말단 서보 전압, 리셋 여부를 확인하세요.</p>`
+      },
+      adapter: {
+        title: "Waveshare Bus Servo Adapter (A)", id: "SKU 25514",
+        html: `<p><strong>공식 STEP 장착 방향:</strong> <code>17번 바닥받침</code> 우측 뒤 보스 4개(28×37 mm)에 <code>M2×5</code> 4개로 직결합니다. <strong>왼쪽(−X, 6×12 구멍 쪽)이 3핀 서보 포트 2개</strong>, <strong>오른쪽(+X 바깥)이 USB-C · 단자대 · 6V DC5521</strong>입니다.</p>
+               <p><strong>필수 점퍼:</strong> 반드시 <strong>B (USB-SERVO)</strong>에 꽂아 주세요. 두 포트는 DATA·전원을 공유합니다.</p>`
+      },
+      cam: {
+        title: "32×32 mm UVC USB 카메라 (M12 렌즈)", id: "USB-UVC",
+        html: `<p><strong>장착 위치:</strong> <code>22 앞해골</code> 코 안쪽 일체형 보스 4개에 <code>M2×5</code> 4개 직결.</p>
+               <p><strong>배선 경로:</strong> 카메라 뒤쪽 10 mm 여유 공간 → 우측(+X) 저층 통로 → 목 뒤 한 다발 → 바닥 위 데크 뒤로 배출.</p>`
+      },
+      hub_neck: {
+        title: "목 데크 3핀 패시브 분배 보드 (1:3 / 1:5)", id: "Port 1 분배",
+        html: `<p><strong>역할:</strong> <code>Adapter Port 1</code>(상단 좌측)에서 나와 데크 위 <code>6×12</code> 출구 옆에서 <strong>ID 4(기본 15 cm 선 1줄)</strong>와 <strong>ID 5(25 cm 연장선)</strong>로 분기합니다.</p>
+               <p><strong>장점:</strong> 바닥 <code>6×12 mm</code> 구멍에는 ID 4 선 <strong>딱 1줄만</strong> 통과하므로 선 꺾임·겹침이 없습니다.</p>`
+      },
+      hub_head: {
+        title: "머리 후면 3핀 패시브 1:5 분배 보드", id: "Port 2 분배",
+        html: `<p><strong>역할:</strong> <code>SCS0009</code>는 고정 리드 방식이라 뒤해골 안쪽에 작은 1:5 패시브 분배 보드를 두고 <code>ID 6, 2, 3, 1</code> 4개 리드를 모두 꽂습니다.</p>
+               <p><strong>연결:</strong> <code>Adapter Port 2</code>(하단 좌측)에서 목 뒤로 올라오는 <strong>40 cm 연장선 1줄</strong>만 꽂으면 끝입니다. (ST/SC 버스 분리 시 이 선 1개만 별도 어댑터로 이동)</p>`
+      },
+      id4: {
+        title: "ID 4 · 목 좌우 (FEETECH STS3215-C001)", id: "Port 1 · STS",
+        html: `<p><strong>역할:</strong> 머리 전체 좌우 회전 (<strong>±45°</strong>, 물리 멈춤턱 ±47.5°). <strong>6.0V 부하:</strong> 피크 4.2% / RMS 9.6%.</p>
+               <p><strong>배선:</strong> 기본 15 cm 3핀 선 1줄만 17번 바닥 <code>6×12 mm</code> 구멍(최소 0.65 mm 여유)으로 올려 데크 분배 보드에 연결합니다.</p>`
+      },
+      id5: {
+        title: "ID 5 · 목 상하 (FEETECH STS3215-C001)", id: "Port 1 · STS",
+        html: `<p><strong>역할:</strong> 고개 끄덕임 (<strong>±20°</strong>, 물리 멈춤턱 ±24.0°). <strong>6.0V 부하:</strong> 정상 피크 19.3% / RMS 57.0% (솔리드 최악 81.8% PASS).</p>
+               <p><strong>배선:</strong> 오른쪽(+X) 개방 포트에서 <strong>25 cm 연장선</strong>으로 목 뒤를 내려와 데크 분배 보드에 연결합니다.</p>`
+      },
+      id6: {
+        title: "ID 6 · 아래턱 (Feetech SCS0009)", id: "Port 2 · SCS",
+        html: `<p><strong>역할:</strong> 평면 4절 링크로 아래턱 개폐 (<strong>+1.5° ~ +18°</strong>, 닫힘 영점 +1.5° 권장). <strong>6.0V 부하:</strong> 피크 16.7% / RMS 30.8%.</p>
+               <p><strong>배선:</strong> 고정 리드를 크랭크 뒤쪽 여유 공간으로 돌려 머리 후면 1:5 분배 보드에 직결합니다.</p>`
+      },
+      id2: {
+        title: "ID 2 · 눈 상하 (Feetech SCS0009)", id: "Port 2 · SCS",
+        html: `<p><strong>역할:</strong> 우측 4절 링크로 안구+요람 상하 틸트 (<strong>±20°</strong>). <strong>6.0V 부하:</strong> 피크 8.8% / RMS 12.2%.</p>`
+      },
+      id3: {
+        title: "ID 3 · 눈꺼풀 (Feetech SCS0009)", id: "Port 2 · SCS",
+        html: `<p><strong>역할:</strong> 좌측 4절 링크로 일체형 바이저 깜빡임 (<strong>0° ~ 58°</strong>). <strong>필수 규칙:</strong> 깜빡임 시간 ≥ 0.30초 (600°/s 이내).</p>`
+      },
+      id1: {
+        title: "ID 1 · 눈 좌우 (Feetech SCS0009)", id: "Port 2 · SCS",
+        html: `<p><strong>역할:</strong> 요람 탑재형 평행사변형 좌우 시선 (<strong>±25°</strong>). 왼쪽(−X) 와이어 출구 아래에 U자 여유 루프를 남겨 머리 후면 1:5 분배 보드에 직결합니다.</p>`
+      }
+    };
+
+    let curStep = 0, curNode = "adapter";
+
+    function updateProgress() {
+      let done = 0;
+      steps.forEach(s => { if (s.checks.every((_, idx) => !!saved[s.num + "_" + idx])) done++; });
+      document.getElementById("progPill").textContent = "완료 " + done + " / " + steps.length + "단계";
+    }
+
+    function renderAssy() {
+      const s = steps[curStep];
+      const bar = document.getElementById("stepTabs");
+      bar.innerHTML = "";
+      steps.forEach((st, i) => {
+        const allDone = st.checks.every((_, idx) => !!saved[st.num + "_" + idx]);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "step-tab" + (i === curStep ? " active" : "") + (allDone ? " done" : "");
+        btn.innerHTML = '<span class="num">' + (allDone ? "✓" : st.num) + '</span><span>' + st.short + '</span>';
+        btn.addEventListener("click", () => { curStep = i; renderAssy(); });
+        bar.appendChild(btn);
+      });
+      document.getElementById("sTitle").textContent = s.title;
+      document.getElementById("sBadge").textContent = s.badge;
+      document.getElementById("sTool").textContent = s.tool;
+      document.getElementById("sDesc").textContent = s.desc;
+      document.getElementById("sWarn").innerHTML = "<strong>주의:</strong> " + s.warn;
+      document.getElementById("assySvg").innerHTML = s.draw();
+      document.getElementById("sHw").innerHTML = s.hw.map((h, i) => '<span class="hw-tag' + (i === 0 ? ' key' : '') + '">' + h + '</span>').join("");
+
+      const ul = document.getElementById("sChecks");
+      ul.innerHTML = "";
+      s.checks.forEach((txt, idx) => {
+        const k = s.num + "_" + idx;
+        const checked = !!saved[k];
+        const li = document.createElement("li");
+        li.className = "chk-item" + (checked ? " checked" : "");
+        li.innerHTML = '<input type="checkbox" ' + (checked ? "checked" : "") + '><span>' + txt + '</span>';
+        li.addEventListener("click", ev => {
+          const inp = li.querySelector("input");
+          if (ev.target.tagName !== "INPUT") inp.checked = !inp.checked;
+          saved[k] = inp.checked;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (e) {}
+          renderAssy();
+        });
+        ul.appendChild(li);
+      });
+      document.getElementById("prevBtn").disabled = curStep === 0;
+      document.getElementById("nextBtn").disabled = curStep === steps.length - 1;
+      updateProgress();
+    }
+
+    function renderWire() {
+      const sel = curNode;
+      const strokeOf = k => sel === k ? "#197d71" : "#172e33";
+      const fillOf = (k, def) => sel === k ? "#eaf4f1" : def;
+
+      document.getElementById("wireSvg").innerHTML = `
+        <path d="M 112 58 L 260 58 L 260 40 L 460 40" fill="none" stroke="#5f737b" stroke-width="2" stroke-dasharray="5 3" />
+        <text x="355" y="33" text-anchor="middle" fill="#5f737b" font-size="11">카메라 USB-A (목 뒤 다발 → 데크 위 후면 배출)</text>
+        <path d="M 112 78 L 154 78 L 154 148 L 184 148" fill="none" stroke="#172e33" stroke-width="2.2" />
+        <text x="148" y="130" text-anchor="end" fill="#5f737b" font-size="11">USB-C (+X)</text>
+        <path d="M 112 204 L 184 204" fill="none" stroke="#b84a1e" stroke-width="2.6" />
+        <text x="148" y="196" text-anchor="middle" fill="#b84a1e" font-size="11" font-weight="700">6.0V 5A (+X)</text>
+
+        <path d="M 326 208 L 352 208 L 352 254" fill="none" stroke="#b84a1e" stroke-width="2.4" />
+        <path d="M 304 294 L 246 294 L 246 318" fill="none" stroke="#b84a1e" stroke-width="2.2" />
+        <path d="M 398 294 L 444 294 L 444 338 L 460 338" fill="none" stroke="#b84a1e" stroke-width="2.2" />
+        <text x="342" y="238" text-anchor="end" fill="#b84a1e" font-size="11" font-weight="700">Port 1 (목 ST)</text>
+        <text x="238" y="309" text-anchor="end" fill="#b84a1e" font-size="10.5">15cm (6×12 1줄)</text>
+        <text x="438" y="328" text-anchor="end" fill="#b84a1e" font-size="10.5">25cm 연장</text>
+
+        <path d="M 326 154 L 358 154" fill="none" stroke="#197d71" stroke-width="2.2" />
+        <text x="342" y="144" text-anchor="middle" fill="#197d71" font-size="10.5" font-weight="700">Port 2</text>
+        <text x="342" y="170" text-anchor="middle" fill="#5f737b" font-size="10">40cm</text>
+        <path d="M 436 154 L 448 154 L 448 108 L 460 108" fill="none" stroke="#197d71" stroke-width="1.9" />
+        <path d="M 448 154 L 460 158" fill="none" stroke="#197d71" stroke-width="1.9" />
+        <path d="M 448 154 L 448 208 L 460 208" fill="none" stroke="#197d71" stroke-width="1.9" />
+        <path d="M 448 208 L 448 258 L 460 258" fill="none" stroke="#197d71" stroke-width="1.9" />
+
+        <g class="node-hit" data-node="pc"><rect x="16" y="38" width="96" height="58" rx="8" fill="${fillOf('pc','#ffffff')}" stroke="${strokeOf('pc')}" stroke-width="1.5" /><text x="64" y="64" text-anchor="middle" fill="#172e33" font-size="12.5" font-weight="700">PC</text><text x="64" y="82" text-anchor="middle" fill="#5f737b" font-size="11">얼굴추적·제어</text></g>
+        <g class="node-hit" data-node="psu"><rect x="16" y="172" width="96" height="62" rx="8" fill="${fillOf('psu','#fdf2ec')}" stroke="${strokeOf('psu')}" stroke-width="1.6" /><text x="64" y="199" text-anchor="middle" fill="#b84a1e" font-size="12.5" font-weight="700">6.0V 5A</text><text x="64" y="218" text-anchor="middle" fill="#5f737b" font-size="10.5">시험전원 (DC+)</text></g>
+        <g class="node-hit" data-node="adapter"><rect x="184" y="128" width="142" height="102" rx="8" fill="${fillOf('adapter','#eaf4f1')}" stroke="${strokeOf('adapter')}" stroke-width="1.8" /><text x="255" y="154" text-anchor="middle" fill="#172e33" font-size="12" font-weight="700">Waveshare Adapter(A)</text><text x="255" y="174" text-anchor="middle" fill="#197d71" font-size="11.5" font-weight="700">점퍼 B (USB-SERVO)</text><text x="255" y="194" text-anchor="middle" fill="#5f737b" font-size="10.5">USB/DC 우(+X) · 3P 좌(−X)</text><text x="255" y="214" text-anchor="middle" fill="#5f737b" font-size="10.5">17번 바닥 우측 뒤 M2×5×4</text></g>
+        <g class="node-hit" data-node="hub_neck"><rect x="304" y="254" width="94" height="54" rx="7" fill="${fillOf('hub_neck','#fdf2ec')}" stroke="${strokeOf('hub_neck')}" stroke-width="1.5" /><text x="351" y="276" text-anchor="middle" fill="#172e33" font-size="11.5" font-weight="700">목 데크 분배</text><text x="351" y="294" text-anchor="middle" fill="#5f737b" font-size="10.5">1:5 패시브 허브</text></g>
+        <g class="node-hit" data-node="hub_head"><rect x="358" y="124" width="78" height="60" rx="7" fill="${fillOf('hub_head','#ffffff')}" stroke="${strokeOf('hub_head')}" stroke-width="1.5" /><text x="397" y="148" text-anchor="middle" fill="#172e33" font-size="11.5" font-weight="700">머리 후면</text><text x="397" y="164" text-anchor="middle" fill="#172e33" font-size="11">1:5 분배</text><text x="397" y="178" text-anchor="middle" fill="#5f737b" font-size="9.5">(뒤해골 내부)</text></g>
+        <g class="node-hit" data-node="cam"><rect x="460" y="18" width="164" height="44" rx="8" fill="${fillOf('cam','#ffffff')}" stroke="${strokeOf('cam')}" stroke-width="1.5" /><text x="542" y="38" text-anchor="middle" fill="#172e33" font-size="12" font-weight="700">32×32 UVC 카메라</text><text x="542" y="53" text-anchor="middle" fill="#5f737b" font-size="10.5">22 앞해골 코 안쪽 M2×5×4</text></g>
+        <g class="node-hit" data-node="id6"><rect x="460" y="86" width="164" height="42" rx="7" fill="${fillOf('id6','#ffffff')}" stroke="${strokeOf('id6')}" stroke-width="1.4" /><text x="542" y="105" text-anchor="middle" fill="#172e33" font-size="12" font-weight="700">ID 6 · 아래턱 (SCS0009)</text><text x="542" y="121" text-anchor="middle" fill="#5f737b" font-size="10.5">고정리드 · +1.5~+18° · 16.7%</text></g>
+        <g class="node-hit" data-node="id2"><rect x="460" y="136" width="164" height="42" rx="7" fill="${fillOf('id2','#ffffff')}" stroke="${strokeOf('id2')}" stroke-width="1.4" /><text x="542" y="155" text-anchor="middle" fill="#172e33" font-size="12" font-weight="700">ID 2 · 눈 상하 (SCS0009)</text><text x="542" y="171" text-anchor="middle" fill="#5f737b" font-size="10.5">고정리드 · ±20° · 8.8%</text></g>
+        <g class="node-hit" data-node="id3"><rect x="460" y="186" width="164" height="42" rx="7" fill="${fillOf('id3','#ffffff')}" stroke="${strokeOf('id3')}" stroke-width="1.4" /><text x="542" y="205" text-anchor="middle" fill="#172e33" font-size="12" font-weight="700">ID 3 · 눈꺼풀 (SCS0009)</text><text x="542" y="221" text-anchor="middle" fill="#5f737b" font-size="10.5">고정리드 · 0~58° (≥0.30s)</text></g>
+        <g class="node-hit" data-node="id1"><rect x="460" y="236" width="164" height="42" rx="7" fill="${fillOf('id1','#ffffff')}" stroke="${strokeOf('id1')}" stroke-width="1.4" /><text x="542" y="255" text-anchor="middle" fill="#172e33" font-size="12" font-weight="700">ID 1 · 눈 좌우 (SCS0009)</text><text x="542" y="271" text-anchor="middle" fill="#5f737b" font-size="10.5">고정리드 · ±25° · U자 루프</text></g>
+        <g class="node-hit" data-node="id4"><rect x="152" y="318" width="186" height="48" rx="7" fill="${fillOf('id4','#fdf2ec')}" stroke="${strokeOf('id4')}" stroke-width="1.5" /><text x="245" y="339" text-anchor="middle" fill="#172e33" font-size="12" font-weight="700">ID 4 · 목 좌우 (STS3215)</text><text x="245" y="356" text-anchor="middle" fill="#5f737b" font-size="10.5">STS 12b · ±45° · 6×12 구멍 1줄</text></g>
+        <g class="node-hit" data-node="id5"><rect x="460" y="318" width="164" height="48" rx="7" fill="${fillOf('id5','#fdf2ec')}" stroke="${strokeOf('id5')}" stroke-width="1.5" /><text x="542" y="339" text-anchor="middle" fill="#172e33" font-size="12" font-weight="700">ID 5 · 목 상하 (STS3215)</text><text x="542" y="356" text-anchor="middle" fill="#5f737b" font-size="10.5">STS 12b · ±20° · 6V 피크 19.3%</text></g>
+      `;
+      document.querySelectorAll("#wireSvg .node-hit").forEach(el => {
+        el.addEventListener("click", () => { curNode = el.getAttribute("data-node"); renderWire(); });
+      });
+      const info = wireNodes[curNode];
+      document.getElementById("wTitle").textContent = info.title;
+      document.getElementById("wId").textContent = info.id;
+      document.getElementById("wBody").innerHTML = info.html;
+    }
+
+    const modes = [["mAssy", "viewAssy"], ["mWire", "viewWire"], ["mBom", "viewBom"]];
+    function setMode(btnId) {
+      modes.forEach(([b, v]) => {
+        const on = b === btnId;
+        const btn = document.getElementById(b);
+        btn.classList.toggle("active", on);
+        btn.setAttribute("aria-selected", String(on));
+        document.getElementById(v).classList.toggle("hidden", !on);
+      });
+      if (btnId === "mWire") renderWire();
+    }
+    modes.forEach(([b]) => document.getElementById(b).addEventListener("click", () => setMode(b)));
+    document.getElementById("prevBtn").addEventListener("click", () => { if (curStep > 0) { curStep--; renderAssy(); } });
+    document.getElementById("nextBtn").addEventListener("click", () => { if (curStep < steps.length - 1) { curStep++; renderAssy(); } });
+
+    // Support URL hash #wiring or #bom directly!
+    if (location.hash === "#wiring") setMode("mWire");
+    else if (location.hash === "#bom") setMode("mBom");
+    renderAssy();
+    renderWire();
+  })();
+  </script>
+</body>
+</html>

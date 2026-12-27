@@ -1,0 +1,86 @@
+{
+  "source": "BoneHub/visible-human-3d-models (CC BY 4.0) 01_Male SKULL_CRANIAL_MAXILLA + SKULL_MANDIBLE",
+  "uniform_scale": 1.15,
+  "pitch_deg": -5.0,
+  "wall_thickness_mm": 4.6,
+  "y_split_mm": 11.8,
+  "jaw_rest_offset_deg": 0.0,
+  "orbit_left": [
+    -38.45,
+    -76.32,
+    198.09
+  ],
+  "orbit_right": [
+    38.45,
+    -76.32,
+    198.09
+  ],
+  "orbit_rim_y": -93.32,
+  "orbit_opening_wh": [
+    47.0,
+    47.0
+  ],
+  "nose_center": [
+    0.0,
+    -116.51,
+    165.06
+  ],
+  "nose_opening_wh": [
+    25.0,
+    37.0
+  ],
+  "jaw_condyle_left": [
+    -58.86,
+    -4.21,
+    176.76
+  ],
+  "jaw_condyle_right": [
+    58.86,
+    -4.21,
+    176.76
+  ],
+  "jaw_ramus_inner_x": 47.12,
+  "jaw_ramus_outer_x": 71.5,
+  "neck_opening_center_y": 11.79,
+  "skull_cg": [
+    0.0,
+    -4.03,
+    202.58
+  ],
+  "bounds_front": [
+    [
+      -77.26,
+      -116.51,
+      109.77
+    ],
+    [
+      77.26,
+      11.8,
+      317.07
+    ]
+  ],
+  "bounds_rear": [
+    [
+      -78.98,
+      11.8,
+      150.73
+    ],
+    [
+      78.98,
+      117.34,
+      316.83
+    ]
+  ],
+  "bounds_jaw": [
+    [
+      -71.5,
+      -92.29,
+      55.11
+    ],
+    [
+      71.5,
+      2.03,
+      178.74
+    ]
+  ]
+}
