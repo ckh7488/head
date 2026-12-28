@@ -863,8 +863,9 @@ def build_machined_front_and_rear_skulls_exact(export=True):
         for sgn in (-1.0, +1.0):
             fx0, fx1 = (x_tin, x_tout) if sgn > 0 else (-x_tout, -x_tin)
             ax0, ax1 = (x_tin, x_tout + 4.8) if sgn > 0 else (-(x_tout + 4.8), -x_tin)
-            anchor = box(ax0, ax1, +3.5, +11.4, zc - 5.2, zc + 5.2)
-            tongue = box(fx0, fx1, +9.0, +23.0, zc - 5.2, zc + 5.2)
+            z_lo = zc - 4.4 if zc == COVER_LO_Z else zc - 5.2
+            anchor = box(ax0, ax1, +3.5, +11.4, z_lo, zc + 5.2)
+            tongue = box(fx0, fx1, +9.0, +23.0, z_lo, zc + 5.2)
             t_bore = cyl(1.65, 16.0, ((x_tin - 2.0) * sgn, COVER_Y, zc), (sgn, 0, 0))
             # rot_deg=0.0 aligns 5.50 mm FLAT sides along Y slot walls (`COVER_Y ± 2.88`) -> 0.000 mm^3 smooth vertical drop-in!
             n_hex = make_hex_prism(5.75, 2.80, ((x_nin - 0.2) * sgn, COVER_Y, zc), (sgn, 0, 0), rot_deg=0.0)

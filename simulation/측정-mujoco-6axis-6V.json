@@ -8,8 +8,8 @@
     "noload_dps": 252.1
   },
   "masses_normal": {
-    "total_head_mass_g": 586.3,
-    "head_rigid_mass_g": 437.2,
+    "total_head_mass_g": 586.1,
+    "head_rigid_mass_g": 437.0,
     "head_rigid_com_mm": [
       -1.9,
       -0.9,
@@ -19,8 +19,8 @@
     "neck_col_mass_g": 134.0
   },
   "masses_heavy": {
-    "total_head_mass_g": 913.7,
-    "head_rigid_mass_g": 702.4,
+    "total_head_mass_g": 913.4,
+    "head_rigid_mass_g": 702.0,
     "head_rigid_com_mm": [
       -1.2,
       1.5,
@@ -44,7 +44,7 @@
       },
       "neckpitch": {
         "servo": "STS3215(6.0V)",
-        "peak_Nmm": 315.4,
+        "peak_Nmm": 315.3,
         "rms_Nmm": 187.0,
         "peak_pct_stall": 19.5,
         "rms_pct_spec20": 57.8,
@@ -109,7 +109,7 @@
       },
       "neckpitch": {
         "servo": "STS3215(6.0V)",
-        "peak_Nmm": 468.9,
+        "peak_Nmm": 468.8,
         "rms_Nmm": 267.2,
         "peak_pct_stall": 29.0,
         "rms_pct_spec20": 82.6,
@@ -164,7 +164,7 @@
     "axes": {
       "neckyaw": {
         "servo": "STS3215(6.0V)",
-        "peak_Nmm": 24.4,
+        "peak_Nmm": 24.3,
         "rms_Nmm": 3.7,
         "peak_pct_stall": 1.5,
         "rms_pct_spec20": 1.2,
@@ -174,7 +174,7 @@
       },
       "neckpitch": {
         "servo": "STS3215(6.0V)",
-        "peak_Nmm": 230.8,
+        "peak_Nmm": 230.7,
         "rms_Nmm": 228.1,
         "peak_pct_stall": 14.3,
         "rms_pct_spec20": 70.5,
@@ -229,7 +229,7 @@
     "axes": {
       "neckyaw": {
         "servo": "STS3215(6.0V)",
-        "peak_Nmm": 193.9,
+        "peak_Nmm": 193.8,
         "rms_Nmm": 40.0,
         "peak_pct_stall": 12.0,
         "rms_pct_spec20": 12.4,
@@ -239,8 +239,8 @@
       },
       "neckpitch": {
         "servo": "STS3215(6.0V)",
-        "peak_Nmm": 320.7,
-        "rms_Nmm": 313.3,
+        "peak_Nmm": 320.6,
+        "rms_Nmm": 313.2,
         "peak_pct_stall": 19.8,
         "rms_pct_spec20": 96.8,
         "peak_dps": 11.1,

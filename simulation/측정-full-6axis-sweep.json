@@ -1,5 +1,5 @@
 {
-  "elapsed_s": 126.0,
+  "elapsed_s": 216.4,
   "designed_coaxial_bearing_mm": {
     "visor_vs_frame_radial": 0.2,
     "visor_vs_cradle_axial": 0.5
@@ -223,7 +223,7 @@
       "point_mm": [
         -41.7,
         -1.6,
-        173.6
+        173.7
       ],
       "status": "PASS"
     },

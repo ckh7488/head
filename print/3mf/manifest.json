@@ -111,7 +111,7 @@
     {
       "id": "01",
       "file": "01_EyeFrame.3mf",
-      "sha256": "7980d51c4d9c6a569b045943fcd5ee9a7c4b574fe6ca332aedf388fe795a5763",
+      "sha256": "3b995693de6fae5a73a3fbeda422c3c9a3ff7124d9a17301d1ca9a679f2bf921",
       "parts": [
         "01"
       ],
@@ -119,9 +119,9 @@
         {
           "no": "01",
           "stl": "01_눈_통합프레임.stl",
-          "stl_sha256": "81d104b34ec68e980901da4ef41168cbf5d712ad06792a6f24ca238a8f9f9646",
-          "triangles": 7522,
-          "max_vertex_error_mm": 1.4932e-05,
+          "stl_sha256": "ccc9fb4865827db64253b33e0de32c7020ffc9ca2dd9912d708eeb2e174486f6",
+          "triangles": 7534,
+          "max_vertex_error_mm": 5e-06,
           "blocker_count": 2
         }
       ],
@@ -185,7 +185,8 @@
         "same_layer_contacts_only": 3,
         "nut_roofs": 0,
         "inner_ring_projected_support_pct": []
-      }
+      },
+      "note": "Coaxial hub bottom D-flat added (z>=eye_z-3.85) for zero-flex +90deg 09 bayonet assembly; verify slice preview once in Bambu Studio."
     },
     {
       "id": "02",
@@ -695,7 +696,7 @@
     {
       "id": "09",
       "file": "09_Visor.3mf",
-      "sha256": "e473b8e0baec68b852025fdefbedf39197e3c2b9df71b5eaa8ea48d59de1b5d6",
+      "sha256": "f8788e6f84a9d3b991658502b799b8630924f463723aa8d188da7e90919eff0a",
       "parts": [
         "09"
       ],
@@ -703,9 +704,9 @@
         {
           "no": "09",
           "stl": "09_눈꺼풀_일체형바이저.stl",
-          "stl_sha256": "9b5a89cd6f2544b3027c2b91ef9a1181243416fa3edf1aafdba916e80117574a",
-          "triangles": 13808,
-          "max_vertex_error_mm": 1.6156e-05,
+          "stl_sha256": "7de1056ef7a32f9f6f9852d7fee113e917ed7c1b014537e687f2b6e2aa1db787",
+          "triangles": 13800,
+          "max_vertex_error_mm": 5e-06,
           "blocker_count": 1
         }
       ],
@@ -769,7 +770,8 @@
         "same_layer_contacts_only": 1,
         "nut_roofs": 0,
         "inner_ring_projected_support_pct": []
-      }
+      },
+      "note": "Bayonet mouth adjusted 9.40->9.65 mm for zero-flex +90deg assembly onto 01 D-shaft; verify slice preview once in Bambu Studio."
     },
     {
       "id": "10",
@@ -1605,7 +1607,7 @@
     {
       "id": "22",
       "file": "22_FrontShell.3mf",
-      "sha256": "d52349c2a4792580f12e82e69dc3733a5796a93a8b7978538eb510d7a3b46d0b",
+      "sha256": "242fb60a19bceb61a861e9032bc26f452313bddd68b550fbf6d95c85be4dd0bf",
       "parts": [
         "22"
       ],
@@ -1613,8 +1615,8 @@
         {
           "no": "22",
           "stl": "22_앞해골_풀가공.stl",
-          "stl_sha256": "b6c459ddcbbc4a615663c23cae08f65ed2dca1f3e19a98e1aa58633090feb631",
-          "triangles": 135732,
+          "stl_sha256": "51ddaddc6be95073cbffccb393a1674a9f3cc1f180f593b8aac9b6f841bcc9fb",
+          "triangles": 135710,
           "max_vertex_error_mm": 5e-05,
           "blocker_count": 4
         }
@@ -1668,7 +1670,7 @@
         "nut_roofs": 0,
         "inner_ring_projected_support_pct": []
       },
-      "note": "3x internal spine-anchor bosses opened to through-bores (Y=-6.0); re-verify slice preview once in Bambu Studio before printing plate 22."
+      "note": "3x spine-anchor bosses opened to through-bores (Y=-6.0) & lower rear-cover tongue raised +0.8 mm (Z=187.6); verify slice preview once in Bambu Studio."
     },
     {
       "id": "23",

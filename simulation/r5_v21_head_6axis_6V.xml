@@ -14,9 +14,9 @@
 
       <!-- FULL HEAD CHASSIS (STS3215 #2 at (0, +14.5, 154.0 mm), X-axis) -->
       <body name="head_chassis" pos="0.000000 -0.020500 0.154000">
-        <inertial pos="-0.001941 -0.015373 0.064119" mass="0.437164" diaginertia="2.279252e-03 1.673955e-03 2.090864e-03"/>
+        <inertial pos="-0.001942 -0.015369 0.064132" mass="0.436974" diaginertia="2.278875e-03 1.673262e-03 2.090099e-03"/>
         <joint name="j_neck_pitch" type="hinge" axis="1 0 0" range="-0.38 0.38" damping="0.005" frictionloss="0.008" armature="0.002"/>
-        <geom type="sphere" pos="-0.001941 -0.015373 0.064119" size="0.070" rgba="0.84 0.83 0.80 0.25"/>
+        <geom type="sphere" pos="-0.001942 -0.015369 0.064132" size="0.070" rgba="0.84 0.83 0.80 0.25"/>
 
         <!-- 1. EYE PITCH CRADLE + LIVE EYE YAW PARALLELOGRAM -->
         <body name="eye_cradle" pos="0.000000 -0.087320 0.044090">
@@ -57,7 +57,7 @@
 
         <!-- 2. EYELID VISOR + 4-BAR -->
         <body name="eyelid_visor" pos="0.000000 -0.087320 0.044090">
-          <inertial pos="-0.000275 -0.000084 0.011490" mass="0.008082" diaginertia="1.569536e-06 9.194721e-06 9.290886e-06"/>
+          <inertial pos="-0.000276 -0.000084 0.011501" mass="0.008076" diaginertia="1.564286e-06 9.184362e-06 9.284662e-06"/>
           <joint name="j_eyelid" type="hinge" axis="1 0 0" range="-0.05 1.10" frictionloss="0.003"/>
           <site name="s_lid_lug" pos="-0.009050 0.011737 0.022074" size="0.002"/>
         </body>

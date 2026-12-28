@@ -514,7 +514,7 @@ def make_eyelid_visor(orb_x, eye_y, eye_z, r_in=15.5, r_out=17.9, lug_x0=-7.50, 
         ring = cyl(7.9, 2.4, (x_a, eye_y, eye_z), (1, 0, 0))
         spoke = make_rounded_bar_yz(x_a, x_b, eye_y, eye_z, by, bz, half_w=3.0, hole_r=0.0)
         bore = cyl(5.5, 6.0, (x_a - 1.5, eye_y, eye_z), (1, 0, 0))
-        snap_slot = box(x_a - 1.5, x_b + 1.5, eye_y - 4.7, eye_y + 4.7, eye_z - 12.0, eye_z)
+        snap_slot = box(x_a - 1.5, x_b + 1.5, eye_y - 4.825, eye_y + 4.825, eye_z - 12.0, eye_z)
         parts.append(ring.fuse(spoke).cut([bore, snap_slot]))
 
     lug_rad = math.radians(62.0)
@@ -565,7 +565,9 @@ def make_step3_unified_frame(eye_y, eye_z, ep_y, ep_z, lid_y, lid_z, cam_y, cam_
         nut_trap = box(nx0, nx1, eye_y - 2.90, eye_y + 2.90, eye_z - 3.35, eye_z + 6.0)
         bore_start = 12.5 if sgn > 0 else -22.0
         csk_coax = cone(3.15, 1.575, 1.575, (13.38 if sgn > 0 else -13.38, eye_y, eye_z), (1 if sgn > 0 else -1, 0, 0))
-        side_unit = side_unit.cut([nut_trap, cyl(1.575, 10.0, (bore_start, eye_y, eye_z), (1, 0, 0)), csk_coax])
+        # Single bottom D-flat strictly on journal (|X|=17.85..20.60, avoids coplanar seam at ±17.80 -> 100% watertight!)
+        d_flat = box(17.85, 20.60, eye_y - 6.0, eye_y + 6.0, eye_z - 6.0, eye_z - 3.85) if sgn > 0 else box(-20.60, -17.85, eye_y - 6.0, eye_y + 6.0, eye_z - 6.0, eye_z - 3.85)
+        side_unit = side_unit.cut([nut_trap, cyl(1.575, 10.0, (bore_start, eye_y, eye_z), (1, 0, 0)), csk_coax, d_flat])
         parts.append(side_unit)
 
     # Right EyePitch motor plate FLUSH with motor ear inner face X = +22.15
