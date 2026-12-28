@@ -2,9 +2,15 @@
 
 코 안쪽에 숨긴 USB 카메라로 사람을 보고 눈이 먼저 움직인 뒤 목이 따라가는 **6축 해골 로봇(`head V2`)**입니다. 외주 금속 가공·맞춤 PCB 발주 없이 **3D 프린트 + 기성 Feetech 직렬 서보 6개 + Waveshare 어댑터 + 육각홈 나사 5종(1.3 / 2.0 mm 렌치)**만으로 조립할 수 있게 처음부터 다시 설계했습니다.
 
-> **[출력 체크리스트](print/3mf/index.html) · [P2S용 3MF](print/3mf/README.md)**에서 00 게이지부터 시작하세요. 현재 조립 기준은 [이 저장소의 조립 안내](docs/assembly-wiring-guide.html)와 [구매표](print/README.md)입니다. ATLAS와 아래 이미지는 이전 배치를 보여 줄 수 있습니다.
+**[조립 순서 바로 보기](docs/assembly.md) · [18판 출력 순서](print/3mf/README.md) · [출력·조립 ZIP](download/Head-V2-P2S-PETG-HF.zip) · [부품 구매표](print/README.md)**
 
-**[ATLAS에서 head V2 보고서 · 실시간 3D 6축 뷰어 · 조립·배선 절차서 열기 ↗](https://ckh7488.github.io/showcase/reports/r5-head/)**
+ZIP을 선택해 내려받고 압축을 모두 푼 뒤 **`START.html`**을 엽니다. 그림이 있는 조립절차서와 출력 체크리스트를 오프라인으로 쓸 수 있습니다. CAD까지 필요하면 이 저장소의 **Code → Download ZIP**을 선택하세요.
+
+**첫 출력은 00 게이지 한 판입니다.** P2S · 0.4 mm 노즐 · 텍스처 PEI · Bambu PETG HF 기준입니다. 권장 18판에 게이지가 포함되며 한 세트에 약 1.02 kg이 듭니다. 실물 검증은 아직 남아 있습니다.
+
+확인할 항목은 [출력과 지지물 #3](https://github.com/ckh7488/head/issues/3), [눈과 나사 #4](https://github.com/ckh7488/head/issues/4), [배선 #5](https://github.com/ckh7488/head/issues/5), [전원과 통신 #6](https://github.com/ckh7488/head/issues/6)에 나눠 기록했습니다.
+
+> [ATLAS 보고서와 3D 뷰어](https://ckh7488.github.io/showcase/reports/r5-head/)와 아래 그림에는 이전 배치가 남아 있습니다. 조립은 이 저장소의 [현행 절차](docs/assembly.md)를 따르세요.
 
 <p align="center">
   <img src="docs/images/01-front.png" width="380" alt="head V2 정면 스튜디오 렌더링">
@@ -28,7 +34,7 @@
 | --- | --- |
 | **1. 웹 3D & 보고서** | [ATLAS head V2 보고서](https://ckh7488.github.io/showcase/reports/r5-head/) · [실시간 6축 3D 뷰어](https://ckh7488.github.io/showcase/reports/r5-head/v2/viewer.html) |
 | **2. 출력 & 구매** | [00 게이지](print/3mf/00_Gauge.3mf) · [출력 순서와 파일](print/3mf/README.md) · [구매표](print/README.md) · [STL](print/stl/) |
-| **3. 조립 & 배선** | [현행 조립·배선 절차서](docs/assembly-wiring-guide.html) · [ATLAS 이전 안내](https://ckh7488.github.io/showcase/reports/r5-head/v2/assembly-guide.html) |
+| **3. 조립 & 배선** | [웹에서 읽기](docs/assembly.md) · [오프라인 그림·배선도](docs/assembly-wiring-guide.html) |
 | **4. CAD & 검증** | [FreeCAD 조립본 (`cad/`)](cad/README.md) · [6.0V MuJoCo & 33쌍 간섭 검증 요약](spec/v2-audit-summary.md) |
 
 ## 저장소 구조
@@ -40,7 +46,7 @@
 - [`spec/`](spec/) — 1층 사람 요구사항(`user-spec.md`), 2층 수치 기준(`conditions.md`), FDM 실수 모음집(`fdm-pitfalls.md`), V2 최종 감사 요약
 - [`docs/`](docs/) — 오프라인 조립·배선 HTML 가이드 및 스튜디오/검증 렌더링 이미지
 
-**생성 스크립트 실행 시** 작업 PC용 경로와 외피 원본·부품 모델 등 별도 입력 자료가 필요합니다. 저장소의 3MF를 열거나 조립절차서를 읽을 때는 스크립트를 실행할 필요가 없습니다.
+출력과 조립에는 스크립트가 필요 없습니다. [파일 확인과 재생성](scripts/README.md)에서 3MF·원본 STL 대조, CAD로부터 STL 내보내기, 6 V 시뮬레이션 재검증 방법을 확인할 수 있습니다.
 
 ## 검증 상태와 실물 확인 항목
 

@@ -1,6 +1,6 @@
 # head V2 · P2S 출력과 구매표
 
-**[00 게이지](3mf/00_Gauge.3mf)부터 한 판씩 출력합니다.** [출력 체크리스트](3mf/index.html) · [단품 25개와 묶음 3판](3mf/README.md) · [조립·배선 절차서](../docs/assembly-wiring-guide.html) · [체결품 구매표](fasteners.csv)
+**[00 게이지](3mf/00_Gauge.3mf)부터 한 판씩 출력합니다.** [출력 체크리스트](3mf/index.html) · [단품 25개와 묶음 3판](3mf/README.md) · [조립 순서](../docs/assembly.md) · [그림과 배선도](../docs/assembly-wiring-guide.html) · [체결품 구매표](fasteners.csv)
 
 Bambu Studio에서 **프로젝트로 열기**를 선택합니다. P2S, 0.4 mm 노즐, 텍스처 PEI, Bambu PETG HF를 확인하고, 저장한 방향과 서포트를 유지한 채 슬라이스합니다. 전체 부품의 구멍을 일괄 확대하지 마세요. 아래 내용은 시험 슬라이싱 기준입니다. 실물의 끼움과 작동은 미확인입니다.
 

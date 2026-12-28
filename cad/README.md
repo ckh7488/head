@@ -1,6 +1,6 @@
 # head V2 CAD 조립본 (`cad/`)
 
-head V2의 FreeCAD 조립본 3종입니다. [인수검사에서 확인한 미해결 항목](../spec/v2-audit-summary.md)을 출력 전에 확인하세요.
+head V2의 FreeCAD 조립본 3종입니다. [조립 순서](../docs/assembly.md) · [검수와 실물 확인 항목](../spec/v2-audit-summary.md) · [STL 다시 내보내기](../scripts/README.md)
 
 | 파일 | 구성 | SHA-256 (앞 8자리) |
 | --- | --- | --- |

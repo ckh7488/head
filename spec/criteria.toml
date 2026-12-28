@@ -1,0 +1,15 @@
+# Head V2 실물 검사 수치 발췌. 전체 판정 조건과 예외는 conditions.md에 따른다.
+source = "conditions.md"
+
+# 7절. 조립·접착 후 입력을 고정하고 양방향으로 밀었을 때의 총유격.
+[play]
+eye_per_axis_max_deg = 3.0
+eyelid_tip_max_mm = 1.5
+jaw_tip_max_mm = 1.0
+neck_per_axis_max_deg = 1.5
+
+# 12절. 최대 동작 자세에서 확인하고 실제 카메라 선과 최종 경로로 왕복 시험한다.
+[moving_cable]
+length_margin_min_percent = 10
+moving_part_clearance_min_mm = 1.0
+usb_neck_yaw_round_trips = 100

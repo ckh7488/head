@@ -9,21 +9,11 @@ RMS torque and speed. They exclude backlash, impacts and the 5 N abuse test.
 import os
 import sys
 
-sys.path.insert(0, r"D:\head\환경\deps313")
-os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
-
-import FreeCAD as App
-import Part
-
 import json
 import math
 from pathlib import Path
 import numpy as np
-import trimesh
 import mujoco
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 
 EYE_FCSTD = Path(r"D:\head\R5-V2-눈완성.FCStd")
 JAW_FCSTD = Path(r"D:\head\R5-V2-턱완성.FCStd")
@@ -91,6 +81,8 @@ def shape_props(sh, rho):
 
 
 def mesh_props(stl_path, rho):
+    import trimesh
+
     tm = trimesh.load_mesh(stl_path, process=True)
     m = tm.volume * 1e-9 * rho
     c = np.array(tm.center_mass, dtype=float) * 1e-3
@@ -123,6 +115,8 @@ def solve_fourbar_pin(my, mz, r_cr, ty, tz, L, pick="forward"):
 
 def eye_yaw_inertias(doc):
     """Use the assembled CAD pose for 02, 05, 06 and the two eyes, in SI units."""
+    import Part
+
     def body(name):
         return doc.getObject(name).Shape
 
@@ -171,6 +165,9 @@ def full_inertia(tensor):
 
 
 def extract_all_inertias():
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+    import FreeCAD as App
+
     meta = json.loads(SKULL_META.read_text(encoding="utf-8"))
     edoc = App.openDocument(str(EYE_FCSTD))
     jdoc = App.openDocument(str(JAW_FCSTD))
@@ -554,6 +551,10 @@ def run_sim(xml, ik, duration=4.0, static_cmds=None, voltage=7.4):
 
 
 def render_6axis_plot(ts, h_norm, h_heavy, out_png):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
     fig, axes = plt.subplots(2, 3, figsize=(16, 8.5), facecolor="#1e2024")
     panels = [
         ("neckyaw", "1. Neck Yaw STS3215 @ 6.0V (±45°)", STS_CONT_6V),

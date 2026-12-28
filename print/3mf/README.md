@@ -1,6 +1,6 @@
 # Head V2 · Bambu Studio 출력 파일
 
-**[00 게이지](00_Gauge.3mf)부터 출력합니다.** [출력 체크리스트](index.html) · [조립·배선 절차서](../../docs/assembly-wiring-guide.html) · [전체 구매표](../README.md) · [검사 수치와 파일 해시](manifest.json)
+**[00 게이지](00_Gauge.3mf)부터 출력합니다.** [출력 체크리스트](index.html) · [조립 순서](../../docs/assembly.md) · [그림과 배선도](../../docs/assembly-wiring-guide.html) · [전체 구매표](../README.md) · [검사 수치와 파일 해시](manifest.json)
 
 ## 한 세트 출력하기
 
