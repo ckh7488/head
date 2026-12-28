@@ -1605,7 +1605,7 @@
     {
       "id": "22",
       "file": "22_FrontShell.3mf",
-      "sha256": "315fa64ca2da7372cb851e0ca1c404b483c8dd03595ef169d0fad53bdcd4a280",
+      "sha256": "d52349c2a4792580f12e82e69dc3733a5796a93a8b7978538eb510d7a3b46d0b",
       "parts": [
         "22"
       ],
@@ -1613,9 +1613,9 @@
         {
           "no": "22",
           "stl": "22_앞해골_풀가공.stl",
-          "stl_sha256": "ff1b34e35a748d57897d4449aeef65bb2ee6e9d9735f032a51c5a79b5a229eee",
-          "triangles": 135714,
-          "max_vertex_error_mm": 1.2119e-05,
+          "stl_sha256": "b6c459ddcbbc4a615663c23cae08f65ed2dca1f3e19a98e1aa58633090feb631",
+          "triangles": 135732,
+          "max_vertex_error_mm": 5e-05,
           "blocker_count": 4
         }
       ],
@@ -1667,7 +1667,8 @@
         "same_layer_contacts_only": 16,
         "nut_roofs": 0,
         "inner_ring_projected_support_pct": []
-      }
+      },
+      "note": "3x internal spine-anchor bosses opened to through-bores (Y=-6.0); re-verify slice preview once in Bambu Studio before printing plate 22."
     },
     {
       "id": "23",

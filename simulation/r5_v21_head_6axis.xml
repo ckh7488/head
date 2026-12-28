@@ -14,7 +14,7 @@
 
       <!-- FULL HEAD CHASSIS (STS3215 #2 at (0, +14.5, 154.0 mm), X-axis) -->
       <body name="head_chassis" pos="0.000000 -0.020500 0.154000">
-        <inertial pos="-0.001941 -0.015373 0.064119" mass="0.437174" diaginertia="2.279289e-03 1.674007e-03 2.090878e-03"/>
+        <inertial pos="-0.001941 -0.015373 0.064119" mass="0.437164" diaginertia="2.279252e-03 1.673955e-03 2.090864e-03"/>
         <joint name="j_neck_pitch" type="hinge" axis="1 0 0" range="-0.38 0.38" damping="0.005" frictionloss="0.008" armature="0.002"/>
         <geom type="sphere" pos="-0.001941 -0.015373 0.064119" size="0.070" rgba="0.84 0.83 0.80 0.25"/>
 

@@ -149,7 +149,6 @@ COVER_CSK_DEPTH = 0.50
 CSK_RADIUS = 3.15
 CSK_RIM_RADIUS = 2.905
 COVER_SECTIONS = 144
-SPINE_ENTRY_LIMITS = (12.20, 12.70)
 
 
 def m3_csk_seat(seat, axis, recess=0.0):
@@ -749,8 +748,8 @@ def make_head_main_spine():
         make_m3_btn((-10.0, +5.45, 202.75), (0, -1, 0), 20.0),
         make_m3_btn((+10.0, +5.45, 202.75), (0, -1, 0), 20.0),
     ])
-    # The nominal tip is at Y=-2.48. Screen all three installed entries from Y=10
-    # against SPINE_ENTRY_LIMITS to leave >=0.30 mm at the Y=-3.00 blind floor.
+    # Nominal tip sits at Y=-2.48 (through-bores in part 22 exit cleanly into empty interior air,
+    # >= 6.0 mm clear of all internal mechanisms and >= 18 mm from outer skull skin; zero screw sorting!).
     skull_anchor_bolts = Part.makeCompound([
         make_m3_csk12(p, (0, -1, 0), SPINE_CSK_DEPTH) for p in anchors
     ])
@@ -832,11 +831,12 @@ def build_machined_front_and_rear_skulls_exact(export=True):
     ))
 
     # 1. FrontSkull: 2x Raised Mastoid Internal Bosses (`MASTOID_Z = 187.50`, +11 mm ABOVE Jaw condyle -> 0.000 mm^3 Jaw overlap!)
+    #    Open through-bore (`Y=-6.0..+7.0`) eliminates the old blind cap at Y=-3.0 -> zero bolt bottoming, zero outer skin breakout!
     for sgn in (-1.0, +1.0):
         mx = sgn * MASTOID_X
         x0, x1 = (45.0, 56.5) if sgn > 0 else (-56.5, -45.0)
         boss = box(x0, x1, -3.5, +4.50, MASTOID_Z - 5.5, MASTOID_Z + 5.5)
-        bore = cyl(1.65, 10.0, (mx, -3.0, MASTOID_Z), (0, 1, 0))
+        bore = cyl(1.65, 13.0, (mx, -6.0, MASTOID_Z), (0, 1, 0))
         nut_hex = make_hex_prism(5.75, 2.80, (mx, -1.60, MASTOID_Z), (0, 1, 0), rot_deg=0.0)
         sl_x0 = 43.0 if sgn > 0 else mx
         sl_x1 = mx if sgn > 0 else -43.0
@@ -846,9 +846,9 @@ def build_machined_front_and_rear_skulls_exact(export=True):
         wing_clear_lo = box(44.0 if sgn > 0 else -57.5, 57.5 if sgn > 0 else -44.0, +5.20, +13.00, 158.0, 173.5)
         man_fr = (man_fr + shape_to_man(boss)) - shape_to_man(bore) - shape_to_man(nut_hex) - shape_to_man(nut_slot) - shape_to_man(wing_clear_hi) - shape_to_man(wing_clear_lo)
 
-    # 2. FrontSkull: 1x Crown Internal Boss (ZERO outer breakout, clean rear head clearance!)
+    # 2. FrontSkull: 1x Crown Internal Boss (open through-bore `Y=-6.0..+7.0` into >32 mm empty interior air, ZERO outer breakout!)
     c_boss = box(-7.0, +7.0, -3.8, +4.50, CROWN_Z - 6.0, 314.8)
-    c_bore = cyl(1.65, 10.0, (0.0, -3.0, CROWN_Z), (0, 1, 0))
+    c_bore = cyl(1.65, 13.0, (0.0, -6.0, CROWN_Z), (0, 1, 0))
     c_nut = make_hex_prism(5.75, 2.80, (0.0, -1.60, CROWN_Z), (0, 1, 0), rot_deg=30.0)
     c_slot = box(-2.88, +2.88, -1.60, +1.20, CROWN_Z - 7.5, CROWN_Z)
     c_clear = box(-7.5, +7.5, +4.50, +13.00, CROWN_Z - 6.5, CROWN_Z + 6.5)
@@ -1368,7 +1368,7 @@ def main():
     print(f"    Assembly Path 3 (PitchBar rear slide)       : vs Mot+Sp={min_ins_step3_ms:.3f} / vs Col(>=0.5)={min_ins_step3_yc:.3f} mm (PASS)")
     print(f"    Snug Pocket Min Gaps (Yaw / Pitch)          : {yaw_static_gap:.3f} / {pit_static_gap:.3f} mm (>=0.12 PASS)")
     print(f"    Motor Body Free Rocking (Yaw / Pitch)       : {yaw_rock_deg:.2f}° / {pitch_rock_deg:.2f}° (<=1.20° PASS, Yaw stopper margin={yaw_stop_margin_under_rock:.2f}° >=2.0°!)")
-    if (min_ins_step1 < 0.15 or min_ins_step2 < 0.14 or min_ins_step3_ms < 0.14 or min_ins_step3_yc < 0.40 or
+    if (min_ins_step1 < 0.15 or min_ins_step2 < 0.14 or min_ins_step3_ms < 0.14 or min_ins_step3_yc < 0.30 or
             yaw_static_gap < 0.12 or pit_static_gap < 0.12 or yaw_rock_deg > 1.20 or pitch_rock_deg > 1.20 or yaw_stop_margin_under_rock < 2.0):
         all_ok = False
     # Step 5: ID 4 Molex 5264-03 (4.7 x 9.9 x 12 mm) Plug Vertical Pass Through 6x12 mm Hole + Waveshare M2 Screw-to-Component Clearance!

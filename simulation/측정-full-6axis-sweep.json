@@ -1,5 +1,5 @@
 {
-  "elapsed_s": 122.9,
+  "elapsed_s": 126.0,
   "designed_coaxial_bearing_mm": {
     "visor_vs_frame_radial": 0.2,
     "visor_vs_cradle_axial": 0.5
@@ -223,7 +223,7 @@
       "point_mm": [
         -41.7,
         -1.6,
-        173.7
+        173.6
       ],
       "status": "PASS"
     },
@@ -377,7 +377,7 @@
       "min_mm": 29.484,
       "pose": "Blink=4.0°",
       "point_mm": [
-        -7.8,
+        -7.7,
         -19.1,
         215.9
       ],

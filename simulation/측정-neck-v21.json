@@ -13,9 +13,9 @@
     "목_좌우_고정덮개": {
       "solids": 1,
       "valid": true,
-      "vol_cm3": 2.19,
+      "vol_cm3": 2.21,
       "size_mm": [
-        47.0,
+        48.0,
         12.0,
         4.0
       ]
@@ -33,17 +33,17 @@
     "목_상하_고정바": {
       "solids": 1,
       "valid": true,
-      "vol_cm3": 5.76,
+      "vol_cm3": 5.84,
       "size_mm": [
-        51.6,
+        54.0,
         19.1,
-        52.1
+        52.3
       ]
     },
     "머리_메인_척추": {
       "solids": 1,
       "valid": true,
-      "vol_cm3": 28.86,
+      "vol_cm3": 28.79,
       "size_mm": [
         112.0,
         29.2,
@@ -55,12 +55,12 @@
     "앞해골_풀가공": {
       "parts": 1,
       "status": "No error",
-      "tris": 135678
+      "tris": 135732
     },
     "뒤해골_정비덮개": {
       "parts": 1,
       "status": "No error",
-      "tris": 107680
+      "tris": 110590
     }
   },
   "static_overlaps": [],
@@ -113,7 +113,7 @@
     "step1_spine_45deg_vs_pitch_motor_mm": 0.2,
     "step2_motor_spine_vertical_into_yawcol_mm": 0.188,
     "step3_pitchbar_rear_vs_motor_spine_mm": 0.188,
-    "step3_pitchbar_rear_vs_yawcol_0p5mm_mm": 0.462,
+    "step3_pitchbar_rear_vs_yawcol_0p5mm_mm": 0.367,
     "yaw_motor_pocket_min_gap_mm": 0.16,
     "pitch_motor_pocket_min_gap_mm": 0.188,
     "yaw_motor_total_free_rock_deg": 0.9,
