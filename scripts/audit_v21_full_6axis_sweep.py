@@ -204,7 +204,12 @@ def main():
     eye_l_vf = get_vf(edoc, "Eyeball_Left", 0.14)
     eye_r_vf = get_vf(edoc, "Eyeball_Right", 0.14)
     cradle_vf = get_vf(edoc, ["EyePitch_Cradle_1Piece", "EyeYaw_Motor_SCS0009"], 0.16)
-    yaw_horn_vf = get_vf(edoc, "EyeYaw_Horn", 0.14)
+    # 06 and its uncut stock horn move together around the motor axis.
+    yaw_horn_vf = concat_vf([
+        get_vf(edoc, "EyeYaw_Horn", 0.14),
+        shape_to_vf(edoc.getObject("SCS0009_Stock_Horns_3").Shape.Solids[0], 0.14),
+        shape_to_vf(edoc.getObject("DIN125_M2_Washers_3").Shape.Solids[0], 0.14),
+    ])
     tie_vf = get_vf(edoc, "EyeYaw_TieBar_Parallelogram", 0.14)
     p_crank_vf = get_vf(edoc, "EyePitch_Crank_Arm", 0.14)
     p_link_vf = get_vf(edoc, "EyePitch_Link_Bar", 0.14)

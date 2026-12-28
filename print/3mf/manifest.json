@@ -1,0 +1,2092 @@
+{
+  "project": "Head V2",
+  "slicer": "Bambu Studio 02.09.01.70",
+  "state": "프로젝트 재열기 및 시험 슬라이스 완료. 실물 출력·조립·통전 전.",
+  "notes": [
+    "시간과 중량은 서포트 포함 슬라이서 추정치다. 25개 단품과 대체용 묶음 3판을 중복 출력하지 않는다.",
+    "Bambu Studio CLI의 기본 시스템 프리셋 탐색·색상 및 P2S 종료부 T65535 처리 로그는 README.md에 기록했다. 프린터 동작은 시험하지 않았다.",
+    "압출 경로 접촉은 선폭과 서포트 간격을 반영한 평면 투영 근사치다. 시작점과 전 구간의 지지, 부착력, 처짐, 서포트 제거성은 보장하지 않는다."
+  ],
+  "recommended_order": [
+    "00",
+    "06",
+    "B",
+    "A",
+    "02",
+    "05",
+    "03",
+    "04",
+    "01",
+    "09",
+    "12",
+    "C",
+    "17",
+    "19",
+    "21",
+    "24",
+    "22",
+    "23"
+  ],
+  "recommended": {
+    "jobs": 18,
+    "seconds": 153290,
+    "filament_g": 1018.8
+  },
+  "singles": {
+    "jobs": 25,
+    "seconds": 157312,
+    "filament_g": 1018.77
+  },
+  "jobs": [
+    {
+      "id": "00",
+      "file": "00_Gauge.3mf",
+      "sha256": "0da185a3fd70d829a0c1ac871cb3ce0287c90ae0c88a6f31aa29475ce86d379b",
+      "parts": [
+        "00"
+      ],
+      "meshes": [
+        {
+          "no": "00",
+          "stl": "00_시험출력_공차게이지_20분.stl",
+          "stl_sha256": "e985e082d02b9e0a07b21baf06d4bea1aeedb30631a4eac84dbb0ae3b6c6c8e3",
+          "triangles": 4402,
+          "max_vertex_error_mm": 1.0674e-05,
+          "blocker_count": 0
+        }
+      ],
+      "seconds": 1396,
+      "filament_g": 7.13,
+      "support": "일반 · 베드",
+      "settings": {
+        "printer_settings_id": "Bambu Lab P2S 0.4 nozzle",
+        "curr_bed_type": "Textured PEI Plate",
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P2S 0.4 nozzle"
+        ],
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "layer_height": "0.2",
+        "initial_layer_print_height": "0.2",
+        "wall_loops": "3",
+        "wall_generator": "arachne",
+        "sparse_infill_density": "20%",
+        "sparse_infill_pattern": "gyroid",
+        "brim_width": "0",
+        "brim_type": "no_brim",
+        "enable_support": "1",
+        "support_type": "normal(auto)",
+        "support_style": "default",
+        "support_on_build_plate_only": "1",
+        "support_object_xy_distance": "0.35",
+        "brim_object_gap": "0.1",
+        "support_object_first_layer_gap": "0.2",
+        "support_threshold_angle": "40",
+        "support_top_z_distance": "0.2",
+        "support_interface_spacing": "0.15",
+        "support_interface_top_layers": "2",
+        "support_base_pattern_spacing": "2.5",
+        "support_expansion": "0",
+        "min_bead_width": "85%",
+        "min_feature_size": "25%"
+      },
+      "reopened": {
+        "first_layer_geometry": null,
+        "brim_seconds": 0,
+        "return_code": 0,
+        "plate_warning": "",
+        "z_heights": 36,
+        "model_heights": 30,
+        "model_tracks": 1311,
+        "isolated_tracks": 0,
+        "same_layer_contacts_only": 0,
+        "nut_roofs": 1,
+        "inner_ring_projected_support_pct": [
+          81.77,
+          78.93
+        ]
+      }
+    },
+    {
+      "id": "01",
+      "file": "01_EyeFrame.3mf",
+      "sha256": "7980d51c4d9c6a569b045943fcd5ee9a7c4b574fe6ca332aedf388fe795a5763",
+      "parts": [
+        "01"
+      ],
+      "meshes": [
+        {
+          "no": "01",
+          "stl": "01_눈_통합프레임.stl",
+          "stl_sha256": "81d104b34ec68e980901da4ef41168cbf5d712ad06792a6f24ca238a8f9f9646",
+          "triangles": 7522,
+          "max_vertex_error_mm": 1.4932e-05,
+          "blocker_count": 2
+        }
+      ],
+      "seconds": 4324,
+      "filament_g": 13.09,
+      "support": "트리 · 베드",
+      "settings": {
+        "printer_settings_id": "Bambu Lab P2S 0.4 nozzle",
+        "curr_bed_type": "Textured PEI Plate",
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P2S 0.4 nozzle"
+        ],
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "layer_height": "0.2",
+        "initial_layer_print_height": "0.2",
+        "wall_loops": "3",
+        "wall_generator": "arachne",
+        "sparse_infill_density": "25%",
+        "sparse_infill_pattern": "gyroid",
+        "brim_width": "6",
+        "brim_type": "outer_only",
+        "enable_support": "1",
+        "support_type": "tree(auto)",
+        "support_style": "default",
+        "support_on_build_plate_only": "1",
+        "support_object_xy_distance": "0.35",
+        "brim_object_gap": "0.05",
+        "support_object_first_layer_gap": "5.6",
+        "support_threshold_angle": "30",
+        "support_top_z_distance": "0.2",
+        "support_interface_spacing": "0.5",
+        "support_interface_top_layers": "2",
+        "support_base_pattern_spacing": "2.5",
+        "support_expansion": "0",
+        "min_bead_width": "85%",
+        "min_feature_size": "25%"
+      },
+      "reopened": {
+        "first_layer_geometry": {
+          "brim_mm2": 571.13,
+          "model_mm2": 69.86,
+          "support_mm2": 822.88,
+          "model_brim_gap": 0.178,
+          "model_support_gap": 5.75,
+          "second_z": 0.4,
+          "support_on_base": [
+            1.0,
+            1.0,
+            0.0
+          ]
+        },
+        "brim_seconds": 27.97,
+        "return_code": 0,
+        "plate_warning": "",
+        "z_heights": 245,
+        "model_heights": 245,
+        "model_tracks": 3575,
+        "isolated_tracks": 0,
+        "same_layer_contacts_only": 3,
+        "nut_roofs": 0,
+        "inner_ring_projected_support_pct": []
+      }
+    },
+    {
+      "id": "02",
+      "file": "02_EyeCradle.3mf",
+      "sha256": "60c22bd901b221acf03cd97be58ee7346e2dd0d1780055983667d332b58c61f5",
+      "parts": [
+        "02"
+      ],
+      "meshes": [
+        {
+          "no": "02",
+          "stl": "02_눈상하_요람.stl",
+          "stl_sha256": "548029551a1cc3e72421e517d29cbfa488a5683e5508bf3c2405082057a7c35c",
+          "triangles": 5878,
+          "max_vertex_error_mm": 1.9089e-05,
+          "blocker_count": 0
+        }
+      ],
+      "seconds": 3419,
+      "filament_g": 11.08,
+      "support": "트리 · 베드",
+      "settings": {
+        "printer_settings_id": "Bambu Lab P2S 0.4 nozzle",
+        "curr_bed_type": "Textured PEI Plate",
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P2S 0.4 nozzle"
+        ],
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "layer_height": "0.2",
+        "initial_layer_print_height": "0.2",
+        "wall_loops": "3",
+        "wall_generator": "arachne",
+        "sparse_infill_density": "25%",
+        "sparse_infill_pattern": "gyroid",
+        "brim_width": "0",
+        "brim_type": "no_brim",
+        "enable_support": "1",
+        "support_type": "tree(auto)",
+        "support_style": "default",
+        "support_on_build_plate_only": "1",
+        "support_object_xy_distance": "0.35",
+        "brim_object_gap": "0.1",
+        "support_object_first_layer_gap": "0.2",
+        "support_threshold_angle": "30",
+        "support_top_z_distance": "0.2",
+        "support_interface_spacing": "0.5",
+        "support_interface_top_layers": "2",
+        "support_base_pattern_spacing": "2.5",
+        "support_expansion": "0",
+        "min_bead_width": "85%",
+        "min_feature_size": "25%"
+      },
+      "reopened": {
+        "first_layer_geometry": null,
+        "brim_seconds": 0,
+        "return_code": 0,
+        "plate_warning": "",
+        "z_heights": 152,
+        "model_heights": 152,
+        "model_tracks": 2436,
+        "isolated_tracks": 0,
+        "same_layer_contacts_only": 0,
+        "nut_roofs": 0,
+        "inner_ring_projected_support_pct": []
+      }
+    },
+    {
+      "id": "03",
+      "file": "03_EyeballL.3mf",
+      "sha256": "d4bf27be2103567f5fd684243b8f2f2d88332f7b1008b21c961bc0b5bcf30433",
+      "parts": [
+        "03"
+      ],
+      "meshes": [
+        {
+          "no": "03",
+          "stl": "03_안구_좌.stl",
+          "stl_sha256": "4431881c0eb0d1f1af653b58b1608fecb8bc41f6ca7d588b2af72894f2751268",
+          "triangles": 7544,
+          "max_vertex_error_mm": 1.7955e-05,
+          "blocker_count": 0
+        }
+      ],
+      "seconds": 2163,
+      "filament_g": 6.64,
+      "support": "트리 · 내부 허용",
+      "settings": {
+        "printer_settings_id": "Bambu Lab P2S 0.4 nozzle",
+        "curr_bed_type": "Textured PEI Plate",
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P2S 0.4 nozzle"
+        ],
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "layer_height": "0.2",
+        "initial_layer_print_height": "0.2",
+        "wall_loops": "3",
+        "wall_generator": "arachne",
+        "sparse_infill_density": "20%",
+        "sparse_infill_pattern": "gyroid",
+        "brim_width": "6",
+        "brim_type": "outer_and_inner",
+        "enable_support": "1",
+        "support_type": "tree(auto)",
+        "support_style": "default",
+        "support_on_build_plate_only": "0",
+        "support_object_xy_distance": "0.35",
+        "brim_object_gap": "0.05",
+        "support_object_first_layer_gap": "5.6",
+        "support_threshold_angle": "30",
+        "support_top_z_distance": "0.2",
+        "support_interface_spacing": "0.5",
+        "support_interface_top_layers": "2",
+        "support_base_pattern_spacing": "2.5",
+        "support_expansion": "0",
+        "min_bead_width": "85%",
+        "min_feature_size": "25%"
+      },
+      "reopened": {
+        "first_layer_geometry": {
+          "brim_mm2": 261.36,
+          "model_mm2": 25.38,
+          "support_mm2": 155.4,
+          "model_brim_gap": 0.002,
+          "model_support_gap": 5.595,
+          "second_z": 0.4,
+          "support_on_base": [
+            1.0,
+            1.0,
+            0.0
+          ]
+        },
+        "brim_seconds": 12.99,
+        "return_code": 0,
+        "plate_warning": "",
+        "z_heights": 139,
+        "model_heights": 139,
+        "model_tracks": 1451,
+        "isolated_tracks": 0,
+        "same_layer_contacts_only": 1,
+        "nut_roofs": 0,
+        "inner_ring_projected_support_pct": []
+      }
+    },
+    {
+      "id": "04",
+      "file": "04_EyeballR.3mf",
+      "sha256": "2b7ce385ae42c47fa7f9e83c0d7f8ac9de764efd9b52574b04acee9518fda662",
+      "parts": [
+        "04"
+      ],
+      "meshes": [
+        {
+          "no": "04",
+          "stl": "04_안구_우.stl",
+          "stl_sha256": "4431881c0eb0d1f1af653b58b1608fecb8bc41f6ca7d588b2af72894f2751268",
+          "triangles": 7544,
+          "max_vertex_error_mm": 1.7955e-05,
+          "blocker_count": 0
+        }
+      ],
+      "seconds": 2162,
+      "filament_g": 6.64,
+      "support": "트리 · 내부 허용",
+      "settings": {
+        "printer_settings_id": "Bambu Lab P2S 0.4 nozzle",
+        "curr_bed_type": "Textured PEI Plate",
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P2S 0.4 nozzle"
+        ],
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "layer_height": "0.2",
+        "initial_layer_print_height": "0.2",
+        "wall_loops": "3",
+        "wall_generator": "arachne",
+        "sparse_infill_density": "20%",
+        "sparse_infill_pattern": "gyroid",
+        "brim_width": "6",
+        "brim_type": "outer_and_inner",
+        "enable_support": "1",
+        "support_type": "tree(auto)",
+        "support_style": "default",
+        "support_on_build_plate_only": "0",
+        "support_object_xy_distance": "0.35",
+        "brim_object_gap": "0.05",
+        "support_object_first_layer_gap": "5.6",
+        "support_threshold_angle": "30",
+        "support_top_z_distance": "0.2",
+        "support_interface_spacing": "0.5",
+        "support_interface_top_layers": "2",
+        "support_base_pattern_spacing": "2.5",
+        "support_expansion": "0",
+        "min_bead_width": "85%",
+        "min_feature_size": "25%"
+      },
+      "reopened": {
+        "first_layer_geometry": {
+          "brim_mm2": 261.36,
+          "model_mm2": 25.38,
+          "support_mm2": 155.4,
+          "model_brim_gap": 0.002,
+          "model_support_gap": 5.595,
+          "second_z": 0.4,
+          "support_on_base": [
+            1.0,
+            1.0,
+            0.0
+          ]
+        },
+        "brim_seconds": 12.99,
+        "return_code": 0,
+        "plate_warning": "",
+        "z_heights": 139,
+        "model_heights": 139,
+        "model_tracks": 1451,
+        "isolated_tracks": 0,
+        "same_layer_contacts_only": 1,
+        "nut_roofs": 0,
+        "inner_ring_projected_support_pct": []
+      }
+    },
+    {
+      "id": "05",
+      "file": "05_YawTie.3mf",
+      "sha256": "64f5485540bf00198813600c820fb12d0d215496e305c8097f552abd17e2406f",
+      "parts": [
+        "05"
+      ],
+      "meshes": [
+        {
+          "no": "05",
+          "stl": "05_눈좌우_타이바.stl",
+          "stl_sha256": "69455136525cbb62dffd10128bdb58f86a0621316d221dde32290c8dacd2baf3",
+          "triangles": 3500,
+          "max_vertex_error_mm": 1.0833e-05,
+          "blocker_count": 0
+        }
+      ],
+      "seconds": 824,
+      "filament_g": 1.95,
+      "support": "트리 · 베드",
+      "settings": {
+        "printer_settings_id": "Bambu Lab P2S 0.4 nozzle",
+        "curr_bed_type": "Textured PEI Plate",
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P2S 0.4 nozzle"
+        ],
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "layer_height": "0.2",
+        "initial_layer_print_height": "0.2",
+        "wall_loops": "3",
+        "wall_generator": "arachne",
+        "sparse_infill_density": "25%",
+        "sparse_infill_pattern": "gyroid",
+        "brim_width": "0",
+        "brim_type": "no_brim",
+        "enable_support": "1",
+        "support_type": "tree(auto)",
+        "support_style": "default",
+        "support_on_build_plate_only": "1",
+        "support_object_xy_distance": "0.35",
+        "brim_object_gap": "0.1",
+        "support_object_first_layer_gap": "0.2",
+        "support_threshold_angle": "30",
+        "support_top_z_distance": "0.2",
+        "support_interface_spacing": "0.5",
+        "support_interface_top_layers": "2",
+        "support_base_pattern_spacing": "2.5",
+        "support_expansion": "0",
+        "min_bead_width": "85%",
+        "min_feature_size": "25%"
+      },
+      "reopened": {
+        "first_layer_geometry": null,
+        "brim_seconds": 0,
+        "return_code": 0,
+        "plate_warning": "",
+        "z_heights": 18,
+        "model_heights": 18,
+        "model_tracks": 558,
+        "isolated_tracks": 0,
+        "same_layer_contacts_only": 0,
+        "nut_roofs": 0,
+        "inner_ring_projected_support_pct": []
+      }
+    },
+    {
+      "id": "06",
+      "file": "06_YawArm.3mf",
+      "sha256": "d18f94fa30f3facf3c13adb34a8e1c6e5dd442444387ab21191f4c14eb6f4d00",
+      "parts": [
+        "06"
+      ],
+      "meshes": [
+        {
+          "no": "06",
+          "stl": "06_눈좌우_구동암.stl",
+          "stl_sha256": "facaa0a34777a1b62fe3301814feb1b06269407e5cef81afa8f0a0fd5fce43e5",
+          "triangles": 2170,
+          "max_vertex_error_mm": 1.503e-05,
+          "blocker_count": 0
+        }
+      ],
+      "seconds": 794,
+      "filament_g": 1.01,
+      "support": "트리 · 베드",
+      "settings": {
+        "printer_settings_id": "Bambu Lab P2S 0.4 nozzle",
+        "curr_bed_type": "Textured PEI Plate",
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P2S 0.4 nozzle"
+        ],
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "layer_height": "0.2",
+        "initial_layer_print_height": "0.2",
+        "wall_loops": "3",
+        "wall_generator": "arachne",
+        "sparse_infill_density": "25%",
+        "sparse_infill_pattern": "gyroid",
+        "brim_width": "6",
+        "brim_type": "outer_only",
+        "enable_support": "1",
+        "support_type": "tree(auto)",
+        "support_style": "default",
+        "support_on_build_plate_only": "1",
+        "support_object_xy_distance": "0.35",
+        "brim_object_gap": "0.05",
+        "support_object_first_layer_gap": "5.6",
+        "support_threshold_angle": "30",
+        "support_top_z_distance": "0.2",
+        "support_interface_spacing": "0.5",
+        "support_interface_top_layers": "2",
+        "support_base_pattern_spacing": "2.5",
+        "support_expansion": "0",
+        "min_bead_width": "85%",
+        "min_feature_size": "25%"
+      },
+      "reopened": {
+        "first_layer_geometry": {
+          "brim_mm2": 268.62,
+          "model_mm2": 51.99,
+          "support_mm2": 236.01,
+          "model_brim_gap": 0.17,
+          "model_support_gap": 5.75,
+          "second_z": 0.4,
+          "support_on_base": [
+            1.0,
+            1.0,
+            0.0
+          ]
+        },
+        "brim_seconds": 12.65,
+        "return_code": 0,
+        "plate_warning": "",
+        "z_heights": 26,
+        "model_heights": 26,
+        "model_tracks": 402,
+        "isolated_tracks": 0,
+        "same_layer_contacts_only": 0,
+        "nut_roofs": 0,
+        "inner_ring_projected_support_pct": []
+      }
+    },
+    {
+      "id": "07",
+      "file": "07_PitchCrank.3mf",
+      "sha256": "b1d3cceaccdbc57d7b55a5cc833edfd65ef68f8ad3242f2a8022e4a3ba821105",
+      "parts": [
+        "07"
+      ],
+      "meshes": [
+        {
+          "no": "07",
+          "stl": "07_눈상하_크랭크.stl",
+          "stl_sha256": "17306217be9bf9ca8f3130f78e12cee5c02eed494176ac01eb7e1eafca1537ce",
+          "triangles": 2434,
+          "max_vertex_error_mm": 1.6952e-05,
+          "blocker_count": 0
+        }
+      ],
+      "seconds": 625,
+      "filament_g": 0.66,
+      "support": "끔",
+      "settings": {
+        "printer_settings_id": "Bambu Lab P2S 0.4 nozzle",
+        "curr_bed_type": "Textured PEI Plate",
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P2S 0.4 nozzle"
+        ],
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "layer_height": "0.2",
+        "initial_layer_print_height": "0.2",
+        "wall_loops": "3",
+        "wall_generator": "arachne",
+        "sparse_infill_density": "25%",
+        "sparse_infill_pattern": "gyroid",
+        "brim_width": "0",
+        "brim_type": "no_brim",
+        "enable_support": "0",
+        "support_type": "tree(auto)",
+        "support_style": "default",
+        "support_on_build_plate_only": "1",
+        "support_object_xy_distance": "0.35",
+        "brim_object_gap": "0.1",
+        "support_object_first_layer_gap": "0.2",
+        "support_threshold_angle": "30",
+        "support_top_z_distance": "0.2",
+        "support_interface_spacing": "0.5",
+        "support_interface_top_layers": "2",
+        "support_base_pattern_spacing": "2.5",
+        "support_expansion": "0",
+        "min_bead_width": "85%",
+        "min_feature_size": "25%"
+      },
+      "reopened": {
+        "first_layer_geometry": null,
+        "brim_seconds": 0,
+        "return_code": 0,
+        "plate_warning": "",
+        "z_heights": 16,
+        "model_heights": 16,
+        "model_tracks": 353,
+        "isolated_tracks": 0,
+        "same_layer_contacts_only": 0,
+        "nut_roofs": 0,
+        "inner_ring_projected_support_pct": []
+      }
+    },
+    {
+      "id": "08",
+      "file": "08_PitchLink.3mf",
+      "sha256": "c5de73a64be7397d8cf912598fef9be62b221b7d07fc07e3d4764ed6417d06cc",
+      "parts": [
+        "08"
+      ],
+      "meshes": [
+        {
+          "no": "08",
+          "stl": "08_눈상하_링크24mm.stl",
+          "stl_sha256": "3f27084eb015b30935b929a329db3f44575670d2090496a4e34d0b14add6ff3d",
+          "triangles": 1492,
+          "max_vertex_error_mm": 9.752e-06,
+          "blocker_count": 0
+        }
+      ],
+      "seconds": 586,
+      "filament_g": 0.55,
+      "support": "끔",
+      "settings": {
+        "printer_settings_id": "Bambu Lab P2S 0.4 nozzle",
+        "curr_bed_type": "Textured PEI Plate",
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P2S 0.4 nozzle"
+        ],
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "layer_height": "0.2",
+        "initial_layer_print_height": "0.2",
+        "wall_loops": "3",
+        "wall_generator": "arachne",
+        "sparse_infill_density": "25%",
+        "sparse_infill_pattern": "gyroid",
+        "brim_width": "0",
+        "brim_type": "no_brim",
+        "enable_support": "0",
+        "support_type": "tree(auto)",
+        "support_style": "default",
+        "support_on_build_plate_only": "1",
+        "support_object_xy_distance": "0.35",
+        "brim_object_gap": "0.1",
+        "support_object_first_layer_gap": "0.2",
+        "support_threshold_angle": "30",
+        "support_top_z_distance": "0.2",
+        "support_interface_spacing": "0.5",
+        "support_interface_top_layers": "2",
+        "support_base_pattern_spacing": "2.5",
+        "support_expansion": "0",
+        "min_bead_width": "85%",
+        "min_feature_size": "25%"
+      },
+      "reopened": {
+        "first_layer_geometry": null,
+        "brim_seconds": 0,
+        "return_code": 0,
+        "plate_warning": "",
+        "z_heights": 13,
+        "model_heights": 13,
+        "model_tracks": 246,
+        "isolated_tracks": 0,
+        "same_layer_contacts_only": 0,
+        "nut_roofs": 0,
+        "inner_ring_projected_support_pct": []
+      }
+    },
+    {
+      "id": "09",
+      "file": "09_Visor.3mf",
+      "sha256": "e473b8e0baec68b852025fdefbedf39197e3c2b9df71b5eaa8ea48d59de1b5d6",
+      "parts": [
+        "09"
+      ],
+      "meshes": [
+        {
+          "no": "09",
+          "stl": "09_눈꺼풀_일체형바이저.stl",
+          "stl_sha256": "9b5a89cd6f2544b3027c2b91ef9a1181243416fa3edf1aafdba916e80117574a",
+          "triangles": 13808,
+          "max_vertex_error_mm": 1.6156e-05,
+          "blocker_count": 1
+        }
+      ],
+      "seconds": 3494,
+      "filament_g": 18.38,
+      "support": "일반 · 내부 허용",
+      "settings": {
+        "printer_settings_id": "Bambu Lab P2S 0.4 nozzle",
+        "curr_bed_type": "Textured PEI Plate",
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P2S 0.4 nozzle"
+        ],
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "layer_height": "0.2",
+        "initial_layer_print_height": "0.2",
+        "wall_loops": "3",
+        "wall_generator": "arachne",
+        "sparse_infill_density": "20%",
+        "sparse_infill_pattern": "gyroid",
+        "brim_width": "6",
+        "brim_type": "outer_only",
+        "enable_support": "1",
+        "support_type": "normal(auto)",
+        "support_style": "default",
+        "support_on_build_plate_only": "0",
+        "support_object_xy_distance": "0.35",
+        "brim_object_gap": "0.05",
+        "support_object_first_layer_gap": "5.6",
+        "support_threshold_angle": "50",
+        "support_top_z_distance": "0.2",
+        "support_interface_spacing": "0.1",
+        "support_interface_top_layers": "2",
+        "support_base_pattern_spacing": "2.5",
+        "support_expansion": "0",
+        "min_bead_width": "85%",
+        "min_feature_size": "25%"
+      },
+      "reopened": {
+        "first_layer_geometry": {
+          "brim_mm2": 495.47,
+          "model_mm2": 5.46,
+          "support_mm2": 2749.12,
+          "model_brim_gap": 0.028,
+          "model_support_gap": 5.599,
+          "second_z": 0.4,
+          "support_on_base": [
+            1.0,
+            1.0,
+            0.0
+          ]
+        },
+        "brim_seconds": 29.47,
+        "return_code": 0,
+        "plate_warning": "",
+        "z_heights": 190,
+        "model_heights": 165,
+        "model_tracks": 2510,
+        "isolated_tracks": 0,
+        "same_layer_contacts_only": 1,
+        "nut_roofs": 0,
+        "inner_ring_projected_support_pct": []
+      }
+    },
+    {
+      "id": "10",
+      "file": "10_LidCrank.3mf",
+      "sha256": "58618ba345296bbc3f514bcb8256d4615baa187a05dd8d5ee701c52b8be4871f",
+      "parts": [
+        "10"
+      ],
+      "meshes": [
+        {
+          "no": "10",
+          "stl": "10_눈꺼풀_크랭크.stl",
+          "stl_sha256": "ac6c971bb84af6cf80c114fecc4649f449905122ecd880cdcabce87738de1aa9",
+          "triangles": 2436,
+          "max_vertex_error_mm": 8.937e-06,
+          "blocker_count": 0
+        }
+      ],
+      "seconds": 624,
+      "filament_g": 0.58,
+      "support": "끔",
+      "settings": {
+        "printer_settings_id": "Bambu Lab P2S 0.4 nozzle",
+        "curr_bed_type": "Textured PEI Plate",
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P2S 0.4 nozzle"
+        ],
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "layer_height": "0.2",
+        "initial_layer_print_height": "0.2",
+        "wall_loops": "3",
+        "wall_generator": "arachne",
+        "sparse_infill_density": "25%",
+        "sparse_infill_pattern": "gyroid",
+        "brim_width": "0",
+        "brim_type": "no_brim",
+        "enable_support": "0",
+        "support_type": "tree(auto)",
+        "support_style": "default",
+        "support_on_build_plate_only": "1",
+        "support_object_xy_distance": "0.35",
+        "brim_object_gap": "0.1",
+        "support_object_first_layer_gap": "0.2",
+        "support_threshold_angle": "30",
+        "support_top_z_distance": "0.2",
+        "support_interface_spacing": "0.5",
+        "support_interface_top_layers": "2",
+        "support_base_pattern_spacing": "2.5",
+        "support_expansion": "0",
+        "min_bead_width": "85%",
+        "min_feature_size": "25%"
+      },
+      "reopened": {
+        "first_layer_geometry": null,
+        "brim_seconds": 0,
+        "return_code": 0,
+        "plate_warning": "",
+        "z_heights": 16,
+        "model_heights": 16,
+        "model_tracks": 358,
+        "isolated_tracks": 0,
+        "same_layer_contacts_only": 0,
+        "nut_roofs": 0,
+        "inner_ring_projected_support_pct": []
+      }
+    },
+    {
+      "id": "11",
+      "file": "11_LidLink.3mf",
+      "sha256": "da72f74808d80c4705a697a1ed7a13f1af0f1bc943d085a0ec4b9f4865200404",
+      "parts": [
+        "11"
+      ],
+      "meshes": [
+        {
+          "no": "11",
+          "stl": "11_눈꺼풀_링크28mm.stl",
+          "stl_sha256": "da40b5172882102d8c3854811e81fedb69f6a19ba52aa4a1b533d6c4b78bfd4f",
+          "triangles": 2122,
+          "max_vertex_error_mm": 1.4921e-05,
+          "blocker_count": 0
+        }
+      ],
+      "seconds": 596,
+      "filament_g": 0.64,
+      "support": "끔",
+      "settings": {
+        "printer_settings_id": "Bambu Lab P2S 0.4 nozzle",
+        "curr_bed_type": "Textured PEI Plate",
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P2S 0.4 nozzle"
+        ],
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "layer_height": "0.2",
+        "initial_layer_print_height": "0.2",
+        "wall_loops": "3",
+        "wall_generator": "arachne",
+        "sparse_infill_density": "25%",
+        "sparse_infill_pattern": "gyroid",
+        "brim_width": "0",
+        "brim_type": "no_brim",
+        "enable_support": "0",
+        "support_type": "tree(auto)",
+        "support_style": "default",
+        "support_on_build_plate_only": "1",
+        "support_object_xy_distance": "0.35",
+        "brim_object_gap": "0.1",
+        "support_object_first_layer_gap": "0.2",
+        "support_threshold_angle": "30",
+        "support_top_z_distance": "0.2",
+        "support_interface_spacing": "0.5",
+        "support_interface_top_layers": "2",
+        "support_base_pattern_spacing": "2.5",
+        "support_expansion": "0",
+        "min_bead_width": "85%",
+        "min_feature_size": "25%"
+      },
+      "reopened": {
+        "first_layer_geometry": null,
+        "brim_seconds": 0,
+        "return_code": 0,
+        "plate_warning": "",
+        "z_heights": 16,
+        "model_heights": 16,
+        "model_tracks": 239,
+        "isolated_tracks": 0,
+        "same_layer_contacts_only": 0,
+        "nut_roofs": 0,
+        "inner_ring_projected_support_pct": []
+      }
+    },
+    {
+      "id": "12",
+      "file": "12_JawBridge.3mf",
+      "sha256": "01b362e701291c0b07d152d1e3bbf6bfa069c00c49e5414cf7a5c050bece8b5a",
+      "parts": [
+        "12"
+      ],
+      "meshes": [
+        {
+          "no": "12",
+          "stl": "12_턱_마운트브릿지.stl",
+          "stl_sha256": "a9c810711a39768cb760cec7bc420bc8b47fa9bd5791b9dda0cdbae7e55a8236",
+          "triangles": 6598,
+          "max_vertex_error_mm": 1.6248e-05,
+          "blocker_count": 0
+        }
+      ],
+      "seconds": 3389,
+      "filament_g": 9.71,
+      "support": "트리 · 베드",
+      "settings": {
+        "printer_settings_id": "Bambu Lab P2S 0.4 nozzle",
+        "curr_bed_type": "Textured PEI Plate",
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P2S 0.4 nozzle"
+        ],
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "layer_height": "0.2",
+        "initial_layer_print_height": "0.2",
+        "wall_loops": "3",
+        "wall_generator": "arachne",
+        "sparse_infill_density": "25%",
+        "sparse_infill_pattern": "gyroid",
+        "brim_width": "0",
+        "brim_type": "no_brim",
+        "enable_support": "1",
+        "support_type": "tree(auto)",
+        "support_style": "default",
+        "support_on_build_plate_only": "1",
+        "support_object_xy_distance": "0.35",
+        "brim_object_gap": "0.1",
+        "support_object_first_layer_gap": "0.2",
+        "support_threshold_angle": "30",
+        "support_top_z_distance": "0.2",
+        "support_interface_spacing": "0.5",
+        "support_interface_top_layers": "2",
+        "support_base_pattern_spacing": "2.5",
+        "support_expansion": "0",
+        "min_bead_width": "85%",
+        "min_feature_size": "25%"
+      },
+      "reopened": {
+        "first_layer_geometry": null,
+        "brim_seconds": 0,
+        "return_code": 0,
+        "plate_warning": "",
+        "z_heights": 247,
+        "model_heights": 247,
+        "model_tracks": 2845,
+        "isolated_tracks": 0,
+        "same_layer_contacts_only": 1,
+        "nut_roofs": 0,
+        "inner_ring_projected_support_pct": []
+      }
+    },
+    {
+      "id": "13",
+      "file": "13_JawArmL.3mf",
+      "sha256": "391e784171d669175ca19c812164f49cccf864c77f09c946d0cd2ec75c62be74",
+      "parts": [
+        "13"
+      ],
+      "meshes": [
+        {
+          "no": "13",
+          "stl": "13_턱_좌구동암_서포트0.stl",
+          "stl_sha256": "c6a04aa659f69ee7b5ffbc4f33f49756db1bf7d4bad340d079f454df79baacc6",
+          "triangles": 4098,
+          "max_vertex_error_mm": 1.0804e-05,
+          "blocker_count": 0
+        }
+      ],
+      "seconds": 1345,
+      "filament_g": 3.21,
+      "support": "일반 · 베드",
+      "settings": {
+        "printer_settings_id": "Bambu Lab P2S 0.4 nozzle",
+        "curr_bed_type": "Textured PEI Plate",
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P2S 0.4 nozzle"
+        ],
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "layer_height": "0.2",
+        "initial_layer_print_height": "0.2",
+        "wall_loops": "3",
+        "wall_generator": "arachne",
+        "sparse_infill_density": "25%",
+        "sparse_infill_pattern": "gyroid",
+        "brim_width": "0",
+        "brim_type": "no_brim",
+        "enable_support": "1",
+        "support_type": "normal(auto)",
+        "support_style": "default",
+        "support_on_build_plate_only": "1",
+        "support_object_xy_distance": "0.35",
+        "brim_object_gap": "0.1",
+        "support_object_first_layer_gap": "0.2",
+        "support_threshold_angle": "40",
+        "support_top_z_distance": "0.2",
+        "support_interface_spacing": "0.15",
+        "support_interface_top_layers": "2",
+        "support_base_pattern_spacing": "2.5",
+        "support_expansion": "0",
+        "min_bead_width": "85%",
+        "min_feature_size": "25%"
+      },
+      "reopened": {
+        "first_layer_geometry": null,
+        "brim_seconds": 0,
+        "return_code": 0,
+        "plate_warning": "",
+        "z_heights": 100,
+        "model_heights": 68,
+        "model_tracks": 1366,
+        "isolated_tracks": 0,
+        "same_layer_contacts_only": 0,
+        "nut_roofs": 2,
+        "inner_ring_projected_support_pct": [
+          84.36,
+          79.11,
+          84.34,
+          79.23
+        ]
+      }
+    },
+    {
+      "id": "14",
+      "file": "14_JawArmR.3mf",
+      "sha256": "2598c3bf85893f2427f0fdb34d7142dd15540a1cddf3975a4468f892b93dc408",
+      "parts": [
+        "14"
+      ],
+      "meshes": [
+        {
+          "no": "14",
+          "stl": "14_턱_우지지암_서포트0.stl",
+          "stl_sha256": "615f9075068f0570513548fcbc3886dab60cd87bb5ca22dd23164c12696cea61",
+          "triangles": 2546,
+          "max_vertex_error_mm": 1.2962e-05,
+          "blocker_count": 0
+        }
+      ],
+      "seconds": 1280,
+      "filament_g": 2.63,
+      "support": "일반 · 베드",
+      "settings": {
+        "printer_settings_id": "Bambu Lab P2S 0.4 nozzle",
+        "curr_bed_type": "Textured PEI Plate",
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P2S 0.4 nozzle"
+        ],
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "layer_height": "0.2",
+        "initial_layer_print_height": "0.2",
+        "wall_loops": "3",
+        "wall_generator": "arachne",
+        "sparse_infill_density": "25%",
+        "sparse_infill_pattern": "gyroid",
+        "brim_width": "0",
+        "brim_type": "no_brim",
+        "enable_support": "1",
+        "support_type": "normal(auto)",
+        "support_style": "default",
+        "support_on_build_plate_only": "1",
+        "support_object_xy_distance": "0.35",
+        "brim_object_gap": "0.1",
+        "support_object_first_layer_gap": "0.2",
+        "support_threshold_angle": "40",
+        "support_top_z_distance": "0.2",
+        "support_interface_spacing": "0.15",
+        "support_interface_top_layers": "2",
+        "support_base_pattern_spacing": "2.5",
+        "support_expansion": "0",
+        "min_bead_width": "85%",
+        "min_feature_size": "25%"
+      },
+      "reopened": {
+        "first_layer_geometry": null,
+        "brim_seconds": 0,
+        "return_code": 0,
+        "plate_warning": "",
+        "z_heights": 100,
+        "model_heights": 68,
+        "model_tracks": 1190,
+        "isolated_tracks": 0,
+        "same_layer_contacts_only": 0,
+        "nut_roofs": 2,
+        "inner_ring_projected_support_pct": [
+          83.93,
+          78.8,
+          84.15,
+          78.87
+        ]
+      }
+    },
+    {
+      "id": "15",
+      "file": "15_JawCrank.3mf",
+      "sha256": "13585e9339730ad1d21b709f0f8f94125bf8ebcae3029e2d6c476c881e2c35f6",
+      "parts": [
+        "15"
+      ],
+      "meshes": [
+        {
+          "no": "15",
+          "stl": "15_턱_구동크랭크.stl",
+          "stl_sha256": "7b5db9f8d33efb28ce7bfbced21f14f24b75d1eca068d3454023147bd07040cc",
+          "triangles": 2434,
+          "max_vertex_error_mm": 1.3373e-05,
+          "blocker_count": 0
+        }
+      ],
+      "seconds": 620,
+      "filament_g": 0.52,
+      "support": "끔",
+      "settings": {
+        "printer_settings_id": "Bambu Lab P2S 0.4 nozzle",
+        "curr_bed_type": "Textured PEI Plate",
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P2S 0.4 nozzle"
+        ],
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "layer_height": "0.2",
+        "initial_layer_print_height": "0.2",
+        "wall_loops": "3",
+        "wall_generator": "arachne",
+        "sparse_infill_density": "25%",
+        "sparse_infill_pattern": "gyroid",
+        "brim_width": "0",
+        "brim_type": "no_brim",
+        "enable_support": "0",
+        "support_type": "tree(auto)",
+        "support_style": "default",
+        "support_on_build_plate_only": "1",
+        "support_object_xy_distance": "0.35",
+        "brim_object_gap": "0.1",
+        "support_object_first_layer_gap": "0.2",
+        "support_threshold_angle": "30",
+        "support_top_z_distance": "0.2",
+        "support_interface_spacing": "0.5",
+        "support_interface_top_layers": "2",
+        "support_base_pattern_spacing": "2.5",
+        "support_expansion": "0",
+        "min_bead_width": "85%",
+        "min_feature_size": "25%"
+      },
+      "reopened": {
+        "first_layer_geometry": null,
+        "brim_seconds": 0,
+        "return_code": 0,
+        "plate_warning": "",
+        "z_heights": 16,
+        "model_heights": 16,
+        "model_tracks": 327,
+        "isolated_tracks": 0,
+        "same_layer_contacts_only": 0,
+        "nut_roofs": 0,
+        "inner_ring_projected_support_pct": []
+      }
+    },
+    {
+      "id": "16",
+      "file": "16_JawLink.3mf",
+      "sha256": "f9a6889a0852b28f6b2ddeebfc2880ef7e2b8764ddc25f8da5e818d53b0185e1",
+      "parts": [
+        "16"
+      ],
+      "meshes": [
+        {
+          "no": "16",
+          "stl": "16_턱_링크24mm.stl",
+          "stl_sha256": "9624acb81fad7130da3a2505ff2b32c400c1d0e9c1f2887ab11c73b85d4f2544",
+          "triangles": 1492,
+          "max_vertex_error_mm": 1.1603e-05,
+          "blocker_count": 0
+        }
+      ],
+      "seconds": 585,
+      "filament_g": 0.55,
+      "support": "끔",
+      "settings": {
+        "printer_settings_id": "Bambu Lab P2S 0.4 nozzle",
+        "curr_bed_type": "Textured PEI Plate",
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P2S 0.4 nozzle"
+        ],
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "layer_height": "0.2",
+        "initial_layer_print_height": "0.2",
+        "wall_loops": "3",
+        "wall_generator": "arachne",
+        "sparse_infill_density": "25%",
+        "sparse_infill_pattern": "gyroid",
+        "brim_width": "0",
+        "brim_type": "no_brim",
+        "enable_support": "0",
+        "support_type": "tree(auto)",
+        "support_style": "default",
+        "support_on_build_plate_only": "1",
+        "support_object_xy_distance": "0.35",
+        "brim_object_gap": "0.1",
+        "support_object_first_layer_gap": "0.2",
+        "support_threshold_angle": "30",
+        "support_top_z_distance": "0.2",
+        "support_interface_spacing": "0.5",
+        "support_interface_top_layers": "2",
+        "support_base_pattern_spacing": "2.5",
+        "support_expansion": "0",
+        "min_bead_width": "85%",
+        "min_feature_size": "25%"
+      },
+      "reopened": {
+        "first_layer_geometry": null,
+        "brim_seconds": 0,
+        "return_code": 0,
+        "plate_warning": "",
+        "z_heights": 13,
+        "model_heights": 13,
+        "model_tracks": 246,
+        "isolated_tracks": 0,
+        "same_layer_contacts_only": 0,
+        "nut_roofs": 0,
+        "inner_ring_projected_support_pct": []
+      }
+    },
+    {
+      "id": "17",
+      "file": "17_Base.3mf",
+      "sha256": "f7fcca6d50bfd2705adb87ad47509a4667fb0a2a95cae00e3d0f3d3594c01b30",
+      "parts": [
+        "17"
+      ],
+      "meshes": [
+        {
+          "no": "17",
+          "stl": "17_목_바닥받침_Ø180.stl",
+          "stl_sha256": "fd3d5b1f7350d6b3fedba5d1b98653bf2e518a41af2b2b60172751acfdae1206",
+          "triangles": 8202,
+          "max_vertex_error_mm": 1.3806e-05,
+          "blocker_count": 0
+        }
+      ],
+      "seconds": 19749,
+      "filament_g": 154.77,
+      "support": "일반 · 내부 허용",
+      "settings": {
+        "printer_settings_id": "Bambu Lab P2S 0.4 nozzle",
+        "curr_bed_type": "Textured PEI Plate",
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P2S 0.4 nozzle"
+        ],
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "layer_height": "0.2",
+        "initial_layer_print_height": "0.2",
+        "wall_loops": "4",
+        "wall_generator": "arachne",
+        "sparse_infill_density": "25%",
+        "sparse_infill_pattern": "gyroid",
+        "brim_width": "0",
+        "brim_type": "no_brim",
+        "enable_support": "1",
+        "support_type": "normal(auto)",
+        "support_style": "default",
+        "support_on_build_plate_only": "0",
+        "support_object_xy_distance": "0.35",
+        "brim_object_gap": "0.1",
+        "support_object_first_layer_gap": "0.2",
+        "support_threshold_angle": "40",
+        "support_top_z_distance": "0.2",
+        "support_interface_spacing": "0.15",
+        "support_interface_top_layers": "2",
+        "support_base_pattern_spacing": "2.5",
+        "support_expansion": "0",
+        "min_bead_width": "85%",
+        "min_feature_size": "25%"
+      },
+      "reopened": {
+        "first_layer_geometry": null,
+        "brim_seconds": 0,
+        "return_code": 0,
+        "plate_warning": "",
+        "z_heights": 357,
+        "model_heights": 232,
+        "model_tracks": 11604,
+        "isolated_tracks": 0,
+        "same_layer_contacts_only": 1,
+        "nut_roofs": 2,
+        "inner_ring_projected_support_pct": [
+          82.31,
+          78.73,
+          82.89,
+          78.91
+        ]
+      }
+    },
+    {
+      "id": "18",
+      "file": "18_YawClamp.3mf",
+      "sha256": "3026e24a4758a59b8888a4b64d9f8260d4716a11b41fd111a484532a861f9bb9",
+      "parts": [
+        "18"
+      ],
+      "meshes": [
+        {
+          "no": "18",
+          "stl": "18_목_좌우고정덮개.stl",
+          "stl_sha256": "c50b76df9d2f2a0481564e087d5cfbaf2f91bafb4f58d37aa0b353abf40e6e1f",
+          "triangles": 1920,
+          "max_vertex_error_mm": 1.0402e-05,
+          "blocker_count": 0
+        }
+      ],
+      "seconds": 751,
+      "filament_g": 2.04,
+      "support": "끔",
+      "settings": {
+        "printer_settings_id": "Bambu Lab P2S 0.4 nozzle",
+        "curr_bed_type": "Textured PEI Plate",
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P2S 0.4 nozzle"
+        ],
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "layer_height": "0.2",
+        "initial_layer_print_height": "0.2",
+        "wall_loops": "4",
+        "wall_generator": "arachne",
+        "sparse_infill_density": "25%",
+        "sparse_infill_pattern": "gyroid",
+        "brim_width": "0",
+        "brim_type": "no_brim",
+        "enable_support": "0",
+        "support_type": "tree(auto)",
+        "support_style": "default",
+        "support_on_build_plate_only": "1",
+        "support_object_xy_distance": "0.35",
+        "brim_object_gap": "0.1",
+        "support_object_first_layer_gap": "0.2",
+        "support_threshold_angle": "30",
+        "support_top_z_distance": "0.2",
+        "support_interface_spacing": "0.5",
+        "support_interface_top_layers": "2",
+        "support_base_pattern_spacing": "2.5",
+        "support_expansion": "0",
+        "min_bead_width": "85%",
+        "min_feature_size": "25%"
+      },
+      "reopened": {
+        "first_layer_geometry": null,
+        "brim_seconds": 0,
+        "return_code": 0,
+        "plate_warning": "",
+        "z_heights": 20,
+        "model_heights": 20,
+        "model_tracks": 476,
+        "isolated_tracks": 0,
+        "same_layer_contacts_only": 0,
+        "nut_roofs": 0,
+        "inner_ring_projected_support_pct": []
+      }
+    },
+    {
+      "id": "19",
+      "file": "19_Column.3mf",
+      "sha256": "75d53d8a07d146b81bc87b5439eb3d9013ae2bbdc99d063ec0a74674d69edd7d",
+      "parts": [
+        "19"
+      ],
+      "meshes": [
+        {
+          "no": "19",
+          "stl": "19_목_중간기둥.stl",
+          "stl_sha256": "665004eafd4216a5f6019e793cc416a34e171e94dbd68bd00c85a4532c8c12a3",
+          "triangles": 4652,
+          "max_vertex_error_mm": 1.2984e-05,
+          "blocker_count": 0
+        }
+      ],
+      "seconds": 9767,
+      "filament_g": 51.91,
+      "support": "트리 · 베드",
+      "settings": {
+        "printer_settings_id": "Bambu Lab P2S 0.4 nozzle",
+        "curr_bed_type": "Textured PEI Plate",
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P2S 0.4 nozzle"
+        ],
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "layer_height": "0.2",
+        "initial_layer_print_height": "0.2",
+        "wall_loops": "4",
+        "wall_generator": "arachne",
+        "sparse_infill_density": "25%",
+        "sparse_infill_pattern": "gyroid",
+        "brim_width": "0",
+        "brim_type": "no_brim",
+        "enable_support": "1",
+        "support_type": "tree(auto)",
+        "support_style": "default",
+        "support_on_build_plate_only": "1",
+        "support_object_xy_distance": "0.35",
+        "brim_object_gap": "0.1",
+        "support_object_first_layer_gap": "0.2",
+        "support_threshold_angle": "30",
+        "support_top_z_distance": "0.2",
+        "support_interface_spacing": "0.5",
+        "support_interface_top_layers": "2",
+        "support_base_pattern_spacing": "2.5",
+        "support_expansion": "0",
+        "min_bead_width": "85%",
+        "min_feature_size": "25%"
+      },
+      "reopened": {
+        "first_layer_geometry": null,
+        "brim_seconds": 0,
+        "return_code": 0,
+        "plate_warning": "",
+        "z_heights": 621,
+        "model_heights": 621,
+        "model_tracks": 6382,
+        "isolated_tracks": 0,
+        "same_layer_contacts_only": 0,
+        "nut_roofs": 0,
+        "inner_ring_projected_support_pct": []
+      }
+    },
+    {
+      "id": "20",
+      "file": "20_PitchBar.3mf",
+      "sha256": "364e394e644a386e47272d5eab703752305e1cbc48ee6d57f8da260904225fa0",
+      "parts": [
+        "20"
+      ],
+      "meshes": [
+        {
+          "no": "20",
+          "stl": "20_목_상하고정바.stl",
+          "stl_sha256": "b3dd054931f8f3fdee98af51f1622ced6204e2fe9464207a801b0155a6eb3464",
+          "triangles": 1980,
+          "max_vertex_error_mm": 1.0829e-05,
+          "blocker_count": 0
+        }
+      ],
+      "seconds": 1546,
+      "filament_g": 5.31,
+      "support": "끔",
+      "settings": {
+        "printer_settings_id": "Bambu Lab P2S 0.4 nozzle",
+        "curr_bed_type": "Textured PEI Plate",
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P2S 0.4 nozzle"
+        ],
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "layer_height": "0.2",
+        "initial_layer_print_height": "0.2",
+        "wall_loops": "4",
+        "wall_generator": "arachne",
+        "sparse_infill_density": "25%",
+        "sparse_infill_pattern": "gyroid",
+        "brim_width": "0",
+        "brim_type": "no_brim",
+        "enable_support": "0",
+        "support_type": "tree(auto)",
+        "support_style": "default",
+        "support_on_build_plate_only": "1",
+        "support_object_xy_distance": "0.35",
+        "brim_object_gap": "0.1",
+        "support_object_first_layer_gap": "0.2",
+        "support_threshold_angle": "30",
+        "support_top_z_distance": "0.2",
+        "support_interface_spacing": "0.5",
+        "support_interface_top_layers": "2",
+        "support_base_pattern_spacing": "2.5",
+        "support_expansion": "0",
+        "min_bead_width": "85%",
+        "min_feature_size": "25%"
+      },
+      "reopened": {
+        "first_layer_geometry": null,
+        "brim_seconds": 0,
+        "return_code": 0,
+        "plate_warning": "",
+        "z_heights": 95,
+        "model_heights": 95,
+        "model_tracks": 1041,
+        "isolated_tracks": 0,
+        "same_layer_contacts_only": 0,
+        "nut_roofs": 0,
+        "inner_ring_projected_support_pct": []
+      }
+    },
+    {
+      "id": "21",
+      "file": "21_Spine.3mf",
+      "sha256": "98c56003035741e09cf801f71e7a1dc5fa3fa1ba70d9182c9f56daa84b64df0e",
+      "parts": [
+        "21"
+      ],
+      "meshes": [
+        {
+          "no": "21",
+          "stl": "21_머리_메인척추.stl",
+          "stl_sha256": "de03f9733afa8fc9e3f100e5b727a99d46a169db4fce4edb625511675dca1493",
+          "triangles": 10216,
+          "max_vertex_error_mm": 1.3799e-05,
+          "blocker_count": 1
+        }
+      ],
+      "seconds": 7252,
+      "filament_g": 32.41,
+      "support": "트리 · 베드",
+      "settings": {
+        "printer_settings_id": "Bambu Lab P2S 0.4 nozzle",
+        "curr_bed_type": "Textured PEI Plate",
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P2S 0.4 nozzle"
+        ],
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "layer_height": "0.2",
+        "initial_layer_print_height": "0.2",
+        "wall_loops": "4",
+        "wall_generator": "arachne",
+        "sparse_infill_density": "25%",
+        "sparse_infill_pattern": "gyroid",
+        "brim_width": "6",
+        "brim_type": "outer_only",
+        "enable_support": "1",
+        "support_type": "tree(auto)",
+        "support_style": "default",
+        "support_on_build_plate_only": "1",
+        "support_object_xy_distance": "0.35",
+        "brim_object_gap": "0.05",
+        "support_object_first_layer_gap": "5.6",
+        "support_threshold_angle": "30",
+        "support_top_z_distance": "0.2",
+        "support_interface_spacing": "0.5",
+        "support_interface_top_layers": "2",
+        "support_base_pattern_spacing": "2.5",
+        "support_expansion": "0",
+        "min_bead_width": "85%",
+        "min_feature_size": "25%"
+      },
+      "reopened": {
+        "first_layer_geometry": {
+          "brim_mm2": 472.42,
+          "model_mm2": 82.82,
+          "support_mm2": 3994.9,
+          "model_brim_gap": 0.178,
+          "model_support_gap": 5.749,
+          "second_z": 0.4,
+          "support_on_base": [
+            1.0,
+            1.0,
+            0.0
+          ]
+        },
+        "brim_seconds": 22.2,
+        "return_code": 0,
+        "plate_warning": "",
+        "z_heights": 146,
+        "model_heights": 146,
+        "model_tracks": 4920,
+        "isolated_tracks": 0,
+        "same_layer_contacts_only": 2,
+        "nut_roofs": 0,
+        "inner_ring_projected_support_pct": []
+      }
+    },
+    {
+      "id": "22",
+      "file": "22_FrontShell.3mf",
+      "sha256": "315fa64ca2da7372cb851e0ca1c404b483c8dd03595ef169d0fad53bdcd4a280",
+      "parts": [
+        "22"
+      ],
+      "meshes": [
+        {
+          "no": "22",
+          "stl": "22_앞해골_풀가공.stl",
+          "stl_sha256": "ff1b34e35a748d57897d4449aeef65bb2ee6e9d9735f032a51c5a79b5a229eee",
+          "triangles": 135714,
+          "max_vertex_error_mm": 1.2119e-05,
+          "blocker_count": 4
+        }
+      ],
+      "seconds": 49251,
+      "filament_g": 407.38,
+      "support": "일반 Snug · 내부 허용",
+      "settings": {
+        "printer_settings_id": "Bambu Lab P2S 0.4 nozzle",
+        "curr_bed_type": "Textured PEI Plate",
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P2S 0.4 nozzle"
+        ],
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "layer_height": "0.2",
+        "initial_layer_print_height": "0.2",
+        "wall_loops": "3",
+        "wall_generator": "arachne",
+        "sparse_infill_density": "15%",
+        "sparse_infill_pattern": "gyroid",
+        "brim_width": "0",
+        "brim_type": "no_brim",
+        "enable_support": "1",
+        "support_type": "normal(auto)",
+        "support_style": "snug",
+        "support_on_build_plate_only": "0",
+        "support_object_xy_distance": "0.2",
+        "brim_object_gap": "0.1",
+        "support_object_first_layer_gap": "0.2",
+        "support_threshold_angle": "55",
+        "support_top_z_distance": "0.2",
+        "support_interface_spacing": "0.05",
+        "support_interface_top_layers": "3",
+        "support_base_pattern_spacing": "4",
+        "support_expansion": "0.5",
+        "min_bead_width": "85%",
+        "min_feature_size": "25%"
+      },
+      "reopened": {
+        "first_layer_geometry": null,
+        "brim_seconds": 0,
+        "return_code": 0,
+        "plate_warning": "",
+        "z_heights": 735,
+        "model_heights": 697,
+        "model_tracks": 30986,
+        "isolated_tracks": 0,
+        "same_layer_contacts_only": 16,
+        "nut_roofs": 0,
+        "inner_ring_projected_support_pct": []
+      }
+    },
+    {
+      "id": "23",
+      "file": "23_BackShell.3mf",
+      "sha256": "5c43e3c3231bce89c5ba6e0c31a69859969ad83c1ac750f355b1c2eacf584db6",
+      "parts": [
+        "23"
+      ],
+      "meshes": [
+        {
+          "no": "23",
+          "stl": "23_뒤해골_정비덮개.stl",
+          "stl_sha256": "fb88541bb1748660d8616f4b987be45d6592a450eb16e3ef959a410aed35cbae",
+          "triangles": 110590,
+          "max_vertex_error_mm": 1.6364e-05,
+          "blocker_count": 0
+        }
+      ],
+      "seconds": 29315,
+      "filament_g": 217.81,
+      "support": "트리 · 베드",
+      "settings": {
+        "printer_settings_id": "Bambu Lab P2S 0.4 nozzle",
+        "curr_bed_type": "Textured PEI Plate",
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P2S 0.4 nozzle"
+        ],
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "layer_height": "0.2",
+        "initial_layer_print_height": "0.2",
+        "wall_loops": "3",
+        "wall_generator": "arachne",
+        "sparse_infill_density": "15%",
+        "sparse_infill_pattern": "gyroid",
+        "brim_width": "0",
+        "brim_type": "no_brim",
+        "enable_support": "1",
+        "support_type": "tree(auto)",
+        "support_style": "default",
+        "support_on_build_plate_only": "1",
+        "support_object_xy_distance": "0.35",
+        "brim_object_gap": "0.1",
+        "support_object_first_layer_gap": "0.2",
+        "support_threshold_angle": "30",
+        "support_top_z_distance": "0.2",
+        "support_interface_spacing": "0.5",
+        "support_interface_top_layers": "2",
+        "support_base_pattern_spacing": "2.5",
+        "support_expansion": "0",
+        "min_bead_width": "85%",
+        "min_feature_size": "25%"
+      },
+      "reopened": {
+        "first_layer_geometry": null,
+        "brim_seconds": 0,
+        "return_code": 0,
+        "plate_warning": "",
+        "z_heights": 528,
+        "model_heights": 528,
+        "model_tracks": 21700,
+        "isolated_tracks": 0,
+        "same_layer_contacts_only": 7,
+        "nut_roofs": 0,
+        "inner_ring_projected_support_pct": []
+      }
+    },
+    {
+      "id": "24",
+      "file": "24_Mandible.3mf",
+      "sha256": "0e52f49a4dbf9edc3569e09cad93f9306c10b512ee0fbd5bc6db8336b7d1be39",
+      "parts": [
+        "24"
+      ],
+      "meshes": [
+        {
+          "no": "24",
+          "stl": "24_아래턱_체결가공.stl",
+          "stl_sha256": "e27504cd65a041679af6516caa8cb27f0a191a8ac9032508bd7473b0052f098b",
+          "triangles": 54698,
+          "max_vertex_error_mm": 1.3823e-05,
+          "blocker_count": 0
+        }
+      ],
+      "seconds": 11455,
+      "filament_g": 62.17,
+      "support": "트리 · 베드",
+      "settings": {
+        "printer_settings_id": "Bambu Lab P2S 0.4 nozzle",
+        "curr_bed_type": "Textured PEI Plate",
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P2S 0.4 nozzle"
+        ],
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "layer_height": "0.18",
+        "initial_layer_print_height": "0.22",
+        "wall_loops": "3",
+        "wall_generator": "arachne",
+        "sparse_infill_density": "15%",
+        "sparse_infill_pattern": "gyroid",
+        "brim_width": "6",
+        "brim_type": "outer_only",
+        "enable_support": "1",
+        "support_type": "tree(auto)",
+        "support_style": "default",
+        "support_on_build_plate_only": "1",
+        "support_object_xy_distance": "0.35",
+        "brim_object_gap": "0.05",
+        "support_object_first_layer_gap": "1.4",
+        "support_threshold_angle": "30",
+        "support_top_z_distance": "0.2",
+        "support_interface_spacing": "0.5",
+        "support_interface_top_layers": "2",
+        "support_base_pattern_spacing": "2.5",
+        "support_expansion": "0",
+        "min_bead_width": "75%",
+        "min_feature_size": "30%"
+      },
+      "reopened": {
+        "first_layer_geometry": {
+          "brim_mm2": 30.52,
+          "model_mm2": 20.65,
+          "support_mm2": 1301.86,
+          "model_brim_gap": 0.164,
+          "model_support_gap": 1.544,
+          "second_z": 0.4,
+          "support_on_base": [
+            0.946,
+            0.999,
+            0.149
+          ]
+        },
+        "brim_seconds": 1.87,
+        "return_code": 0,
+        "plate_warning": "",
+        "z_heights": 687,
+        "model_heights": 687,
+        "model_tracks": 12473,
+        "isolated_tracks": 0,
+        "same_layer_contacts_only": 4,
+        "nut_roofs": 0,
+        "inner_ring_projected_support_pct": []
+      }
+    },
+    {
+      "id": "A",
+      "file": "sets/A_SmallLinks.3mf",
+      "sha256": "3b5023ff392dd5d4287aac78fc3f93ccdc902e3a0cb7b7378da9de66aae7b87d",
+      "parts": [
+        "07",
+        "08",
+        "10",
+        "11",
+        "15",
+        "16"
+      ],
+      "meshes": [
+        {
+          "no": "07",
+          "stl": "07_눈상하_크랭크.stl",
+          "stl_sha256": "17306217be9bf9ca8f3130f78e12cee5c02eed494176ac01eb7e1eafca1537ce",
+          "triangles": 2434,
+          "max_vertex_error_mm": 1.6952e-05,
+          "blocker_count": 0
+        },
+        {
+          "no": "08",
+          "stl": "08_눈상하_링크24mm.stl",
+          "stl_sha256": "3f27084eb015b30935b929a329db3f44575670d2090496a4e34d0b14add6ff3d",
+          "triangles": 1492,
+          "max_vertex_error_mm": 9.752e-06,
+          "blocker_count": 0
+        },
+        {
+          "no": "10",
+          "stl": "10_눈꺼풀_크랭크.stl",
+          "stl_sha256": "ac6c971bb84af6cf80c114fecc4649f449905122ecd880cdcabce87738de1aa9",
+          "triangles": 2436,
+          "max_vertex_error_mm": 8.937e-06,
+          "blocker_count": 0
+        },
+        {
+          "no": "11",
+          "stl": "11_눈꺼풀_링크28mm.stl",
+          "stl_sha256": "da40b5172882102d8c3854811e81fedb69f6a19ba52aa4a1b533d6c4b78bfd4f",
+          "triangles": 2122,
+          "max_vertex_error_mm": 1.4921e-05,
+          "blocker_count": 0
+        },
+        {
+          "no": "15",
+          "stl": "15_턱_구동크랭크.stl",
+          "stl_sha256": "7b5db9f8d33efb28ce7bfbced21f14f24b75d1eca068d3454023147bd07040cc",
+          "triangles": 2434,
+          "max_vertex_error_mm": 1.3373e-05,
+          "blocker_count": 0
+        },
+        {
+          "no": "16",
+          "stl": "16_턱_링크24mm.stl",
+          "stl_sha256": "9624acb81fad7130da3a2505ff2b32c400c1d0e9c1f2887ab11c73b85d4f2544",
+          "triangles": 1492,
+          "max_vertex_error_mm": 1.1603e-05,
+          "blocker_count": 0
+        }
+      ],
+      "seconds": 1059,
+      "filament_g": 3.53,
+      "support": "끔",
+      "settings": {
+        "printer_settings_id": "Bambu Lab P2S 0.4 nozzle",
+        "curr_bed_type": "Textured PEI Plate",
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P2S 0.4 nozzle"
+        ],
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "layer_height": "0.2",
+        "initial_layer_print_height": "0.2",
+        "wall_loops": "3",
+        "wall_generator": "arachne",
+        "sparse_infill_density": "25%",
+        "sparse_infill_pattern": "gyroid",
+        "brim_width": "0",
+        "brim_type": "no_brim",
+        "enable_support": "0",
+        "support_type": "tree(auto)",
+        "support_style": "default",
+        "support_on_build_plate_only": "1",
+        "support_object_xy_distance": "0.35",
+        "brim_object_gap": "0.1",
+        "support_object_first_layer_gap": "0.2",
+        "support_threshold_angle": "30",
+        "support_top_z_distance": "0.2",
+        "support_interface_spacing": "0.5",
+        "support_interface_top_layers": "2",
+        "support_base_pattern_spacing": "2.5",
+        "support_expansion": "0",
+        "min_bead_width": "85%",
+        "min_feature_size": "25%"
+      },
+      "reopened": {
+        "first_layer_geometry": null,
+        "brim_seconds": 0,
+        "return_code": 0,
+        "plate_warning": "",
+        "z_heights": 16,
+        "model_heights": 16,
+        "model_tracks": 1817,
+        "isolated_tracks": 0,
+        "same_layer_contacts_only": 0,
+        "nut_roofs": 0,
+        "inner_ring_projected_support_pct": []
+      }
+    },
+    {
+      "id": "B",
+      "file": "sets/B_JawArms.3mf",
+      "sha256": "7a9f747e08dc98a91ef1256dfe628cab5c2adf2b4a4aa95a6bd91752eb9ecbe2",
+      "parts": [
+        "13",
+        "14"
+      ],
+      "meshes": [
+        {
+          "no": "13",
+          "stl": "13_턱_좌구동암_서포트0.stl",
+          "stl_sha256": "c6a04aa659f69ee7b5ffbc4f33f49756db1bf7d4bad340d079f454df79baacc6",
+          "triangles": 4098,
+          "max_vertex_error_mm": 1.0804e-05,
+          "blocker_count": 0
+        },
+        {
+          "no": "14",
+          "stl": "14_턱_우지지암_서포트0.stl",
+          "stl_sha256": "615f9075068f0570513548fcbc3886dab60cd87bb5ca22dd23164c12696cea61",
+          "triangles": 2546,
+          "max_vertex_error_mm": 1.2962e-05,
+          "blocker_count": 0
+        }
+      ],
+      "seconds": 1667,
+      "filament_g": 5.83,
+      "support": "일반 · 베드",
+      "settings": {
+        "printer_settings_id": "Bambu Lab P2S 0.4 nozzle",
+        "curr_bed_type": "Textured PEI Plate",
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P2S 0.4 nozzle"
+        ],
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "layer_height": "0.2",
+        "initial_layer_print_height": "0.2",
+        "wall_loops": "3",
+        "wall_generator": "arachne",
+        "sparse_infill_density": "25%",
+        "sparse_infill_pattern": "gyroid",
+        "brim_width": "0",
+        "brim_type": "no_brim",
+        "enable_support": "1",
+        "support_type": "normal(auto)",
+        "support_style": "default",
+        "support_on_build_plate_only": "1",
+        "support_object_xy_distance": "0.35",
+        "brim_object_gap": "0.1",
+        "support_object_first_layer_gap": "0.2",
+        "support_threshold_angle": "40",
+        "support_top_z_distance": "0.2",
+        "support_interface_spacing": "0.15",
+        "support_interface_top_layers": "2",
+        "support_base_pattern_spacing": "2.5",
+        "support_expansion": "0",
+        "min_bead_width": "85%",
+        "min_feature_size": "25%"
+      },
+      "reopened": {
+        "first_layer_geometry": null,
+        "brim_seconds": 0,
+        "return_code": 0,
+        "plate_warning": "",
+        "z_heights": 100,
+        "model_heights": 68,
+        "model_tracks": 2571,
+        "isolated_tracks": 0,
+        "same_layer_contacts_only": 0,
+        "nut_roofs": 4,
+        "inner_ring_projected_support_pct": [
+          83.83,
+          78.88,
+          84.35,
+          79.11,
+          83.9,
+          78.97,
+          84.33,
+          79.21
+        ]
+      }
+    },
+    {
+      "id": "C",
+      "file": "sets/C_NeckClamps.3mf",
+      "sha256": "975d97b92cd72e7dd8996a423822e418acb38e157fbbe3091660d9a72856f829",
+      "parts": [
+        "18",
+        "20"
+      ],
+      "meshes": [
+        {
+          "no": "18",
+          "stl": "18_목_좌우고정덮개.stl",
+          "stl_sha256": "c50b76df9d2f2a0481564e087d5cfbaf2f91bafb4f58d37aa0b353abf40e6e1f",
+          "triangles": 1920,
+          "max_vertex_error_mm": 1.0402e-05,
+          "blocker_count": 0
+        },
+        {
+          "no": "20",
+          "stl": "20_목_상하고정바.stl",
+          "stl_sha256": "b3dd054931f8f3fdee98af51f1622ced6204e2fe9464207a801b0155a6eb3464",
+          "triangles": 1980,
+          "max_vertex_error_mm": 1.0829e-05,
+          "blocker_count": 0
+        }
+      ],
+      "seconds": 1810,
+      "filament_g": 7.36,
+      "support": "끔",
+      "settings": {
+        "printer_settings_id": "Bambu Lab P2S 0.4 nozzle",
+        "curr_bed_type": "Textured PEI Plate",
+        "filament_settings_id": [
+          "Bambu PETG HF @BBL P2S 0.4 nozzle"
+        ],
+        "nozzle_diameter": [
+          "0.4"
+        ],
+        "layer_height": "0.2",
+        "initial_layer_print_height": "0.2",
+        "wall_loops": "4",
+        "wall_generator": "arachne",
+        "sparse_infill_density": "25%",
+        "sparse_infill_pattern": "gyroid",
+        "brim_width": "0",
+        "brim_type": "no_brim",
+        "enable_support": "0",
+        "support_type": "tree(auto)",
+        "support_style": "default",
+        "support_on_build_plate_only": "1",
+        "support_object_xy_distance": "0.35",
+        "brim_object_gap": "0.1",
+        "support_object_first_layer_gap": "0.2",
+        "support_threshold_angle": "30",
+        "support_top_z_distance": "0.2",
+        "support_interface_spacing": "0.5",
+        "support_interface_top_layers": "2",
+        "support_base_pattern_spacing": "2.5",
+        "support_expansion": "0",
+        "min_bead_width": "85%",
+        "min_feature_size": "25%"
+      },
+      "reopened": {
+        "first_layer_geometry": null,
+        "brim_seconds": 0,
+        "return_code": 0,
+        "plate_warning": "",
+        "z_heights": 95,
+        "model_heights": 95,
+        "model_tracks": 1517,
+        "isolated_tracks": 0,
+        "same_layer_contacts_only": 0,
+        "nut_roofs": 0,
+        "inner_ring_projected_support_pct": []
+      }
+    }
+  ]
+}

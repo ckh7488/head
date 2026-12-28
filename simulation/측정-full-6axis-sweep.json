@@ -1,5 +1,5 @@
 {
-  "elapsed_s": 173.7,
+  "elapsed_s": 122.9,
   "designed_coaxial_bearing_mm": {
     "visor_vs_frame_radial": 0.2,
     "visor_vs_cradle_axial": 0.5
@@ -302,23 +302,23 @@
     {
       "cat": "B_JawSweep",
       "pair": "JawMech_vs_SpineAnchorBolts(0..20°)",
-      "min_mm": 8.109,
-      "pose": "Jaw=+20.0°",
+      "min_mm": 8.196,
+      "pose": "Jaw=+16.0°",
       "point_mm": [
-        -43.9,
-        12.9,
-        188.2
+        -43.5,
+        9.3,
+        187.6
       ],
       "status": "PASS"
     },
     {
       "cat": "C_Neck2Axis",
       "pair": "Pitch(-20..+20°)_HeadSpine_vs_NeckSTS3215Wire",
-      "min_mm": 8.4,
-      "pose": "NP=+16.0°",
+      "min_mm": 8.434,
+      "pose": "NP=+14.0°",
       "point_mm": [
-        19.0,
-        14.5,
+        19.2,
+        14.7,
         139.6
       ],
       "status": "PASS"
@@ -377,7 +377,7 @@
       "min_mm": 29.484,
       "pose": "Blink=4.0°",
       "point_mm": [
-        -7.7,
+        -7.8,
         -19.1,
         215.9
       ],

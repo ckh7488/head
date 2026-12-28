@@ -1,22 +1,10 @@
 # -*- coding: utf-8 -*-
-"""R5 V2.1 — Step 3 Rev3 (INDEPENDENT-AUDIT-HARDENED ZERO-DEFECT 3-AXIS EYE + EYELID + CAMERA CARTRIDGE!).
+"""Head V2 eye mechanism. Dimensions in millimetres.
 
-Output: `D:\\head\\R5-V2-눈완성.FCStd` (leaves `R5-V2-레이아웃.FCStd` untouched!).
-All 5 independent-audit findings resolved cleanly with 100% off-the-shelf M2/M3 hardware:
-  1. Motor Center M2 Joint (A-Plan): 1.40 mm solid PETG arm roof (>= 1.2 mm spec!) + 0.05 mm snug horn pocket +
-     off-the-shelf DIN 125 M2 flat washer (OD 5.0 x 0.30 mm) + standard M2x5 pan screw (3.10 mm into brass spline).
-  2. Pitch UP -20° YawMotor vs FrontSkull: shifted EyeYaw motor back 6 mm (ey_y=-35.0, ey_z_boss=178.70) ->
-     exact FCL surface-to-surface gap jumps from 0.003 mm to ~2.2+ mm at FULL -20° (no range reduction!),
-     Camera rear USB gap jumps to +16 mm, straight-down M2 screwdriver corridor opens to 9.8 mm!
-  3. Eyelid Visor Bridge vs Inner Nasal Wall: reduced bridge center radius 16.7 -> 15.8 mm (keeping 56°, Ø4.2,
-     25 mm / 62° lug) -> exact FCL gap across 0..58° (0.5° step) jumps from 0.143 mm to ~1.04 mm (>= 0.50 mm)!
-  4. TieBar Outer Wings vs Eyeball (±25° + 0.25 mm drop): smoothly ramped outer wings (|X|=16..22 mm) down 1.05 mm
-     (Z=184.55..187.00), keeping center high for EyeYaw M2+washer (+0.80 mm gap!) -> zero overlap & clear gap even at
-     assumed 0.25 mm eyeball drop, while keeping >1.1 mm clear of FrontSkull!
-  5. All 7 Rotating Locknut Joints: real off-the-shelf M3 cylindrical unthreaded bushings (ID 3.15 x OD 5.00 x L 3.00 mm)
-     prevent clamping and give smooth cylindrical contact in the TieBar ±0.60 mm Y-slot! Standard ISO 10642 M3x10 CSK
-     (yaw_L/R + coax, 4x) & M3x12 CSK (yaw_center + 4-bar links, 5x) protrude >= +0.55 mm (>1 full M3 pitch!) past all
-     7 DIN 985 M3 Nylon Locknuts! Coaxial Cradle-Frame gap widened 0.45 -> 0.50 mm.
+The nominal 06 pocket is for a 4 mm wide single horn. Check the supplied
+profile and backlash before printing. Leave the servo neutral, re-index only
+the plastic horn. The nominal 13.5 mm drive radius and the two other servos
+are unchanged. The two ends of 02 have local pitch reliefs.
 """
 
 import os
@@ -222,7 +210,7 @@ def make_scs0009_datasheet():
     # Shaft-side (front) lower wire exit bend keepout (6.0 mm bend allowance)
     wire_exit = box(-3.0, 3.0, -11.95, -5.95, -25.00, -20.50)
 
-    # 2x Standard ISO 7380 M2x5 hex-socket button screws (shank 5.0 mm: Z=-8.45..-3.45, head Ø3.5x1.30 at Z=-9.75..-8.45!)
+    # 2x M2x5 hex-socket button screws (shank 5.0 mm: Z=-8.45..-3.45, head Ø3.5x1.30 at Z=-9.75..-8.45!)
     # Motor ears (Z=-8.45..-6.85) sit FLUSH (0.00 mm gap!) against Cradle pad / Frame plate (Z=-6.85..-3.65/-4.05)!
     ms1 = cyl(1.75, 1.30, (0.0, -8.55, -9.75), (0, 0, 1)).fuse(cyl(0.95, 5.00, (0.0, -8.55, -8.45), (0, 0, 1))).removeSplitter()
     ms2 = cyl(1.75, 1.30, (0.0, +19.95, -9.75), (0, 0, 1)).fuse(cyl(0.95, 5.00, (0.0, +19.95, -8.45), (0, 0, 1))).removeSplitter()
@@ -231,12 +219,11 @@ def make_scs0009_datasheet():
 
 
 def make_stock_scs0009_horn_local(arm_len=8.4):
-    """REAL white POM stock 1-arm SCS0009 horn + DIN 125 M2 flat washer + REAL ISO 7380 M2x5 hex-socket button screw!
-      - Stock horn top = Z +3.35; pocket ceiling sits FLUSH at Z +3.35 (0.00 mm air gap under load!)
-      - Printed arm roof = Z +3.35 .. +4.75 (1.40 mm solid PETG >= 1.20 mm spec!)
-      - DIN 125 M2 flat washer (OD 5.0 x 0.30 mm) = Z +4.75 .. +5.05
-      - REAL ISO 7380 M2x5 hex-socket button screw: head Ø3.50 x 1.30 mm at Z +5.05 .. +6.35,
-        shank 5.00 mm at Z +0.05 .. +5.05 (3.15 mm into brass 20T spline!) -> 0.55 mm clear below TieBar even seated flush!
+    """Nominal 1-arm POM horn, washer and M2x5 with a Ø3.5 by 1.3 mm head.
+
+    arm_len is measured to the center of the rounded end. The 1.4 mm roof
+    and 0.3 mm washer put the head 0.55 mm below 05 at neutral. Verify
+    the actual horn profile and threaded depth before assembly.
     """
     collar = cyl(3.20, 1.35, (0.0, 0.0, 0.20), (0, 0, 1))
     hub_top = cyl(3.20, 1.80, (0.0, 0.0, 1.55), (0, 0, 1))
@@ -276,6 +263,28 @@ def make_printed_arm_on_stock_horn_local(tip_len, half_w=4.2, tip_hole_r=1.575, 
         # Exact 90.0° ISO 10642 M3 countersink (Ø6.30 -> Ø3.15 over 1.575 mm -> ZERO interference with Ø6.0x90° head!)
         cuts.append(cone(3.15, 1.575, 1.575, (0.0, tip_len, csk_z - 0.02), (0, 0, 1)))
     return arm.cut(cuts).removeSplitter()
+
+
+def make_eye_yaw_arm_local(drive_r=13.5, horn_width=4.0):
+    """06 in motor coordinates. Open the horn channel toward the face (-Y)."""
+    # Oppose the stock arm and the M3 pin, so neither blocks vertical insertion.
+    half = (horn_width + 0.36) / 2.0
+    hub = cyl(5.40, 3.30, (0, 0, 1.45))
+    tail = box(-half - 2.02, half + 2.02, -12.50, 0, 1.45, 4.75)
+    profile = [(0, 1.45), (5.35, 1.45), (7.18, 3.28), (drive_r, 3.28),
+               (drive_r, 6.70), (9.10, 6.70), (7.15, 4.75), (0, 4.75)]
+    points = [V(-4.30, y, z) for y, z in profile]
+    bridge = Part.Face(Part.makePolygon(points + [points[0]])).extrude(V(8.60, 0, 0))
+    boss = cyl(4.30, 3.42, (0, drive_r, 3.28))
+    body = hub.fuse([tail, bridge, boss]).removeSplitter()
+    # At Z=3.28 the conical mouth is Ø5.90, leaving 1.35 of radial wall.
+    return body.cut([
+        cyl(3.38, 3.25, (0, 0, 0.10)),
+        box(-half, half, -16.0, 0.0, 0.10, 3.35),
+        cyl(1.10, 8, (0, 0, 0)),
+        cone(3.00, 1.55, 1.45, (0, drive_r, 3.23)),
+        cyl(1.65, 9, (0, drive_r, 0)),
+    ]).removeSplitter()
 
 
 def make_camera_32x32():
@@ -458,7 +467,16 @@ def make_step3_cradle(orb_x, eye_y, eye_z, ey_x, ey_y, ey_z_boss, rear_y=-47.0, 
         cyl(0.98, 6.0, (ey_x - 8.55, ey_y, pad_z0 - 1.0), (0, 0, 1)),
         cyl(0.98, 6.0, (ey_x + 19.95, ey_y, pad_z0 - 1.0), (0, 0, 1)),
     ]
-    return cradle.cut([m_cut] + ear_holes).removeSplitter()
+    # Clear 01 at the pitch limit without thinning the two eye-bearing tongues.
+    reliefs = []
+    for x in (-18.75, 14.25):
+        for yz in (
+            [(-0.30, 3.50), (2.20, 2.50), (3.00, 2.50), (3.00, 4.41), (-0.30, 4.41)],
+            [(-2.20, 1.50), (-1.40, 3.50), (-1.40, 4.41), (-3.00, 4.41), (-3.00, 1.50)],
+        ):
+            p = [V(x, rear_y + y, eye_z + z) for y, z in yz]
+            reliefs.append(Part.Face(Part.makePolygon(p + [p[0]])).extrude(V(4.50, 0, 0)))
+    return cradle.cut([m_cut] + ear_holes).removeSplitter().cut(reliefs).removeSplitter()
 
 
 def make_eyelid_visor(orb_x, eye_y, eye_z, r_in=15.5, r_out=17.9, lug_x0=-7.50, lug_x1=-4.90):
@@ -776,7 +794,7 @@ def main():
 
     # --- 01_눈좌우_코어 ---
     # ey_y = -35.00, ey_z_boss = 178.70 -> exact FCL Pitch UP -20° gap = 2.28 mm (vs 0.003 mm!), USB gap = +16 mm!
-    # M2x5 pan head top (with 1.40 mm roof + 0.30 mm DIN 125 M2 washer) = 178.70 + 6.10 = 184.80 (+0.80 mm below TieBar 185.60!)
+    # M2 head top is at 185.05, nominally 0.55 below the tie bar.
     # Stepped TieBar outer wings: Z = 184.55 .. 187.00 (2.45 mm), M3 bushing Z = 187.00 .. 190.00 (3.00 mm),
     # Eyeball tail Z = 187.30 .. 189.70 (2.40 mm, +0.30 mm gap above TieBar -> +0.05 mm clear even at 0.25 mm drop!)
     steer_r = 13.5
@@ -797,14 +815,14 @@ def main():
     eye_local = make_gimbal_eyeball(r=14.0, steer_r=steer_r, steer_z_off=steer_z_off)
 
     pl_ey_arm = basis_placement((ey_x, ey_y, ey_z_boss), (1, 0, 0), (0, 1, 0), (0, 0, 1))
-    ey_stock_horn_0 = transform_shape(stock_horn_local, pl_ey_arm)
+    # Ten teeth on the 20T spline. Do not change the motor zero or the other horns.
+    ey_stock_horn_0 = rot_z_about(transform_shape(stock_horn_local, pl_ey_arm), ey_x, ey_y, 180)
     ey_washer_0 = transform_shape(m2_washer_local, pl_ey_arm)
     ey_m2_ctr_0 = transform_shape(m2_ctr_local, pl_ey_arm)
-    ey_arm_0 = transform_shape(
-        make_printed_arm_on_stock_horn_local(tip_len=steer_r, half_w=4.2, tip_hole_r=1.575, arm_len=8.4,
-                                             tip_csk_side="-Z", tip_z0=3.10, tip_z1=6.70),
-        pl_ey_arm,
-    )
+    ey_arm_0 = transform_shape(make_eye_yaw_arm_local(steer_r), pl_ey_arm)
+    # A new Placement resets a previous rotation. Check the final, assembled part.
+    if ey_stock_horn_0.BoundBox.Center.y >= ey_y or ey_stock_horn_0.common(ey_arm_0).Volume > 1e-6:
+        raise ValueError("06 requires the stock horn in the open slot facing -Y")
 
     tie_bar_0 = make_stepped_tiebar(orb_x, steer_y, ey_x, horn_tip_y, tie_ctr0, tie_ctr1, tie_out0, tie_out1)
 
@@ -868,7 +886,7 @@ def main():
         n_yaw_r = rot_z_about(make_m3_hex_nut((+orb_x, eye_y, eye_z + 5.42), (0, 0, 1), rot_deg=30.0), +orb_x, eye_y, yaw_deg)
         p_st_l = make_m3_flush_csk_z(-orb_x + dx, steer_y + dy, tie_out0, 10.0, dir_z=+1)
         p_st_r = make_m3_flush_csk_z(+orb_x + dx, steer_y + dy, tie_out0, 10.0, dir_z=+1)
-        p_horn = make_m3_flush_csk_z(ey_x + dx, horn_tip_y + dy, ey_z_boss + 3.10, 12.0, dir_z=+1)
+        p_horn = make_m3_flush_csk_z(ey_x + dx, horn_tip_y + dy, ey_z_boss + 3.23, 12.0, dir_z=+1)
         yaw_pins = Part.makeCompound([p_yaw_l, p_yaw_r, p_st_l, p_st_r, p_horn])
 
         b_st_l = make_m3_bushing((-orb_x + dx, steer_y + dy, tie_out1), (0, 0, 1), 3.00)
@@ -876,6 +894,9 @@ def main():
         b_horn = make_m3_bushing((ey_x + dx, horn_tip_y + dy, ey_z_boss + 6.70), (0, 0, 1), 3.00)
         n_st_l = make_m3_locknut((-orb_x + dx, steer_y + dy, tie_out1 + 3.00), (0, 0, 1))
         n_st_r = make_m3_locknut((+orb_x + dx, steer_y + dy, tie_out1 + 3.00), (0, 0, 1))
+        # Present the flats to a spanner approaching from the rear.
+        n_st_l = rot_z_about(n_st_l, -orb_x + dx, steer_y + dy, 30)
+        n_st_r = rot_z_about(n_st_r, +orb_x + dx, steer_y + dy, 30)
         n_horn = make_m3_locknut((ey_x + dx, horn_tip_y + dy, ey_z_boss + 9.70), (0, 0, 1))
 
         # EyePitch 4-Bar (Crank & Lug X=+10.50..+13.85, Bushings +7.50..+10.50, Link +7.70..+10.30, Locknuts +3.50..+7.50, M3x12 CSK!)
@@ -982,9 +1003,9 @@ def main():
     # Populate FreeCAD Document (preserving exact object names & solid ordering expected by 재검사.py!)
     add_part(doc, f_yaw, "Eyeball_Left", "안구_좌(Ø28_캡티브너트_Ø5.2부싱구멍)", p0["EyeL"], COL_EYE)
     add_part(doc, f_yaw, "Eyeball_Right", "안구_우(Ø28_캡티브너트_Ø5.2부싱구멍)", p0["EyeR"], COL_EYE)
-    add_part(doc, f_yaw, "EyePitch_Cradle_1Piece", "눈상하_요람(중앙모터Y-35+28.5mm실측)", p0["Cradle"], COL_MECH)
+    add_part(doc, f_yaw, "EyePitch_Cradle_1Piece", "02_눈상하_요람(가로보양끝여유홈)", p0["Cradle"], COL_MECH)
     add_part(doc, f_yaw, "EyeYaw_Motor_SCS0009", "눈좌우_모터_SCS0009(실측20T)", p0["YawMotor"], COL_BODY)
-    add_part(doc, f_yaw, "EyeYaw_Horn", "눈좌우_구동_혼(1.4mm지붕+M2와셔+M2x5)", p0["YawArm"], COL_ACCENT)
+    add_part(doc, f_yaw, "EyeYaw_Horn", "06_눈좌우_구동암(혼180도_개방홈)", p0["YawArm"], COL_ACCENT)
     add_part(doc, f_yaw, "EyeYaw_TieBar_Parallelogram", "눈좌우_단차타이바(양끝-1.05mm+Ø5.2부싱장공)", p0["TieBar"], COL_TIE)
     add_part(doc, f_yaw, "EyeYaw_M3_Pins_5", "눈좌우_M3볼트_5개(M3x20_2+M3x10_2+M3x12_1)", p0["YawPins"], COL_METAL)
 
@@ -994,7 +1015,7 @@ def main():
     add_part(doc, f_pitch, "EyePitch_Link_Bar", "눈상하_링크_막대_24mm(Ø5.2부싱구멍)", p0["PitchLink"], COL_ACCENT)
     add_part(doc, f_pitch, "EyePitch_Coax_M3_Pins", "눈상하_동축_M3x10접시볼트_2개(캡티브너트)", coax_pins, COL_METAL)
     add_part(doc, f_pitch, "EyePitch_Link_M3_Pins", "눈상하_링크_M3x12접시볼트_2개", p0["PitchPins"], COL_METAL)
-    add_part(doc, f_pitch, "SCS0009_Stock_Horns_3", "SCS0009_순정1암POM혼_3개", p0["StockHorns"], COL_HORN_STOCK)
+    add_part(doc, f_pitch, "SCS0009_Stock_Horns_3", "SCS0009_1암POM혼_3개(06만180도)", p0["StockHorns"], COL_HORN_STOCK)
     add_part(doc, f_pitch, "DIN125_M2_Washers_3", "DIN125_M2평와셔_3개(Ø5x0.3)", p0["M2Washers"], COL_METAL)
     add_part(doc, f_pitch, "SCS0009_M2_Screws_9", "M2나사_9개(표준M2x5_3개+동봉고정_6개)", p0["M2Screws"], COL_METAL)
     add_part(doc, f_pitch, "M3_Bushings_OD5xL3_7", "M3_기성원통부싱_7개(ID3.1xOD5xL3)", p0["M3Bushings"], COL_BUSH)

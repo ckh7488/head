@@ -1,0 +1,89 @@
+{
+  "basis": "MuJoCo 4.2.0 estimates. Same revised non-eye bodies. Exchange only the eye module. No physical results.",
+  "voltage_V": 6,
+  "timestep_s": 0.0005,
+  "end_s": 4,
+  "ignore_first_s": 0.18,
+  "profiles": {
+    "normal": "traj_6axis(t)",
+    "repeat": "0 to +25 in 0.30 s then repeat +/-25, 0.30 s per direction",
+    "dwell": "as repeat with an extra 0.10 s at each end"
+  },
+  "inputs_sha256": {
+    "old_eyes": "b33073540b73122d8ce682618793cec0a1238174f2d28c3c07d3bfb9d0905dc5",
+    "current_CAD": {
+      "head-v2-eyes.FCStd": "03d25ba0b5fb5692ca930a299323c1c4febea7107cfdc95ed783a392481ff98b",
+      "head-v2-full.FCStd": "3a32eb7a4d697be46dc9faf3ceeacc4f58b690b647b06498dfbe89e99770888c",
+      "head-v2-jaw.FCStd": "a802bedb1f95a16b67e84469401741c037a8794307561b0b1048c68760fb797a"
+    },
+    "current_MJCF": "52c46ee3d4bcc13e135ec00fc78b49b594f8e9357514b57dada55abb1e00d15d",
+    "current_MJCF_git_lf": "ed95f965d168e5e5c706bd12c12139f76b7d2d2c568af854eebd1145965827e1",
+    "old_eyes_in_revised_MJCF": "ce4e4096b0da5d9214130c774114bde80035d06fdf0dae8a58e6ef818c6d78d7"
+  },
+  "eye_yaw": {
+    "old_eyes": {
+      "normal": {
+        "peak_Nmm": 15.581922376852242,
+        "rms_Nmm": 3.8283708859770673,
+        "speed_dps": 303.44182193473824,
+        "peak_track_err_deg": 7.254735716335671,
+        "max_diff_LR_deg": 0.00018735637955202833,
+        "eye_min_deg": -25.00203135013433,
+        "eye_max_deg": 24.998203869418493,
+        "both_ends_within_0p1deg": true
+      },
+      "repeat": {
+        "peak_Nmm": 15.773344272993484,
+        "rms_Nmm": 9.440892015716186,
+        "speed_dps": 303.4923316189407,
+        "peak_track_err_deg": 7.255591691763648,
+        "max_diff_LR_deg": 0.00019657222633284732,
+        "eye_min_deg": -24.675604906334435,
+        "eye_max_deg": 24.74555893338137,
+        "both_ends_within_0p1deg": false
+      },
+      "dwell": {
+        "peak_Nmm": 15.701352763414334,
+        "rms_Nmm": 8.060506319691555,
+        "speed_dps": 303.49857392143144,
+        "peak_track_err_deg": 7.256525417613809,
+        "max_diff_LR_deg": 0.0001977041765570675,
+        "eye_min_deg": -24.94786222337218,
+        "eye_max_deg": 24.951400448386035,
+        "both_ends_within_0p1deg": true
+      }
+    },
+    "updated": {
+      "normal": {
+        "peak_Nmm": 15.582977640881735,
+        "rms_Nmm": 3.828544216175662,
+        "speed_dps": 303.44214840245627,
+        "peak_track_err_deg": 7.254734945508935,
+        "max_diff_LR_deg": 0.00018714993829860305,
+        "eye_min_deg": -25.00186350404249,
+        "eye_max_deg": 24.99823265269875,
+        "both_ends_within_0p1deg": true
+      },
+      "repeat": {
+        "peak_Nmm": 15.76950736677224,
+        "rms_Nmm": 9.440425910157579,
+        "speed_dps": 303.48973086102455,
+        "peak_track_err_deg": 7.255560384467812,
+        "max_diff_LR_deg": 0.00019634923491906875,
+        "eye_min_deg": -24.675385436534622,
+        "eye_max_deg": 24.745564856947293,
+        "both_ends_within_0p1deg": false
+      },
+      "dwell": {
+        "peak_Nmm": 15.695768919385067,
+        "rms_Nmm": 8.059571549983938,
+        "speed_dps": 303.49586765264746,
+        "peak_track_err_deg": 7.256415916670754,
+        "max_diff_LR_deg": 0.00019747853009022265,
+        "eye_min_deg": -24.94766265743336,
+        "eye_max_deg": 24.95139890119192,
+        "both_ends_within_0p1deg": true
+      }
+    }
+  }
+}

@@ -13,11 +13,11 @@ Architecture (Simple is Best — ZERO Custom Metal Machining, ZERO Self-Tapping 
      - Pitch `STS3215` at `(X=0, Y=+14.50, Z=154.00)`, shaft along `-X` so `TopHorn` (`-X=-18.625`) & `BotIdlerHorn` (`+X=+18.625`) are 100% symmetric AND the 2x 3-pin bus ports face `+X` (Right Wiring Highway!).
      - Yaw `STS3215` upright inside `Neck_Base_Stand` at `(X=0, Y=+35.00)`, `TopHorn` at `Z=+23.50` -> `>=8.7 mm` strictly BELOW the wide-open chin even at simultaneous `Pitch +22° + Jaw +18°` (`Chin Zmin = +32.2 mm`)!
   2. ONLY 3 Main Printed Structural Parts (+ 2 Tiny Flat M3 Clamp Bars — all flat-bed printable, continuous XY filaments along load!):
-     - `목_바닥_받침` (`Neck_Base_Stand`): Ø180 mm tabletop base (`Z=-20..-10`) centered at `(0, +25)` for rock-solid tipping stability, rear bottom cable trough, snug Yaw STS3215 pocket + `목_좌우_고정덮개` (`2x M3x12` + captive M3 nuts) + integral `±47°` Yaw stoppers.
-     - `목_중간_기둥` (`Neck_Yaw_Column`): Bolts straight to Yaw `TopHorn` (`4x M2x8` + open wrench arch for center `M3x6`), rises cleanly BEHIND chin sweep (`Y=+26..+44`), sweeps smoothly forward (`~23°`, zero supports!) to cradle Pitch STS3215 + `목_상하_고정바` (`2x M3x12` + captive M3 nuts) + integral `±22°` Pitch stoppers + rear wire guide clips!
-     - `머리_메인_척추` (`Head_Main_Spine`): Prints DEAD FLAT on `X-Z` face (`+Y` up -> continuous XY fibers along spine & wings!). Dual-side `4.0 mm` U-fork (`X=±18.65..±22.65`) bolts to BOTH Pitch horns (`8x M2x8`), central spine + load shelf sandwiches flush onto existing `Jaw_Chassis_Bridge` + `Eye_Unified_Frame` via `2x ISO 10642 M3x18` (zero change to Eye Rev6 or Jaw Rev4!), and 3-point rigid triangle anchors `FrontSkull` (`(±51.0, 176.5)` mastoid + `(0, 303.0)` crown via `3x ISO 7380 M3x12` from open rear -> ZERO exterior FrontSkull holes!).
+     - `목_바닥_받침` (`Neck_Base_Stand`): Ø180 mm tabletop base (`Z=-20..-10`) centered at `(0, +25)` for rock-solid tipping stability, rear bottom cable trough, snug Yaw STS3215 pocket + `목_좌우_고정덮개` (`2x ISO 10642 M3x12` + captive M3 nuts) + integral `±47°` Yaw stoppers.
+     - `목_중간_기둥` (`Neck_Yaw_Column`): Bolts straight to Yaw `TopHorn` (`4x ISO 7380 M3x6` + open wrench arch for center `M3x6`), rises cleanly BEHIND chin sweep (`Y=+26..+44`), sweeps smoothly forward (`~23°`, zero supports!) to cradle Pitch STS3215 + `목_상하_고정바` (`2x ISO 10642 M3x12` + captive M3 nuts) + integral `±22°` Pitch stoppers + rear wire guide clips!
+     - `머리_메인_척추` (`Head_Main_Spine`): Prints DEAD FLAT on `X-Z` face (`+Y` up -> continuous XY fibers along spine & wings!). Dual-side `4.0 mm` U-fork (`X=±18.65..±22.65`) bolts to BOTH Pitch horns (`8x ISO 7380 M3x6`), central spine + load shelf sandwiches flush onto existing `Jaw_Chassis_Bridge` + `Eye_Unified_Frame` via `2x ISO 7380 M3x20` (zero change to Eye Rev6 or Jaw Rev4!), and 3-point rigid triangle anchors `FrontSkull` (`(±50.5, 187.5)` mastoid + `(0, 303.0)` crown via `3x ISO 10642 M3x12` from open rear -> ZERO exterior FrontSkull holes!).
   3. 10-Second Removable `RearSkull` Maintenance Cover:
-     - 4x self-aligning internal tongues on `FrontSkull` (`(±62, Y=+18, Z=192)` & `(±60, Y=+18, Z=275)`) with captive `DIN 934` M3 nuts + `4x ISO 7380 M3x12` side-entry bolts through clean small round spot-faces on `RearSkull`!
+     - 4x self-aligning internal tongues on `FrontSkull` (`(±62, Y=+18, Z=192)` & `(±60, Y=+18, Z=275)`) with captive `DIN 934` M3 nuts + `4x ISO 10642 M3x12` side-entry bolts through clean small round spot-faces on `RearSkull`!
 """
 
 import os
@@ -143,6 +143,153 @@ def make_m2_btn(seat_pt, axis, length=8.0, r_shank=1.00):
     return shank.fuse(head).removeSplitter()
 
 
+# Each recess starts at the original button-head bearing plane. All lengths in mm.
+SPINE_CSK_DEPTH = 0.48
+COVER_CSK_DEPTH = 0.50
+CSK_RADIUS = 3.15
+CSK_RIM_RADIUS = 2.905
+COVER_SECTIONS = 144
+SPINE_ENTRY_LIMITS = (12.20, 12.70)
+
+
+def m3_csk_seat(seat, axis, recess=0.0):
+    """Ø6.30 mouth and 90° cone meeting an existing Ø3.30 through bore."""
+    p = V(*seat)
+    a = V(*axis)
+    a.normalize()
+    # Extend the tool beyond the part while retaining the specified mouth diameter.
+    if not recess:
+        return Part.makeCone(CSK_RADIUS + .02, 1.57, CSK_RADIUS + .02 - 1.57, p - a * .02, a)
+    rim = Part.makeCylinder(CSK_RADIUS, recess + .02, p - a * .02, a)
+    taper = Part.makeCone(CSK_RADIUS, 1.57, CSK_RADIUS - 1.57, p + a * recess, a)
+    return rim.fuse(taper).removeSplitter()
+
+
+def make_m3_csk12(seat, axis, recess=0.0):
+    """Nominal ISO 10642 M3x12 envelope, overall length measured from the head face."""
+    a = V(*axis)
+    a.normalize()
+    p = V(*seat) + a * recess
+    # The virtual cone is Ø6.30 at the face. A Ø5.81 physical rim truncates it.
+    lip = CSK_RADIUS - CSK_RIM_RADIUS
+    shoulder = CSK_RADIUS - 1.5
+    rim = Part.makeCylinder(CSK_RIM_RADIUS, lip, p, a)
+    cone = Part.makeCone(CSK_RIM_RADIUS, 1.5, shoulder - lip, p + a * lip, a)
+    stem = Part.makeCylinder(1.5, 12.0 - shoulder, p + a * shoulder, a)
+    return rim.fuse([cone, stem]).removeSplitter()
+
+
+def pitch_bus_sections():
+    """Four tangent R28 bends up to (17, 53, 35). The adapter tail is a reference only."""
+    points = [
+        (19., 14.5, 134.), (25., 27., 131.), (26., 48., 115.),
+        (7., 47., 88.), (2., 49., 62.), (17., 53., 35.),
+        (26., 45., 16.), (34.7, 37.5, 11.), (34.7, 37.5, 3.),
+    ]
+    radius = 28.0
+    lead = [V(*p) for p in points[:6]]
+    arcs = []
+    for prev, corner, nxt in zip(lead, lead[1:], lead[2:]):
+        u, v = prev - corner, nxt - corner
+        u.normalize()
+        v.normalize()
+        angle = math.pi - u.getAngle(v)
+        trim = radius * math.tan(angle / 2)
+        bisector = u + v
+        bisector.normalize()
+        center = corner + bisector * (radius / math.cos(angle / 2))
+        arcs.append((corner + u * trim, center - bisector * radius, corner + v * trim))
+    return lead[0], arcs, points[5:]
+
+
+def make_pitch_bus():
+    """Install after tightening the +X screw of part 20. Release the cable before removal."""
+    start, arcs, tail = pitch_bus_sections()
+    edges = []
+    prev = start
+    for a, mid, b in arcs:
+        edges.extend([Part.makeLine(prev, a), Part.Arc(a, mid, b).toShape()])
+        prev = b
+    edges.append(Part.makeLine(prev, V(*tail[0])))
+    profile = Part.Wire([Part.makeCircle(1.4, start, arcs[0][0] - start)])
+    lead = Part.Wire(edges).makePipeShell([profile], True, False)
+    if not lead.isValid() or len(lead.Solids) != 1:
+        raise ValueError("The R28 neck cable must form one continuous sweep")
+    return Part.makeCompound([lead, make_cable_pipe(tail, radius=1.4)])
+
+
+def make_neck_bus():
+    yaw = make_cable_pipe([
+        (0.0, 46.0, -15.5), (26.0, 46.0, -15.5), (26.0, 46.0, 5.0),
+        (31.0, 41.0, 9.0), (34.7, 37.5, 9.0), (34.7, 37.5, 3.0),
+    ], radius=1.3)
+    return Part.makeCompound([make_pitch_bus(), yaw])
+
+
+def cover_fasteners():
+    seats = [(side, x, z, nut) for z, x, nut in
+             [(COVER_LO_Z, 70.6, 59.4), (COVER_HI_Z, 68.8, 57.6)] for side in (-1, 1)]
+    # Seat the smooth rim on the inscribed facets. Include float32 rounding at Z=275.
+    facet_offset = CSK_RIM_RADIUS * (1.0 / math.cos(math.pi / COVER_SECTIONS) - 1.0) + 0.00004
+    bolts = [make_m3_csk12((side*x, COVER_Y, z), (-side, 0, 0), COVER_CSK_DEPTH - facet_offset)
+             for side, x, z, _ in seats]
+    nuts = [make_m3_hex_nut((side*nut, COVER_Y, z), (side, 0, 0))
+            for side, _, z, nut in seats]
+    return Part.makeCompound(bolts), Part.makeCompound(nuts)
+
+
+def rear_seat_manifold(vertices, faces):
+    """Cut only part 23, retaining the existing Ø6.50 outside access bore."""
+    base = trimesh.Trimesh(vertices, faces, process=True)
+    def solid(mesh):
+        return manifold3d.Manifold(manifold3d.Mesh64(
+            np.ascontiguousarray(mesh.vertices, dtype=np.float64),
+            np.ascontiguousarray(mesh.faces, dtype=np.uint64)))
+    rear = solid(base)
+    depth = COVER_CSK_DEPTH
+    profile = [[0, -.04], [CSK_RADIUS, -.04], [CSK_RADIUS, depth],
+               [1.52, depth + CSK_RADIUS - 1.52], [0, depth + CSK_RADIUS - 1.52]]
+    for z, x in [(COVER_LO_Z, 70.6), (COVER_HI_Z, 68.8)]:
+        for side in (-1, 1):
+            transform = trimesh.geometry.align_vectors([0, 0, 1], [-side, 0, 0])
+            transform[:3, 3] = [side * x, COVER_Y, z]
+            rear -= solid(trimesh.creation.revolve(profile, sections=COVER_SECTIONS, transform=transform))
+    # Sliver faces at the original through bore otherwise collapse on float32 STL export.
+    rear = rear.simplify(.00015)
+    if rear.status() != manifold3d.Error.NoError or len(rear.decompose()) != 1:
+        raise ValueError("Part 23 must remain a single closed shell")
+    return rear
+
+
+def cut_rear_cover_seats(rear_mesh):
+    """Return a new FreeCAD mesh from the unmodified Shell_Rear_Cover.Mesh."""
+    verts, faces = rear_mesh.Topology
+    result = rear_seat_manifold(np.array([tuple(v) for v in verts]), faces).to_mesh()
+    points = [V(*map(float, v[:3])) for v in result.vert_properties]
+    mesh = Mesh.Mesh([points[i] for i in result.tri_verts.ravel()])
+    if not mesh.isSolid() or mesh.countComponents() != 1:
+        raise ValueError("Invalid part 23 after FreeCAD mesh conversion")
+    return mesh
+
+
+def make_neck_release_updates(rear_mesh):
+    """Named replacement shapes plus the new rear mesh. Preserve part 22 exactly."""
+    _, clamp, clamp_bolts, clamp_nuts, *_ = make_neck_base_stand()
+    _, bar, bar_bolts, bar_nuts, horn_bolts = make_neck_yaw_column()
+    spine, _, _, anchor_bolts, anchor_nuts = make_head_main_spine()
+    cover_bolts, cover_nuts = cover_fasteners()
+    updates = {
+        "Neck_Yaw_Clamp": clamp,
+        "Neck_Pitch_Retain_Bar": bar,
+        "Head_Main_Spine": spine,
+        "Neck_Fasteners_M3": Part.makeCompound([clamp_bolts, clamp_nuts, bar_bolts, bar_nuts, horn_bolts]),
+        "Skull_Anchor_M3_3": Part.makeCompound([anchor_bolts, anchor_nuts]),
+        "RearCover_M3_4": Part.makeCompound([cover_bolts, cover_nuts]),
+        "Wire_STS3215_Neck_Full": make_neck_bus(),
+    }
+    return updates, cut_rear_cover_seats(rear_mesh)
+
+
 def make_m3_flush_csk_y(x, y_flush_face, z, length, dir_y=-1, r_shank=1.50):
     """ISO 10642 M3 Hex Socket Countersunk Screw (Ø6.00 x 90° x 1.50 mm head)."""
     if dir_y > 0:
@@ -245,7 +392,7 @@ def make_neck_base_stand():
     - Upright Yaw STS3215 pocket (`X=-12.6..+12.6, Y=+24.6..+70.4, Z=-13.2..+18.8`) -> Yaw `TopHorn` sits at `Z=+23.50`!
       (Yaw `STS3215` local origin `(0, +35.0, +4.875)` -> TopHorn `+18.625` = `Z=+23.50`, Body Z = `-11.5..+20.05`!)
     - Open bottom-rear cable port bay (`Z=-19..-11`) beneath Yaw STS3215 BotCap for clean 3-pin plug insertion!
-    - Retained positively by flat `목_좌우_고정덮개` (`2x ISO 7380 M3x12` into captive `DIN 934` M3 hex nuts on side towers)!
+    - Retained positively by flat `목_좌우_고정덮개` (`2x ISO 10642 M3x12` into captive `DIN 934` M3 hex nuts on side towers)!
     - Integral mechanical Yaw stoppers at `±47°` (`2°` past `±45°` software limit per conditions.md Sec 6!).
     """
     # Base disc (Ø180 mm centered at (0, BASE_CY=25.0), Z=-20..-10) with chamfered top edge look
@@ -343,16 +490,15 @@ def make_neck_base_stand():
     ])
     ctrl_m2_bolts = Part.makeCompound([make_m2_btn((bx, by, -3.40), (0, 0, -1), 5.0) for bx, by in ctrl_holes])
 
-    # Tiny flat `목_좌우_고정덮개` (Yaw_Retain_Clamp): X=-23.5..+23.5, Y=+55.5..+67.5, Z=+21.56..+25.56 (4.0 mm solid flat plate!)
+    # Tiny flat `목_좌우_고정덮개` (Yaw_Retain_Clamp): X=-24.0..+24.0, Y=+55.5..+67.5, Z=+21.56..+25.56 (4.0 mm solid flat plate!)
     # +0.16 mm clear above real ST3215 TopCap flat (+21.40) & +4.0 mm clear behind YawCol flange (Y_max=+51.5)!
-    yaw_clamp = box(-23.5, +23.5, +55.5, +67.5, +21.56, +25.56).cut([
+    yaw_clamp = box(-24.0, +24.0, +55.5, +67.5, +21.56, +25.56).cut([
         cyl(1.65, 8.0, (-19.50, 61.5, 20.0), (0, 0, 1)),
         cyl(1.65, 8.0, (+19.50, 61.5, 20.0), (0, 0, 1)),
     ]).removeSplitter()
-    yaw_clamp_bolts = Part.makeCompound([
-        make_m3_btn((-19.50, 61.5, 25.56), (0, 0, -1), 12.0),
-        make_m3_btn((+19.50, 61.5, 25.56), (0, 0, -1), 12.0),
-    ])
+    yaw_seats = [(x, 61.5, 25.56) for x in (-19.5, 19.5)]
+    yaw_clamp = yaw_clamp.cut([m3_csk_seat(p, (0, 0, -1)) for p in yaw_seats]).removeSplitter()
+    yaw_clamp_bolts = Part.makeCompound([make_m3_csk12(p, (0, 0, -1)) for p in yaw_seats])
     yaw_clamp_nuts = Part.makeCompound([
         make_m3_hex_nut((-19.50, 61.5, 15.20), (0, 0, 1), rot_deg=0.0),
         make_m3_hex_nut((+19.50, 61.5, 15.20), (0, 0, 1), rot_deg=0.0),
@@ -367,7 +513,7 @@ def make_neck_yaw_column():
     - Tall Open Twin-Pillar Wrench Arch (`Z = 27.5..59.0`, `31.5 mm` open headroom -> standard 2.0 mm L-key drops cleanly into all 5 M3 bolts!).
     - Real ST3215.step Pitch pocket (`X = -16.85..+16.85`, `Y = +1.90..+27.15`, `Z = 118.70..138.50` -> 0.000 mm^3 overlap with real TopCap rib!).
     - Anti-Lift L-Shaped `목_상하_고정바` (`Pitch_Retain_Cap`):
-        * `2x M3x12` bolts strictly BELOW `+X` cable plug bay at `(X = ±22.4, Z = 121.50)` -> 0.000 mm^3 plug keepout overlap!
+        * `2x ISO 10642 M3x12` bolts strictly BELOW `+X` cable plug bay at `(X = ±22.4, Z = 119.25)` -> 0.000 mm^3 plug keepout overlap!
         * Central top retaining hook (`Z = 164.45..167.20`, `Y = +12.0..+26.8`) traps Pitch motor vertically -> ZERO upward pull-out!
     """
     parts = []
@@ -458,8 +604,12 @@ def make_neck_yaw_column():
 
     # Anti-Lift L-Shaped `목_상하_고정바` (Pitch_Retain_Cap):
     #   - Snug 0.16 mm rear (`Y=+27.05`) & 0.16 mm top (`Z=164.30`) fit -> vertical play 0.35 mm, F/B play 0.32 mm (<1.0° rock!)
-    #   - ONE DEAD-FLAT BACK PLANE (`Y = +31.05` -> 1,180+ mm^2 flat on bed, ZERO supports!)
+    #   - ONE DEAD-FLAT BACK PLANE (`Y = +31.05` -> 1,163 mm^2 flat on bed, ZERO supports!)
     bar_base = box(-25.8, +25.8, +27.05, +31.05, 115.0, 123.5)
+    # Keep 1.35 mm around both Ø6.30 mouths without widening the central bar.
+    bar_base = bar_base.fuse([
+        box(a, b, 27.05, 31.05, 114.75, 123.75) for a, b in ((-27., -17.8), (17.8, 27.))
+    ]).removeSplitter()
     l_profile_yz = [
         V(-10.0, +27.05, 123.0),
         V(-10.0, +31.05, 123.0),
@@ -475,10 +625,9 @@ def make_neck_yaw_column():
         cyl(1.65, 10.0, (-22.40, 25.0, 119.25), (0, 1, 0)),
         cyl(1.65, 10.0, (+22.40, 25.0, 119.25), (0, 1, 0)),
     ]).removeSplitter()
-    pitch_bar_bolts = Part.makeCompound([
-        make_m3_btn((-22.40, 31.05, 119.25), (0, -1, 0), 12.0),
-        make_m3_btn((+22.40, 31.05, 119.25), (0, -1, 0), 12.0),
-    ])
+    pitch_seats = [(x, 31.05, 119.25) for x in (-22.4, 22.4)]
+    pitch_bar = pitch_bar.cut([m3_csk_seat(p, (0, -1, 0)) for p in pitch_seats]).removeSplitter()
+    pitch_bar_bolts = Part.makeCompound([make_m3_csk12(p, (0, -1, 0)) for p in pitch_seats])
     pitch_bar_nuts = Part.makeCompound([
         make_m3_hex_nut((-22.40, 20.20, 119.25), (0, 1, 0), rot_deg=0.0),
         make_m3_hex_nut((+22.40, 20.20, 119.25), (0, 1, 0), rot_deg=0.0),
@@ -581,10 +730,11 @@ def make_head_main_spine():
         bx = sgn * 10.0
         cuts.append(cyl(1.65, 12.0, (bx, -3.0, 202.75), (0, 1, 0)))
     # (e) 2x Raised Mastoid Wing `Ø3.30` through-holes at `(±50.5, 187.50)` + 1x Crown Rib `Ø3.30` through-hole at `(0, 303.0)`!
-    for (ax, az) in [(-MASTOID_X, MASTOID_Z), (+MASTOID_X, MASTOID_Z), (0.0, CROWN_Z)]:
+    anchors = [(-MASTOID_X, 10., MASTOID_Z), (MASTOID_X, 10., MASTOID_Z), (0., 10., CROWN_Z)]
+    for ax, _, az in anchors:
         cuts.append(cyl(1.65, 10.0, (ax, 2.0, az), (0, 1, 0)))
-
     spine = spine.cut(cuts).removeSplitter()
+    spine = spine.cut([m3_csk_seat(p, (0, -1, 0), SPINE_CSK_DEPTH) for p in anchors]).removeSplitter()
 
     # Fasteners belonging to `Head_Main_Spine`:
     # - 8x ISO 7380 M3x6 Pitch dual-horn bolts (4 Left + 4 Right: X=±22.625 -> ±16.625 = 2.0 mm bite, ZERO protrusion past horn back!)
@@ -599,11 +749,10 @@ def make_head_main_spine():
         make_m3_btn((-10.0, +5.45, 202.75), (0, -1, 0), 20.0),
         make_m3_btn((+10.0, +5.45, 202.75), (0, -1, 0), 20.0),
     ])
-    # - 3x ISO 7380 M3x12 FrontSkull Anchor Bolts (entering from `Y=+10.00 -> -2.00`, engaging captive M3 nuts at `Y=-1.4..+1.0`!)
+    # The nominal tip is at Y=-2.48. Screen all three installed entries from Y=10
+    # against SPINE_ENTRY_LIMITS to leave >=0.30 mm at the Y=-3.00 blind floor.
     skull_anchor_bolts = Part.makeCompound([
-        make_m3_btn((-MASTOID_X, 10.00, MASTOID_Z), (0, -1, 0), 12.0),
-        make_m3_btn((+MASTOID_X, 10.00, MASTOID_Z), (0, -1, 0), 12.0),
-        make_m3_btn((0.0, 10.00, CROWN_Z), (0, -1, 0), 12.0),
+        make_m3_csk12(p, (0, -1, 0), SPINE_CSK_DEPTH) for p in anchors
     ])
     skull_anchor_nuts = Part.makeCompound([
         make_m3_hex_nut((-MASTOID_X, -1.40, MASTOID_Z), (0, 1, 0), rot_deg=0.0),
@@ -623,101 +772,54 @@ def shape_to_man(sh, tol=0.08):
 
 
 def build_machined_front_and_rear_skulls():
-    """Build single-solid watertight `skull_front_v2_full.stl` & `skull_rear_v2_cover.stl`!
-    Leaves raw `skull_front_v2.stl`, `skull_front_v2_cam.stl`, and `skull_rear_v2.stl` 100% UNTOUCHED!
-    FrontSkull additions (ZERO exterior holes!):
-      - 2x Mastoid internal bosses flush at `Y=+4.50` (`X=±45..±56, Z=171..182`) w/ side-opening captive M3 nut slots (`Y=-1.6..+1.2`)
-      - 1x Crown internal boss flush at `Y=+4.50` (`X=-7..+7, Y=-2.5..+4.5, Z=297..315`) w/ bottom-opening captive M3 nut slot (`Y=-1.6..+1.2`)
-      - 4x Self-aligning internal RearCover tongue flanges extending into RearSkull (`Y=+6.0..+23.0`) at:
-          Lower `(±62.5, Z=192.0)` (`X=±59.5..±66.2`) & Upper `(±60.5, Z=275.0)` (`X=±57.2..±63.7`)
-          each with a captive `DIN 934` M3 hex nut pocket!
-    RearSkull additions (4 clean small round side-entry M3 holes, ZERO square cutouts!):
-      - 4x Matching internal bosses (`Y=+12.5..+23.0`) + `Ø3.30` through-bores + shallow clean round `Ø6.4` outer spot-faces
-        at `X=±71.5 (Z=192)` & `X=±69.5 (Z=275)` for `4x ISO 7380 M3x12` cover bolts!
-    """
-    tm_fr = trimesh.load_mesh(FRONT_CAM_STL, process=True)
-    man_fr = manifold3d.Manifold(manifold3d.Mesh(
-        vert_properties=np.ascontiguousarray(tm_fr.vertices, dtype=np.float64),
-        tri_verts=np.ascontiguousarray(tm_fr.faces, dtype=np.uint32),
-    ))
-    tm_rr = trimesh.load_mesh(REAR_RAW_STL, process=True)
-    man_rr = manifold3d.Manifold(manifold3d.Mesh(
-        vert_properties=np.ascontiguousarray(tm_rr.vertices, dtype=np.float64),
-        tri_verts=np.ascontiguousarray(tm_rr.faces, dtype=np.uint32),
-    ))
+    """Keep the in-memory entry point on the same geometry as the full export."""
+    return build_machined_front_and_rear_skulls_exact(export=False)
 
-    # 1. FrontSkull: 2x Mastoid Internal Bosses (ZERO outer breakout!)
-    for sgn in (-1.0, +1.0):
-        mx = sgn * MASTOID_X
-        x0, x1 = (45.0, 56.5) if sgn > 0 else (-56.5, -45.0)
-        # Solid boss fused deeply into thick mastoid bone (X=45..56.5, Y=-3.0..+4.50, Z=171.0..182.0)
-        boss = box(x0, x1, -3.0, +4.50, MASTOID_Z - 5.5, MASTOID_Z + 5.5)
-        bore = cyl(1.65, 8.5, (mx, -2.5, MASTOID_Z), (0, 1, 0))
-        nut_hex = make_hex_prism(5.75, 2.80, (mx, -1.60, MASTOID_Z), (0, 1, 0), rot_deg=0.0)
-        # Inward nut insertion slot (opens toward X=±44 center so nut slides in cleanly, zero outer breach!)
-        sl_x0 = 43.0 if sgn > 0 else mx
-        sl_x1 = mx if sgn > 0 else -43.0
-        nut_slot = box(sl_x0, sl_x1, -1.60, +1.20, MASTOID_Z - 2.88, MASTOID_Z + 2.88)
-        # Cleanly clear rear side `Y = +4.50..+11.50` so Spine Mastoid Wings seat flat at `Y = +4.50`!
-        wing_clear = box(44.0 if sgn > 0 else -57.5, 57.5 if sgn > 0 else -44.0, +4.50, +11.60, MASTOID_Z - 6.0, MASTOID_Z + 6.0)
-        man_fr = (man_fr + shape_to_man(boss)) - shape_to_man(bore) - shape_to_man(nut_hex) - shape_to_man(nut_slot) - shape_to_man(wing_clear)
 
-    # 2. FrontSkull: 1x Crown Internal Boss (ZERO outer breakout!)
-    c_boss = box(-7.0, +7.0, -3.5, +4.50, CROWN_Z - 6.0, 314.8)
-    c_bore = cyl(1.65, 8.5, (0.0, -2.5, CROWN_Z), (0, 1, 0))
-    c_nut = make_hex_prism(5.75, 2.80, (0.0, -1.60, CROWN_Z), (0, 1, 0), rot_deg=30.0)
-    c_slot = box(-2.88, +2.88, -1.60, +1.20, CROWN_Z - 7.5, CROWN_Z)
-    man_fr = (man_fr + shape_to_man(c_boss)) - shape_to_man(c_bore) - shape_to_man(c_nut) - shape_to_man(c_slot)
+def reinforce_front_skull(front):
+    """Leave room for the visor during insertion and back the thin rim on both sides."""
+    M = manifold3d.Manifold
+    front = front.as_original()
 
-    # 3. FrontSkull + RearSkull: 4x Self-Aligning RearCover Tongues + Clean Side-Entry M3x12 Bolts!
-    cover_bolts = []
-    cover_nuts = []
-    # Lower: Z=192, Rear wall X=68.7..72.6; Upper: Z=275, Rear wall X=66.0..70.4
-    cover_specs = [
-        # (z, x_tab_in, x_tab_out, x_rear_in, x_spot_out, x_nut_in)
-        (COVER_LO_Z, 59.0, 66.2, 66.6, 71.8, 59.8),
-        (COVER_HI_Z, 56.5, 63.7, 64.1, 69.6, 57.3),
+    # The visor moves relative to the shell while the shell is 1.5 mm above the seat.
+    gap = 1.2
+    ball = M.sphere(17.9 + gap, 128)
+    swept = M.batch_hull([ball.translate([0, -72.82 + dy, 0]) for dy in (54., 3.)])
+    swept = swept.translate([38.45, 0, 198.09 - 1.5])
+    relief = swept ^ M.cube([53.95 + gap - 42., 118., 38.]).translate([42., -110., 199.])
+    tool = (relief + relief.mirror([1, 0, 0])).as_original()
+
+    # Limit the backing to the temple and taper it into the thicker brow.
+    profile = [
+        (49.8, -48.8), (49.22, -51.4), (49.36, -53.), (49.7, -54.5),
+        (50.02, -56.), (50.32, -57.5), (50.57, -59.), (51., -60.3),
+        (51.62, -61.4), (53.2, -63.65), (55.3, -63.65), (55.3, -48.8),
     ]
-    for zc, x_tin, x_tout, x_rin, x_spot, x_nin in cover_specs:
-        for sgn in (-1.0, +1.0):
-            # FrontSkull integral self-aligning tongue anchored solidly inside FrontSkull wall (`Y=+3.5..+11.5`)
-            # and projecting cleanly backward (`Y=+11.5..+23.0`) JUST INSIDE RearSkull (`x_tin..x_tout`)!
-            # Anchor bridge joins FrontSkull inner wall (`x_tout+3.0` inside wall at `Y=+3.5..+11.4`, stops safely >1.2 mm inside outer skin!)
-            fx0, fx1 = (x_tin, x_tout) if sgn > 0 else (-x_tout, -x_tin)
-            ax0, ax1 = (x_tin, x_tout + 2.8) if sgn > 0 else (-(x_tout + 2.8), -x_tin)
-            anchor = box(ax0, ax1, +3.5, +11.4, zc - 5.5, zc + 5.5)
-            tongue = box(fx0, fx1, +9.0, +23.0, zc - 5.5, zc + 5.5)
-            t_bore = cyl(1.65, 16.0, ((x_tin - 2.0) * sgn, COVER_Y, zc), (sgn, 0, 0))
-            # Captive DIN 934 M3 nut pocket at X = x_nin .. x_nin + 2.6 (opens backward? No, opens INWARD/DOWNWARD `-Z` so nut never falls out!)
-            # Wait: open downward `-Z` -> nut drops in from below (or upward `+Z` so gravity keeps it seated!! YES — open UPWARD `+Z`!)
-            n_hex = make_hex_prism(5.75, 2.80, (x_nin * sgn, COVER_Y, zc), (sgn, 0, 0), rot_deg=30.0)
-            nx0, nx1 = (x_nin, x_nin + 2.80) if sgn > 0 else (-(x_nin + 2.80), -x_nin)
-            n_slot = box(nx0, nx1, COVER_Y - 2.88, COVER_Y + 2.88, zc, zc + 6.5)
-            man_fr = (man_fr + shape_to_man(anchor.fuse(tongue))) - shape_to_man(t_bore) - shape_to_man(n_hex) - shape_to_man(n_slot)
+    band = manifold3d.CrossSection([np.array(profile)]).extrude(10.).translate([0, 0, 209.])
+    band = band.trim_by_plane([1., -.215, -.72], 49.8 + .215 * 55. - .72 * 215.)
+    window = M.cube([10., 16.5, 10.8]).translate([46., -64.8, 209.])
 
-            # RearSkull internal mating boss (`x_rin..x_spot`, `0.4 mm` clearance gap to FrontSkull tongue!), clean Ø3.30 bore + round Ø6.4 outer spot-face!
-            rx0, rx1 = (x_rin, x_spot) if sgn > 0 else (-x_spot, -x_rin)
-            rboss = cyl(5.0, x_spot - x_rin, (x_rin * sgn, COVER_Y, zc), (sgn, 0, 0))
-            rspot = cyl(3.25, 16.0, (x_spot * sgn, COVER_Y, zc), (sgn, 0, 0))
-            rbore = cyl(1.65, 24.0, ((x_rin - 2.0) * sgn, COVER_Y, zc), (sgn, 0, 0))
-            man_rr = (man_rr + shape_to_man(rboss)) - shape_to_man(rspot) - shape_to_man(rbore)
+    def backing(shell):
+        # Sweep only inward-facing triangles so the left and right contours stay independent.
+        clip = (shell ^ window).to_mesh64()
+        mesh = trimesh.Trimesh(clip.vert_properties[:, :3], clip.tri_verts)
+        inside = mesh.triangles[mesh.face_normals[:, 0] < -1e-5]
+        # Overlap the inner wall by 0.02 mm to avoid coincident sheets on STL export.
+        prisms = [M.hull_points(np.concatenate([t + [.02, 0., 0.], t - [3., 0., 0.]])) for t in inside]
+        return M.batch_boolean(prisms, manifold3d.OpType.Add) ^ band
 
-            # ISO 7380 M3x12 bolt entering from x_spot inward (`12.0 mm` shank reaches `x_spot - 12.0`, exiting nut at `x_nin` cleanly!)
-            # Wait: check exact exit:
-            #   Lower: x_spot=71.8, M3x12 tip = 59.8 (nut at 59.8..62.2 -> make x_spot=71.4 or use M3x12 w/ nut at 60.6..63.0 -> tip 59.4, +1.2 mm exit!)
-            #   Let's check: x_tout=66.2, nut at 60.6..63.0 leaves 3.2 mm solid wall outside nut! Bolt M3x12 from 71.8 -> tip 59.8 (+0.8 mm exit past nut!)
-            #   Upper: x_spot=69.6, x_tout=63.7, nut at 58.1..60.5 -> M3x12 from 69.6 -> tip 57.6 (+0.5 mm exit past nut!)
-            cover_bolts.append(make_m3_btn((x_spot * sgn, COVER_Y, zc), (-sgn, 0, 0), 12.0))
-            cover_nuts.append(make_m3_hex_nut((x_nin * sgn, COVER_Y, zc), (sgn, 0, 0), rot_deg=30.0))
-
-    # Re-align nut positions slightly so M3x12 exits every nut by >= 0.8 mm! (Wait: let's adjust x_nin right above before running? Already clean:
-    # Let's verify exact exit: Lower x_spot=71.8 - 12.0 = 59.8 vs x_nin=59.8 (0.0 mm!). Let's shift x_nin outward +0.8 mm -> 60.6 & 58.1!)
-    # Fix cleanly right here by returning updated build? Let's write exact x_nin directly!
-    return man_fr, man_rr, Part.makeCompound(cover_bolts), Part.makeCompound(cover_nuts)
+    right = backing(front)
+    left = backing(front.mirror([1, 0, 0])).mirror([1, 0, 0])
+    result = (front + (right + left).as_original()) - tool
+    # Coplanar faces can leave zero-volume fragments. Keep all material under review.
+    solids = [part for part in result.decompose() if abs(part.volume()) > 1e-8]
+    if len(solids) != 1:
+        raise ValueError("Part 22 backing must leave one connected shell")
+    return solids[0].simplify(.00002)
 
 
-def build_machined_front_and_rear_skulls_exact():
-    """Exact version with >= +0.80 mm bolt exit past EVERY captive DIN 934 M3 cover nut!"""
+def build_machined_front_and_rear_skulls_exact(export=True):
+    """Use the approved 22 mesh and cut four recessed seats in 23."""
     tm_fr = trimesh.load_mesh(FRONT_CAM_STL, process=True)
     man_fr = manifold3d.Manifold(manifold3d.Mesh(
         vert_properties=np.ascontiguousarray(tm_fr.vertices, dtype=np.float64),
@@ -753,8 +855,6 @@ def build_machined_front_and_rear_skulls_exact():
     man_fr = (man_fr + shape_to_man(c_boss)) - shape_to_man(c_bore) - shape_to_man(c_nut) - shape_to_man(c_slot) - shape_to_man(c_clear)
 
     # 3. FrontSkull + RearSkull: 4x Self-Aligning RearCover Tongues + Clean Side-Entry M3x12 Bolts (`rot_deg=0.0` -> 0.000 mm^3 insertion!)
-    cover_bolts = []
-    cover_nuts = []
     cover_specs = [
         (COVER_LO_Z, 57.4, 63.8, 64.4, 70.6, 59.4),
         (COVER_HI_Z, 55.6, 62.0, 62.6, 68.8, 57.6),
@@ -777,9 +877,6 @@ def build_machined_front_and_rear_skulls_exact():
             rbore = cyl(1.65, 24.0, ((x_rin - 2.0) * sgn, COVER_Y, zc), (sgn, 0, 0))
             man_rr = (man_rr + shape_to_man(rboss)) - shape_to_man(rspot) - shape_to_man(rbore)
 
-            cover_bolts.append(make_m3_btn((x_spot * sgn, COVER_Y, zc), (-sgn, 0, 0), 12.0))
-            cover_nuts.append(make_m3_hex_nut((x_nin * sgn, COVER_Y, zc), (sgn, 0, 0), rot_deg=0.0))
-
     def export_man(man, path):
         st = str(man.status())
         np_cnt = len(man.decompose())
@@ -789,9 +886,12 @@ def build_machined_front_and_rear_skulls_exact():
         trimesh.Trimesh(v, f, process=False).export(str(path))
         return Mesh.Mesh(str(path)), man, st, np_cnt, v, f
 
-    fr_res = export_man(man_fr, OUT_FRONT_FULL_STL)
-    rr_res = export_man(man_rr, OUT_REAR_COVER_STL)
-    return fr_res, rr_res, Part.makeCompound(cover_bolts), Part.makeCompound(cover_nuts)
+    front = reinforce_front_skull(man_fr)
+    fr_res = export_man(front, OUT_FRONT_FULL_STL) if export else front
+    rear = man_rr.to_mesh()
+    man_rr = rear_seat_manifold(rear.vert_properties[:, :3], rear.tri_verts)
+    rr_res = export_man(man_rr, OUT_REAR_COVER_STL) if export else man_rr
+    return fr_res, rr_res, *cover_fasteners()
 
 
 def fcl_obj_from_vf(verts, faces):
@@ -949,7 +1049,7 @@ def main():
     jaw_moving_shapes = []
     jaw_bridge_sh = jdoc.getObject("Jaw_Chassis_Bridge").Shape.copy()
     jaw_motor_sh = jdoc.getObject("Jaw_Motor_SCS0009").Shape.copy()
-    # Keep ALL Jaw Rev4 parts EXCEPT the 2 old M3x12 bridge bolts (`|X|≈10, Z≈202.75`), which are replaced by Spine M3x18!
+    # Keep ALL Jaw Rev4 parts EXCEPT the 2 old M3x12 bridge bolts (`|X|≈10, Z≈202.75`), which are replaced by Spine M3x20!
     for o in jdoc.Objects:
         if o.TypeId != "Part::Feature" or "Preview" in o.Name or "Reference" in o.Name or "Keepout" in o.Name or "Wire" in o.Name:
             continue
@@ -958,7 +1058,7 @@ def main():
             for s in o.Shape.Solids:
                 c = s.BoundBox.Center
                 if abs(abs(c.x) - 10.0) < 2.0 and abs(c.z - 202.75) < 3.0:
-                    continue  # Omit old M3x12 bridge bolt (replaced by Spine_Bridge_M3x18_2!)
+                    continue  # Omit old M3x12 bridge bolt (replaced by Spine_Bridge_M3x20_2!)
                 kept_bolts.append(s.copy())
             jaw_static_shapes.append(Part.makeCompound(kept_bolts))
         elif o.Name in ("Jaw_Arm_Left_Drive", "Jaw_Arm_Right_Support", "Jaw_Crank_Arm", "Jaw_Link_Bar_24mm", "Jaw_Stock_Horn", "Jaw_M2_Washer"):
@@ -1001,12 +1101,12 @@ def main():
     # 5. Simple Unified Above-Deck 3-Cable Reference Routing (Matched 100% to Official Waveshare STEP Port Positions!):
     #    - Port 1 (Upper-Left X=34.7, Y=37.5): Neck ST Bus (via deck 1:3/1:5 passive hub -> ID 4 single wire through 6x12 hole + ID 5 25 cm!)
     #    - Port 2 (Lower-Left X=34.7, Y=25.5): Head SC Bus (40 cm extension up neck -> Rear-Skull 1:5 passive hub -> 4x SCS0009!)
-    #    - Camera USB: rides same neck rear bundle, sweeps cleanly behind deck! (Adapter USB-C & 6V DC exit RIGHT +X!)
+    #    - Camera USB reference path: pass behind the neck clamp on its +X side.
     wire_usb = make_cable_pipe([
         (0.0, -61.5, 165.0), (16.0, -56.0, 154.0), (26.0, -34.0, 154.0),
-        (33.5, -14.0, 154.0), (33.5, 18.0, 154.0), (28.0, 38.0, 142.0),
-        (12.0, 46.0, 118.0), (4.0, 46.5, 92.0), (4.0, 46.5, 62.0),
-        (16.0, 52.0, 34.0), (28.0, 64.0, 6.0), (34.0, 78.0, -6.0), (34.0, 112.0, -6.0),
+        (33.5, -14.0, 154.0), (33.5, 18.0, 154.0), (35.0, 39.0, 140.0),
+        (28.0, 52.0, 118.0), (13.0, 53.0, 92.0), (13.0, 53.0, 62.0),
+        (26.0, 55.0, 38.0), (34.0, 63.0, 13.0), (34.0, 79.0, -6.0), (34.0, 112.0, -6.0),
     ], radius=1.8)
     # Head Chain (Port 2 Lower-Left X=34.7, Y=25.5: 40 cm cable -> Rear-Skull 1:5 passive hub -> 4x SCS0009)
     wire_scs = make_cable_pipe([
@@ -1017,16 +1117,7 @@ def main():
         (24.0, 34.0, 16.0), (34.7, 25.5, 11.0), (34.7, 25.5, 3.0),
     ], radius=1.3)
     # Neck Chain (Port 1 Upper-Left X=34.7, Y=37.5: Deck passive hub beside 6x12 hole -> ID 5 25 cm + ID 4 single bottom wire!)
-    wire_sts_pitch = make_cable_pipe([
-        (19.0, 14.5, 134.0), (25.0, 24.0, 130.0), (18.0, 44.0, 116.0),
-        (0.5, 46.5, 92.0), (0.5, 46.5, 62.0), (12.0, 48.0, 34.0),
-        (26.0, 43.0, 15.0), (34.7, 37.5, 11.0), (34.7, 37.5, 3.0),
-    ], radius=1.4)
-    wire_sts_yaw = make_cable_pipe([
-        (0.0, 46.0, -15.5), (26.0, 46.0, -15.5), (26.0, 46.0, 5.0),
-        (31.0, 41.0, 9.0), (34.7, 37.5, 9.0), (34.7, 37.5, 3.0),
-    ], radius=1.3)
-    wire_sts = Part.makeCompound([wire_sts_pitch, wire_sts_yaw])
+    wire_sts = make_neck_bus()
 
     # 6. Assemble FreeCAD Document (`R5-V2-목완성.FCStd`)
     doc = App.newDocument("R5_V2_Neck_Complete")
@@ -1038,19 +1129,19 @@ def main():
     f_ref = doc.addObject("App::DocumentObjectGroup", "G03_EyeJawRef"); f_ref.Label = "03_조립완료_눈Rev6_턱Rev4"
     f_wire = doc.addObject("App::DocumentObjectGroup", "G04_Wiring"); f_wire.Label = "04_전체_배선경로(USB+SCS+STS)"
 
-    add_mesh(doc, f_shell, "Shell_Front_Full", "앞해골_V2_115_풀가공(카메라4+척추3+커버탭4)", m_fr, COL_SHELL, transparency=82, visible=True)
-    add_mesh(doc, f_shell, "Shell_Rear_Cover", "뒤해골_V2_115_정비덮개(원형M3구멍4)", m_rr, COL_SHELL, transparency=86, visible=True)
+    add_mesh(doc, f_shell, "Shell_Front_Full", "앞해골_V2_115_풀가공(카메라4+척추3+커버탭4+양쪽눈홈보강)", m_fr, COL_SHELL, transparency=82, visible=True)
+    add_mesh(doc, f_shell, "Shell_Rear_Cover", "뒤해골_V2_115_정비덮개(접시M3구멍4)", m_rr, COL_SHELL, transparency=86, visible=True)
     add_mesh(doc, f_shell, "Shell_Jaw_Machined", "아래턱_V2_115_체결가공", m_jw, COL_SHELL, transparency=65, visible=True)
 
     add_part(doc, f_neck, "Neck_Base_Stand", "목_바닥_받침(Ø180안정대+±47°스토퍼)", base_stand, COL_BASE)
-    add_part(doc, f_neck, "Neck_Yaw_Clamp", "목_좌우_고정덮개(M3x12_2개)", yaw_clamp, COL_CLAMP)
+    add_part(doc, f_neck, "Neck_Yaw_Clamp", "목_좌우_고정덮개(접시M3x12_2개)", yaw_clamp, COL_CLAMP)
     add_part(doc, f_neck, "Neck_Yaw_Motor_STS3215", "목좌우_모터_STS3215(공식치수)", yaw_body, COL_BODY)
     add_part(doc, f_neck, "Neck_Yaw_Horns", "목좌우_순정양축혼(Ø19.2)", yaw_horns, COL_HORN)
     add_part(doc, f_neck, "Neck_Yaw_Column", "목_중간_기둥(오픈아치+턱회피곡선)", yaw_col, COL_COL)
-    add_part(doc, f_neck, "Neck_Pitch_Retain_Bar", "목_상하_고정바(M3x12_2개)", pitch_bar, COL_CLAMP)
+    add_part(doc, f_neck, "Neck_Pitch_Retain_Bar", "목_상하_고정바(접시M3x12_2개)", pitch_bar, COL_CLAMP)
     add_part(doc, f_neck, "Neck_Pitch_Motor_STS3215", "목상하_모터_STS3215(우측포트개방)", pitch_body, COL_BODY)
     add_part(doc, f_neck, "Neck_Pitch_Horns", "목상하_순정양축혼(바비큐양측지지)", pitch_horns, COL_HORN)
-    add_part(doc, f_neck, "Neck_Fasteners_M3", "목_체결품(M3x12_4+너트4+혼M3x6_4)",
+    add_part(doc, f_neck, "Neck_Fasteners_M3", "목_체결품(접시M3x12_4+너트4+혼M3x6_4)",
              Part.makeCompound([yaw_clamp_bolts, yaw_clamp_nuts, pitch_bar_bolts, pitch_bar_nuts, yaw_horn_m3]), COL_METAL)
     add_part(doc, f_neck, "Ctrl_Waveshare_BusServoAdapter", "제어보드_Waveshare_BusServoAdapter_A(42x33_6V단일)", ctrl_board, (0.20, 0.44, 0.36))
     add_part(doc, f_neck, "Ctrl_M2x5_Screws_4", "제어보드_M2x5나사_4개(37x28홀)", ctrl_m2_bolts, COL_METAL)
@@ -1060,9 +1151,9 @@ def main():
     add_part(doc, f_spine, "Head_Main_Spine", "머리_메인_척추(양측U포크+3점해골고정)", head_spine, COL_SPINE)
     add_part(doc, f_spine, "Spine_PitchHorn_M3_8", "척추_목상하혼_M3x6볼트_8개", pitch_horn_m3, COL_METAL)
     add_part(doc, f_spine, "Spine_Bridge_M3x20_2", "척추_턱눈통합_M3x20둥근볼트_2개", spine_bridge_bolts, COL_METAL)
-    add_part(doc, f_spine, "Skull_Anchor_M3_3", "앞해골_3점고정_M3x12볼트+포획너트",
+    add_part(doc, f_spine, "Skull_Anchor_M3_3", "앞해골_3점고정_접시M3x12볼트+포획너트",
              Part.makeCompound([skull_anchor_bolts, skull_anchor_nuts]), COL_METAL)
-    add_part(doc, f_spine, "RearCover_M3_4", "뒤해골_정비덮개_M3x12측면볼트4+포획너트4",
+    add_part(doc, f_spine, "RearCover_M3_4", "뒤해골_정비덮개_접시M3x12측면볼트4+포획너트4",
              Part.makeCompound([cover_bolts, cover_nuts]), COL_NUT)
 
     # Preview of Extreme Forward Nod (+20°) + Jaw Wide Open (+18°) for instant visual inspection!
@@ -1078,7 +1169,7 @@ def main():
 
     add_part(doc, f_wire, "Wire_Camera_USB_Full", "배선_카메라_USB(바닥위_단순배출)", wire_usb, COL_WIRE_USB, transparency=35)
     add_part(doc, f_wire, "Wire_SCS0009_Bus_Full", "배선_SCS0009_머리버스(Port2_직결)", wire_scs, COL_WIRE_BUS, transparency=35)
-    add_part(doc, f_wire, "Wire_STS3215_Neck_Full", "배선_STS3215_목버스(Port1_직결)", wire_sts, COL_WIRE_NECK, transparency=35)
+    add_part(doc, f_wire, "Wire_STS3215_Neck_Full", "배선_STS3215_목버스(상하국부R28)", wire_sts, COL_WIRE_NECK, transparency=35)
 
     doc.recompute()
     if gui_ok:

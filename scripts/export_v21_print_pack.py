@@ -1,9 +1,7 @@
 # -*- coding: utf-8 -*-
-"""R5 V2.1 Bambu Lab P2S Ready-to-Slice Print Pack Exporter (`Zmin = 0.00 mm`, Optimal Flat Bed Orientations!)
+"""Export 25 bed-oriented Head V2 STLs and check mesh closure and build volume.
 
-Exports ALL V2.1 6-Axis printed parts (Eye Rev6 + Jaw Rev4 + 2-Axis Neck/Spine + Machined Skulls + 20-Min Fit Test Coupon)
-already oriented DEAD FLAT on their optimal FDM print face (`Zmin = 0.00 mm`) into `D:\\head\\환경\\cache\\v2_print_stl\\`!
-Verifies every single exported STL is watertight (`is_watertight`) and fits inside Bambu P2S (`256 x 256 x 256 mm`).
+Use the matching 3MF projects for per-part supports, brims and material.
 """
 
 import os
@@ -51,7 +49,7 @@ def make_hex_prism(af, h, center_base, axis=(0, 0, 1), rot_deg=0.0):
 
 
 def make_fit_test_coupon():
-    """20-Minute Bambu P2S PLA/PETG Tolerance & Hardware Verification Coupon (`68 x 30 x 6.0 mm`):
+    """Bambu P2S tolerance and hardware gauge, printed with the same PETG HF as the parts (`68 x 30 x 6.0 mm`):
       1. Ø5.20 mm round bushing bore (test `ID3.1xOD5xL3` M3 bushing free rotation!)
       2. 5.20 x 7.50 mm bushing slot (test EyeYaw TieBar center slot slip fit!)
       3. Ø3.30 mm M3 clearance + 90° ISO 10642 CSK seat + 5.75 mm AF captive DIN 934/985 hex nut pocket!
@@ -137,23 +135,23 @@ def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     manifest = []
 
-    # 0. 20-Minute PLA/PETG Fit Test Coupon!
+    # Match the gauge material to the final parts.
     coupon = make_fit_test_coupon()
     manifest.append(orient_and_export_shape(coupon, (1, 0, 0), 0, OUT_DIR / "00_시험출력_공차게이지_20분.stl",
-                                            "제일 먼저 20분 출력! M3부싱/슬롯/접시볼트/포획너트/STS3215혼 공차 확인"))
+                                            "00부터 PETG HF로 시험. 일반 자동 서포트(빌드판 한정). 지지 제거 후 부싱·장공·접시머리·포획너트·STS3215 혼·M2 체결 확인"))
 
     # 1. Eye Rev6 Printed Parts (VERIFIED largest flat face DOWN!)
     edoc = App.openDocument(str(EYE_FCSTD))
     eye_exports = [
-        ("Eye_Unified_Frame", "01_눈_통합프레임.stl", (1, 0, 0), 180, "상단 평면 바닥밀착, 트리서포트 ON"),
-        ("EyePitch_Cradle_1Piece", "02_눈상하_요람.stl", (1, 0, 0), 0, "하단 평면(357 mm²) 바닥밀착, 소량 트리서포트"),
-        ("Eyeball_Left", "03_안구_좌.stl", (1, 0, 0), 0, "공용품(03=04 x2)! 구면 하단 -> 트리서포트 + 외곽 브림 6 mm ON, 대형출력 분리"),
-        ("Eyeball_Right", "04_안구_우.stl", (1, 0, 0), 0, "공용품(03=04 x2)! 구면 하단 -> 트리서포트 + 외곽 브림 6 mm ON, 대형출력 분리"),
+        ("Eye_Unified_Frame", "01_눈_통합프레임.stl", (1, 0, 0), 180, "상단 평면 바닥밀착. 트리 서포트(빌드판 한정)와 외곽 브림 6 mm. M2 직결공 두 곳 지지 차단"),
+        ("EyePitch_Cradle_1Piece", "02_눈상하_요람.stl", (1, 0, 0), 0, "양끝 여유 홈, 요람 하단 평면 밀착, 트리 서포트"),
+        ("Eyeball_Left", "03_안구_좌.stl", (1, 0, 0), 0, "03·04는 같은 형상 한 쌍. 구면이 아래로 향하도록 단독 출력. 트리 서포트(내부 허용)와 안팎 브림 6 mm, 축 구멍 안쪽까지 제거"),
+        ("Eyeball_Right", "04_안구_우.stl", (1, 0, 0), 0, "03·04는 같은 형상 한 쌍. 구면이 아래로 향하도록 단독 출력. 트리 서포트(내부 허용)와 안팎 브림 6 mm, 축 구멍 안쪽까지 제거"),
         ("EyeYaw_TieBar_Parallelogram", "05_눈좌우_타이바.stl", (1, 0, 0), 180, "넓은 상단(403 mm²) 바닥밀착 + 양끝 단차 1.2mm -> 트리서포트 ON"),
-        ("EyeYaw_Horn", "06_눈좌우_구동암.stl", (1, 0, 0), 180, "평면 지붕(99 mm²) 바닥밀착 + 플랜지 1.95mm -> 트리서포트 + 브림 6 mm ON"),
+        ("EyeYaw_Horn", "06_눈좌우_구동암.stl", (1, 0, 0), 180, "180° 무절단 혼용 열린 홈, M3 접시자리 위로, 트리 서포트와 외곽 브림 6 mm"),
         ("EyePitch_Crank_Arm", "07_눈상하_크랭크.stl", (0, 1, 0), -90, "평면 지붕(222 mm²) 바닥밀착, 포켓 위쪽 -> 서포트 0!"),
         ("EyePitch_Link_Bar", "08_눈상하_링크24mm.stl", (0, 1, 0), 90, "공용품(08=16 x2)! 완전 평면(193 mm²) 눕힘 -> 서포트 0!"),
-        ("Eyelid_Visor_1Piece", "09_눈꺼풀_일체형바이저.stl", (1, 0, 0), 0, "양끝 -1.1 mm 여유 확보! 트리서포트 + 브림 6 mm ON, 대형출력 분리"),
+        ("Eyelid_Visor_1Piece", "09_눈꺼풀_일체형바이저.stl", (1, 0, 0), 0, "양끝 -1.1 mm 여유. 일반 자동 서포트(빌드판 한정 해제), 부싱 구멍 지지 차단, 브림 6 mm, 단독 출력"),
         ("Eyelid_Crank_Arm", "10_눈꺼풀_크랭크.stl", (0, 1, 0), 90, "평면 지붕(189 mm²) 바닥밀착, 포켓 위쪽 -> 서포트 0!"),
         ("Eyelid_Link_Bar", "11_눈꺼풀_링크28mm.stl", (0, 1, 0), 90, "완전 평면(222 mm²) 눕힘 -> 서포트 0!"),
     ]
@@ -163,12 +161,12 @@ def main():
             manifest.append(orient_and_export_shape(o.Shape, ax, deg, OUT_DIR / fname, note))
     App.closeDocument(edoc.Name)
 
-    # 2. Jaw Rev4 Printed Parts (TRUE FLAT-BED ZERO-SUPPORT ARMS — SIGNS VERIFIED!)
+    # The arm filenames are retained for compatibility. Support the nut pockets on 13 and 14.
     jdoc = App.openDocument(str(JAW_FCSTD))
     jaw_exports = [
         ("Jaw_Chassis_Bridge", "12_턱_마운트브릿지.stl", (1, 0, 0), 180, "상단 가로대(Z=207.75) 바닥밀착, TMJ 다리 수직 성장 -> 트리서포트 최소!"),
-        ("Jaw_Arm_Left_Drive", "13_턱_좌구동암_서포트0.stl", (0, 1, 0), +90, "내측 X=-36.8 완전평면(501 mm²) 바닥밀착 -> 서포트 0!"),
-        ("Jaw_Arm_Right_Support", "14_턱_우지지암_서포트0.stl", (0, 1, 0), -90, "내측 X=+36.8 완전평면(305 mm²) 바닥밀착 -> 서포트 0!"),
+        ("Jaw_Arm_Left_Drive", "13_턱_좌구동암_서포트0.stl", (0, 1, 0), +90, "내측 X=-36.8 평면(501 mm²) 바닥밀착. 일반 자동 서포트(빌드판 한정)로 너트 홈 2곳 지지"),
+        ("Jaw_Arm_Right_Support", "14_턱_우지지암_서포트0.stl", (0, 1, 0), -90, "내측 X=+36.8 평면(305 mm²) 바닥밀착. 일반 자동 서포트(빌드판 한정)로 너트 홈 2곳 지지"),
         ("Jaw_Crank_Arm", "15_턱_구동크랭크.stl", (0, 1, 0), +90, "평면 지붕(175 mm²) 바닥밀착, 포켓 위쪽 -> 서포트 0!"),
         ("Jaw_Link_Bar_24mm", "16_턱_링크24mm.stl", (0, 1, 0), +90, "공용품(08=16 x2)! 완전 평면(193 mm²) -> 서포트 0!"),
     ]
@@ -181,11 +179,11 @@ def main():
     # 3. 2-Axis Neck + Head Main Spine Printed Parts (VERIFIED HUGE FLAT BED FACES!)
     ndoc = App.openDocument(str(NECK_FCSTD))
     neck_exports = [
-        ("Neck_Base_Stand", "17_목_바닥받침_Ø180.stl", (1, 0, 0), 0, "바닥 Ø180 그대로 밀착, ID4 6x12 관통출구 + 보드 기둥4(M2), 벽 4줄/채움 25%"),
-        ("Neck_Yaw_Clamp", "18_목_좌우고정덮개.stl", (1, 0, 0), 0, "완전 평면(547 mm²), 서포트 0"),
+        ("Neck_Base_Stand", "17_목_바닥받침_Ø180.stl", (1, 0, 0), 0, "바닥 Ø180 밀착, ID4 6×12 출구와 M2 기둥 4개. 4벽·25%, 일반 자동 서포트(빌드판 한정 해제), 측면 너트 홈 2곳 지지 제거"),
+        ("Neck_Yaw_Clamp", "18_목_좌우고정덮개.stl", (1, 0, 0), 0, "양끝 보강, 접시자리 2개, 바닥 평면 밀착, 서포트 없음"),
         ("Neck_Yaw_Column", "19_목_중간기둥.stl", (1, 0, 0), 0, "하단 원형 플랜지(Ø33, ~800 mm²) 바닥밀착, 23° 완만곡선 -> 트리서포트 최소!"),
-        ("Neck_Pitch_Retain_Bar", "20_목_상하고정바.stl", (1, 0, 0), -90, "후면 평면(Y=+31.05, 1,182 mm²) 바닥밀착, L자 후크 수직 성장 -> 서포트 0!"),
-        ("Head_Main_Spine", "21_머리_메인척추.stl", (1, 0, 0), +90, "M3x20 평받침 상향성장(서포트0) + 트리서포트(빌드플레이트만) + 외곽 브림 6 mm ON"),
+        ("Neck_Pitch_Retain_Bar", "20_목_상하고정바.stl", (1, 0, 0), -90, "가로 체결부 보강, 접시자리 2개, 후면 바닥 밀착, 서포트 없음"),
+        ("Head_Main_Spine", "21_머리_메인척추.stl", (1, 0, 0), +90, "앞해골 접시자리 3개, 착좌 후 진입 길이 확인, 트리 서포트와 브림 6 mm"),
     ]
     for obj_nm, fname, ax, deg, note in neck_exports:
         o = ndoc.getObject(obj_nm)
@@ -195,11 +193,17 @@ def main():
 
     # 4. Machined Watertight Skulls (Front, Rear Cover, Jaw)
     manifest.append(orient_and_export_stl(SKULL_DIR / "skull_front_v2_full.stl", (1, 0, 0), -90,
-                                          OUT_DIR / "22_앞해골_풀가공.stl", "절단면(Y=+11.8) 바닥밀착 -> 트리서포트 최소!"))
+                                          OUT_DIR / "22_앞해골_풀가공.stl", "양쪽 눈 바깥 여유 홈과 안쪽 보강. 방향 유지, 일반 자동 Snug(빌드판 한정 해제). 3MF의 지지 차단 유지, M3 구멍 4곳과 눈 옆 가장자리 확인"))
     manifest.append(orient_and_export_stl(SKULL_DIR / "skull_rear_v2_cover.stl", (1, 0, 0), +90,
-                                          OUT_DIR / "23_뒤해골_정비덮개.stl", "절단면(Y=+11.8) 바닥밀착 -> 거의 서포트 0!"))
+                                          OUT_DIR / "23_뒤해골_정비덮개.stl", "정비덮개 측면 접시자리 4개, 절단면 밀착, 트리 서포트"))
     manifest.append(orient_and_export_stl(SKULL_DIR / "skull_jaw_v2_machined.stl", (1, 0, 0), 0,
-                                          OUT_DIR / "24_아래턱_체결가공.stl", "턱 바닥 아래로, 트리서포트"))
+                                          OUT_DIR / "24_아래턱_체결가공.stl", "턱 바닥 아래로, 트리 서포트(빌드판 한정), 브림 6 mm. 첫 층 0.22 mm, 이후 0.18 mm. 어금니 끝 확인"))
+
+    # Old STL files can remain in OUT_DIR when a CAD object has been renamed.
+    exported = sorted(item["file"].split("_", 1)[0] for item in manifest)
+    expected = [f"{i:02d}" for i in range(25)]
+    if exported != expected:
+        raise RuntimeError(f"Expected one STL per part 00-24, got {exported}")
 
     print("=== R5 V2.1 BAMBU LAB P2S PRINT PACK EXPORT SUMMARY ===")
     all_ok = True
@@ -209,9 +213,9 @@ def main():
         tot_vol += item["vol_cm3"]
         sz = "x".join(f"{v:.0f}" for v in item["size_mm"])
         print(f"  {'OK' if item['bed_ok'] else 'FAIL'} | {item['file']:32s} | {sz:14s} mm | bot={item.get('bot_area_mm2',0):7.1f} top={item.get('top_area_mm2',0):7.1f} | {item['vol_cm3']:6.1f} cm3 | WT={item['watertight']}")
-    print(f"TOTAL {len(manifest)} STL files exported to {OUT_DIR} | Total solid vol = {tot_vol:.1f} cm3 (~{tot_vol * 0.65:.0f} g PLA printed!)")
+    print(f"TOTAL {len(manifest)} STL files exported to {OUT_DIR} | Total solid volume = {tot_vol:.1f} cm3")
     (OUT_DIR / "print_manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
-    print("PRINT PACK STATUS:", "100% READY FOR BAMBU STUDIO!" if all_ok else "CHECK WARNINGS!")
+    print("STL CHECKS:", "PASS" if all_ok else "CHECK WARNINGS!")
     sys.stdout.flush()
     os._exit(0 if all_ok else 1)
 

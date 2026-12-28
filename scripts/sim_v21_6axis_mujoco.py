@@ -1,15 +1,9 @@
 # -*- coding: utf-8 -*-
-"""R5 V2.1 Complete 6-Axis Closed-Loop MuJoCo 4.2 Physics & Dynamics Audit!
+"""6-axis MuJoCo load estimate for the head at 6 V, with a 7.4 V neck reference.
 
-Extends our proven 4-axis closed-loop Eye+Jaw model with the REAL 2-Axis `STS3215` Neck:
-  - Neck Yaw (`±45°` about Z at `(0, +35.0 mm)`): Feetech `STS3215` (conservative 7.4V stall = `1912 N·mm`, 12V = `2942 N·mm`)
-  - Neck Pitch (`±20°` about X at `(0, +14.5, 154.0 mm)`): Feetech `STS3215` carrying the FULL live 4-axis Head + Front/Rear/Jaw Skulls!
-  - Plus ALL 4 live closed-loop `SCS0009` mechanisms (Eye Yaw ±25°, Eye Pitch ±20°, Eyelid 0..58°, Jaw +1.5..+18°) running SIMULTANEOUSLY!
-
-Extracts exact CAD masses, COMs, and inertias directly from:
-  - `D:\\head\\R5-V2-목완성.FCStd`, `R5-V2-눈완성.FCStd`, `R5-V2-턱완성.FCStd`
-  - `skull_front_v2_full.stl`, `skull_rear_v2_cover.stl`, `skull_jaw_v2_machined.stl`
-Checks strict `spec/conditions.md` Sec 5 (50% peak stall, 20% continuous RMS) & Sec 3 (5 N bump + base tipping margin)!
+The yaw linkage uses CAD solid inertias. Other bodies use a mix of mesh,
+bounding box and lumped estimates. The motor checks compare peak torque,
+RMS torque and speed. They exclude backlash, impacts and the 5 N abuse test.
 """
 
 import os
@@ -50,6 +44,7 @@ OUT_PNG = Path(r"C:\Users\c\.gemini\antigravity\brain\24b21629-846d-4821-a34e-95
 RHO_SOLID = 1270.0       # kg/m^3 solid PETG/PLA
 RHO_PRINT = 650.0        # kg/m^3 realistic 3-wall + 25% infill shell (~51% solid)
 RHO_STEEL = 7850.0
+RHO_POM = 1420.0        # assumed for the supplied 1-arm horn
 
 # SCS0009 (6V) limits (spec/conditions.md Sec 5: 50% peak, 20% continuous)
 SCS_STALL = 225.6        # N*mm (2.3 kgf*cm)
@@ -126,23 +121,62 @@ def solve_fourbar_pin(my, mz, r_cr, ty, tz, L, pick="forward"):
     return (c1 if c1[1] < c2[1] else c2) if pick == "lower" else (c1 if c1[0] < c2[0] else c2)
 
 
+def eye_yaw_inertias(doc):
+    """Use the assembled CAD pose for 02, 05, 06 and the two eyes, in SI units."""
+    def body(name):
+        return doc.getObject(name).Shape
+
+    def solid_props(solid, rho):
+        com = solid.CenterOfMass
+        inertia = np.array(solid.MatrixOfInertia.A).reshape(4, 4)[:3, :3]
+        return solid.Volume * rho * 1e-9, np.array([com.x, com.y, com.z]) * 1e-3, inertia * rho * 1e-15
+
+    def rigid(*parts, extra=()):
+        props = [solid_props(s, rho) for sh, rho in parts for s in sh.Solids] + list(extra)
+        mass = sum(m for m, _, _ in props)
+        center = sum(m * c for m, c, _ in props) / mass
+        tensor = np.zeros((3, 3))
+        for m, c, inertia in props:
+            d = c - center
+            tensor += inertia + m * (np.dot(d, d) * np.eye(3) - np.outer(d, d))
+        return mass, center, tensor
+
+    # Ordering follows the compounds in build_v21_eyes_step3.build_pose.
+    pin = body("EyeYaw_M3_Pins_5").Solids
+    nut = body("M3_Nuts_11_Total").Solids
+    bush = body("M3_Bushings_OD5xL3_7").Solids
+    m2 = body("SCS0009_M2_Screws_9").Solids
+    horn = body("SCS0009_Stock_Horns_3").Solids[0]
+    washer = body("DIN125_M2_Washers_3").Solids[0]
+    def hardware(*parts):
+        # Steel density for the complete fastener envelopes, including bushings.
+        return Part.makeCompound(list(parts)), RHO_STEEL
+
+    left = rigid((body("Eyeball_Left"), RHO_SOLID), hardware(pin[0], nut[2]))
+    right = rigid((body("Eyeball_Right"), RHO_SOLID), hardware(pin[1], nut[3]))
+    tie = rigid((body("EyeYaw_TieBar_Parallelogram"), RHO_SOLID),
+                hardware(pin[2], pin[3], nut[4], nut[5], bush[0], bush[1]))
+    arm = rigid((body("EyeYaw_Horn"), RHO_SOLID), (horn, RHO_POM),
+                hardware(pin[4], nut[6], bush[2], m2[0], washer))
+    motor_center = shape_com_mm(body("EyeYaw_Motor_SCS0009")) * 1e-3
+    motor = (0.013, motor_center, np.diag([8e-7, 1.2e-6, 8e-7]))
+    cradle = rigid((body("EyePitch_Cradle_1Piece"), RHO_SOLID),
+                   hardware(m2[3], m2[4]), extra=[motor])
+    return left, right, tie, arm, cradle
+
+
+def full_inertia(tensor):
+    # MJCF order is Ixx, Iyy, Izz, Ixy, Ixz, Iyz.
+    return " ".join(f"{x:.10g}" for x in tensor[[0, 1, 2, 0, 0, 1], [0, 1, 2, 1, 2, 2]])
+
+
 def extract_all_inertias():
     meta = json.loads(SKULL_META.read_text(encoding="utf-8"))
     edoc = App.openDocument(str(EYE_FCSTD))
     jdoc = App.openDocument(str(JAW_FCSTD))
     ndoc = App.openDocument(str(NECK_FCSTD))
 
-    # Moving Eye + Eyelid + Jaw inertias (exact same as 4-axis audit!)
-    eye_l = shape_props(edoc.getObject("Eyeball_Left").Shape, RHO_SOLID)
-    eye_r = shape_props(edoc.getObject("Eyeball_Right").Shape, RHO_SOLID)
-    tie = shape_props(edoc.getObject("EyeYaw_TieBar_Parallelogram").Shape, RHO_SOLID)
-    y_arm = shape_props(edoc.getObject("EyeYaw_Horn").Shape, RHO_SOLID)
-
-    p_cradle = shape_props(edoc.getObject("EyePitch_Cradle_1Piece").Shape, RHO_SOLID)
-    ym_com = shape_com_mm(edoc.getObject("EyeYaw_Motor_SCS0009").Shape) * 1e-3
-    p_ymot = (0.013, ym_com, np.array([8e-7, 1.2e-6, 8e-7]))
-    p_ypins = shape_props(edoc.getObject("EyeYaw_M3_Pins_5").Shape, RHO_STEEL)
-    cradle_full = combine_props([p_cradle, p_ymot, p_ypins])
+    eye_l, eye_r, tie, y_arm, cradle_full = eye_yaw_inertias(edoc)
 
     p_crank = shape_props(edoc.getObject("EyePitch_Crank_Arm").Shape, RHO_SOLID)
     p_link = shape_props(edoc.getObject("EyePitch_Link_Bar").Shape, RHO_SOLID)
@@ -170,7 +204,7 @@ def extract_all_inertias():
         (0.013, np.array([-0.009, -0.048, 0.236]), np.array([1e-6, 1e-6, 1e-6])),    # Eyelid SCS0009
         (0.013, np.array([-0.055, +0.019, 0.212]), np.array([1e-6, 1e-6, 1e-6])),    # Jaw SCS0009
         (0.018, np.array([0.0, -0.080, 0.165]), np.array([3e-6, 3e-6, 3e-6])),       # 32x32 UVC Camera + USB plug
-        (0.045, np.array([0.0, +0.005, 0.205]), np.array([2e-5, 2e-5, 2e-5])),       # All head M2/M3 hardware + wiring
+        (0.045, np.array([0.0, +0.005, 0.205]), np.array([2e-5, 2e-5, 2e-5])),       # Fixed hardware and wiring allowance, not measured
     ]
     head_rigid_norm = combine_props([mesh_props(FRONT_STL, RHO_PRINT), mesh_props(REAR_STL, RHO_PRINT)] + fixed_head_extras)
     head_rigid_heavy = combine_props([mesh_props(FRONT_STL, RHO_SOLID), mesh_props(REAR_STL, RHO_SOLID)] + fixed_head_extras)
@@ -277,26 +311,26 @@ def build_6axis_mjcf(props, heavy=False, scs_fric=0.0015, sts_fric=0.008, voltag
 
         <!-- 1. EYE PITCH CRADLE + LIVE EYE YAW PARALLELOGRAM -->
         <body name="eye_cradle" pos="{hp(0.0, eye_y, eye_z)}">
-          <inertial pos="{fmt3(c_cr)}" mass="{m_cr:.6f}" diaginertia="{fmt3e(i_cr)}"/>
+          <inertial pos="{fmt3(c_cr)}" mass="{m_cr:.9f}" fullinertia="{full_inertia(i_cr)}"/>
           <joint name="j_eye_pitch" type="hinge" axis="1 0 0" range="-0.40 0.40" frictionloss="{2*f_b}"/>
           <site name="s_pitch_lug" pos="{fmt3((ep_x, p_lug_y - eye_y, p_lug_z - eye_z))}" size="0.002"/>
           <body name="eyeball_L" pos="{fmt3((-orb_x, 0.0, 0.0))}">
-            <inertial pos="{fmt3(c_el)}" mass="{m_el:.6f}" diaginertia="{fmt3e(i_el)}"/>
+            <inertial pos="{fmt3(c_el)}" mass="{m_el:.9f}" fullinertia="{full_inertia(i_el)}"/>
             <joint name="j_eye_yaw_L" type="hinge" axis="0 0 1" range="-0.55 0.55"/>
             <body name="tie_bar" pos="{fmt3((0.0, steer_r, -0.00949))}">
-              <inertial pos="{fmt3(c_tb)}" mass="{m_tb:.6f}" diaginertia="{fmt3e(i_tb)}"/>
+              <inertial pos="{fmt3(c_tb)}" mass="{m_tb:.9f}" fullinertia="{full_inertia(i_tb)}"/>
               <joint name="j_tie_L" type="hinge" axis="0 0 1"/>
               <site name="s_tie_R" pos="{fmt3((2*orb_x, 0.0, 0.0))}" size="0.0015"/>
               <site name="s_tie_H" pos="{fmt3((ey_x + orb_x, ey_y - eye_y, 0.0))}" size="0.0015"/>
             </body>
           </body>
           <body name="eyeball_R" pos="{fmt3((+orb_x, 0.0, 0.0))}">
-            <inertial pos="{fmt3(c_er)}" mass="{m_er:.6f}" diaginertia="{fmt3e(i_er)}"/>
+            <inertial pos="{fmt3(c_er)}" mass="{m_er:.9f}" fullinertia="{full_inertia(i_er)}"/>
             <joint name="j_eye_yaw_R" type="hinge" axis="0 0 1" range="-0.55 0.55"/>
             <site name="s_eyeR_pin" pos="{fmt3((0.0, steer_r, -0.00949))}" size="0.0015"/>
           </body>
           <body name="eye_yaw_horn" pos="{fmt3((ey_x, ey_y - eye_y, ey_z - eye_z))}">
-            <inertial pos="{fmt3(c_ya)}" mass="{m_ya:.6f}" diaginertia="{fmt3e(i_ya)}"/>
+            <inertial pos="{fmt3(c_ya)}" mass="{m_ya:.9f}" fullinertia="{full_inertia(i_ya)}"/>
             <joint name="j_mot_eyeyaw" type="hinge" axis="0 0 1" frictionloss="0.0005" armature="0.00012"/>
             <site name="s_horn_pin" pos="{fmt3((0.0, steer_r, (eye_z - 0.00949) - ey_z))}" size="0.0015"/>
           </body>
@@ -560,7 +594,7 @@ def main():
     OUT_XML_6V.write_text(xml_n6, encoding="utf-8")
     xml_h6, m_h = build_6axis_mjcf(props, heavy=True, scs_fric=0.0030, sts_fric=0.016, voltage=6.0)
 
-    print("  [Normal Print Real CAD Masses]:", m_n)
+    print("  [Normal Print Estimated Masses]:", m_n)
     print("  [100%-Solid Heavy CAD Masses] :", m_h)
 
     res_n6, ts, h_n6 = run_sim(xml_n6, ik, duration=4.0, voltage=6.0)

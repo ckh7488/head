@@ -8,48 +8,48 @@
     "noload_dps": 252.1
   },
   "masses_normal": {
-    "total_head_mass_g": 582.2,
-    "head_rigid_mass_g": 437.3,
+    "total_head_mass_g": 586.3,
+    "head_rigid_mass_g": 437.2,
     "head_rigid_com_mm": [
       -1.9,
       -0.9,
       218.1
     ],
     "jaw_mass_g": 82.9,
-    "neck_col_mass_g": 133.9
+    "neck_col_mass_g": 134.0
   },
   "masses_heavy": {
-    "total_head_mass_g": 909.7,
-    "head_rigid_mass_g": 702.6,
+    "total_head_mass_g": 913.7,
+    "head_rigid_mass_g": 702.4,
     "head_rigid_com_mm": [
       -1.2,
       1.5,
       221.2
     ],
     "jaw_mass_g": 145.1,
-    "neck_col_mass_g": 133.9
+    "neck_col_mass_g": 134.0
   },
   "scenario_A_normal": {
     "max_eq_err_mm": 0.00095,
     "axes": {
       "neckyaw": {
         "servo": "STS3215(6.0V)",
-        "peak_Nmm": 68.1,
-        "rms_Nmm": 31.2,
+        "peak_Nmm": 68.5,
+        "rms_Nmm": 31.3,
         "peak_pct_stall": 4.2,
-        "rms_pct_spec20": 9.6,
+        "rms_pct_spec20": 9.7,
         "peak_dps": 168.4,
         "max_err_deg": 5.11,
         "pass": true
       },
       "neckpitch": {
         "servo": "STS3215(6.0V)",
-        "peak_Nmm": 312.2,
-        "rms_Nmm": 184.4,
-        "peak_pct_stall": 19.3,
-        "rms_pct_spec20": 57.0,
+        "peak_Nmm": 315.4,
+        "rms_Nmm": 187.0,
+        "peak_pct_stall": 19.5,
+        "rms_pct_spec20": 57.8,
         "peak_dps": 107.5,
-        "max_err_deg": 3.06,
+        "max_err_deg": 3.07,
         "pass": true
       },
       "eyeyaw": {
@@ -59,17 +59,17 @@
         "peak_pct_stall": 6.9,
         "rms_pct_spec20": 8.5,
         "peak_dps": 303.4,
-        "max_err_deg": 7.26,
+        "max_err_deg": 7.25,
         "pass": true
       },
       "eyepitch": {
         "servo": "SCS0009(6V)",
-        "peak_Nmm": 19.9,
-        "rms_Nmm": 5.5,
-        "peak_pct_stall": 8.8,
-        "rms_pct_spec20": 12.2,
+        "peak_Nmm": 20.4,
+        "rms_Nmm": 5.9,
+        "peak_pct_stall": 9.1,
+        "rms_pct_spec20": 13.0,
         "peak_dps": 392.8,
-        "max_err_deg": 5.27,
+        "max_err_deg": 5.28,
         "pass": true
       },
       "eyelid": {
@@ -99,8 +99,8 @@
     "axes": {
       "neckyaw": {
         "servo": "STS3215(6.0V)",
-        "peak_Nmm": 96.3,
-        "rms_Nmm": 44.3,
+        "peak_Nmm": 96.7,
+        "rms_Nmm": 44.4,
         "peak_pct_stall": 6.0,
         "rms_pct_spec20": 13.7,
         "peak_dps": 169.0,
@@ -109,19 +109,19 @@
       },
       "neckpitch": {
         "servo": "STS3215(6.0V)",
-        "peak_Nmm": 465.6,
-        "rms_Nmm": 264.6,
-        "peak_pct_stall": 28.8,
-        "rms_pct_spec20": 81.8,
+        "peak_Nmm": 468.9,
+        "rms_Nmm": 267.2,
+        "peak_pct_stall": 29.0,
+        "rms_pct_spec20": 82.6,
         "peak_dps": 108.3,
-        "max_err_deg": 3.3,
+        "max_err_deg": 3.31,
         "pass": true
       },
       "eyeyaw": {
         "servo": "SCS0009(6V)",
-        "peak_Nmm": 20.2,
+        "peak_Nmm": 20.1,
         "rms_Nmm": 5.6,
-        "peak_pct_stall": 9.0,
+        "peak_pct_stall": 8.9,
         "rms_pct_spec20": 12.5,
         "peak_dps": 303.4,
         "max_err_deg": 7.43,
@@ -129,12 +129,12 @@
       },
       "eyepitch": {
         "servo": "SCS0009(6V)",
-        "peak_Nmm": 23.8,
-        "rms_Nmm": 6.2,
-        "peak_pct_stall": 10.6,
-        "rms_pct_spec20": 13.8,
+        "peak_Nmm": 24.3,
+        "rms_Nmm": 6.5,
+        "peak_pct_stall": 10.8,
+        "rms_pct_spec20": 14.5,
         "peak_dps": 393.2,
-        "max_err_deg": 5.33,
+        "max_err_deg": 5.34,
         "pass": true
       },
       "eyelid": {
@@ -164,42 +164,42 @@
     "axes": {
       "neckyaw": {
         "servo": "STS3215(6.0V)",
-        "peak_Nmm": 22.8,
-        "rms_Nmm": 3.6,
-        "peak_pct_stall": 1.4,
-        "rms_pct_spec20": 1.1,
-        "peak_dps": 7.2,
+        "peak_Nmm": 24.4,
+        "rms_Nmm": 3.7,
+        "peak_pct_stall": 1.5,
+        "rms_pct_spec20": 1.2,
+        "peak_dps": 7.5,
         "max_err_deg": 0.15,
         "pass": true
       },
       "neckpitch": {
         "servo": "STS3215(6.0V)",
-        "peak_Nmm": 227.8,
-        "rms_Nmm": 225.1,
-        "peak_pct_stall": 14.1,
-        "rms_pct_spec20": 69.5,
+        "peak_Nmm": 230.8,
+        "rms_Nmm": 228.1,
+        "peak_pct_stall": 14.3,
+        "rms_pct_spec20": 70.5,
         "peak_dps": 1.4,
-        "max_err_deg": 0.61,
+        "max_err_deg": 0.62,
         "pass": true
       },
       "eyeyaw": {
         "servo": "SCS0009(6V)",
-        "peak_Nmm": 0.9,
-        "rms_Nmm": 0.2,
-        "peak_pct_stall": 0.4,
-        "rms_pct_spec20": 0.5,
-        "peak_dps": 0.9,
-        "max_err_deg": 0.05,
+        "peak_Nmm": 1.1,
+        "rms_Nmm": 0.3,
+        "peak_pct_stall": 0.5,
+        "rms_pct_spec20": 0.6,
+        "peak_dps": 1.2,
+        "max_err_deg": 0.07,
         "pass": true
       },
       "eyepitch": {
         "servo": "SCS0009(6V)",
-        "peak_Nmm": 3.4,
-        "rms_Nmm": 3.2,
-        "peak_pct_stall": 1.5,
-        "rms_pct_spec20": 7.2,
-        "peak_dps": 1.4,
-        "max_err_deg": 0.04,
+        "peak_Nmm": 3.7,
+        "rms_Nmm": 3.6,
+        "peak_pct_stall": 1.7,
+        "rms_pct_spec20": 8.0,
+        "peak_dps": 1.3,
+        "max_err_deg": 0.05,
         "pass": true
       },
       "eyelid": {
@@ -229,42 +229,42 @@
     "axes": {
       "neckyaw": {
         "servo": "STS3215(6.0V)",
-        "peak_Nmm": 191.6,
-        "rms_Nmm": 39.4,
-        "peak_pct_stall": 11.8,
-        "rms_pct_spec20": 12.2,
-        "peak_dps": 50.5,
-        "max_err_deg": 1.0,
+        "peak_Nmm": 193.9,
+        "rms_Nmm": 40.0,
+        "peak_pct_stall": 12.0,
+        "rms_pct_spec20": 12.4,
+        "peak_dps": 51.1,
+        "max_err_deg": 1.02,
         "pass": true
       },
       "neckpitch": {
         "servo": "STS3215(6.0V)",
-        "peak_Nmm": 317.5,
-        "rms_Nmm": 310.2,
-        "peak_pct_stall": 19.6,
-        "rms_pct_spec20": 95.8,
-        "peak_dps": 11.0,
-        "max_err_deg": 0.86,
+        "peak_Nmm": 320.7,
+        "rms_Nmm": 313.3,
+        "peak_pct_stall": 19.8,
+        "rms_pct_spec20": 96.8,
+        "peak_dps": 11.1,
+        "max_err_deg": 0.87,
         "pass": true
       },
       "eyeyaw": {
         "servo": "SCS0009(6V)",
-        "peak_Nmm": 1.1,
+        "peak_Nmm": 1.4,
         "rms_Nmm": 0.3,
-        "peak_pct_stall": 0.5,
+        "peak_pct_stall": 0.6,
         "rms_pct_spec20": 0.7,
-        "peak_dps": 1.3,
-        "max_err_deg": 0.07,
+        "peak_dps": 1.7,
+        "max_err_deg": 0.09,
         "pass": true
       },
       "eyepitch": {
         "servo": "SCS0009(6V)",
-        "peak_Nmm": 3.4,
-        "rms_Nmm": 3.2,
-        "peak_pct_stall": 1.5,
-        "rms_pct_spec20": 7.2,
-        "peak_dps": 1.6,
-        "max_err_deg": 0.04,
+        "peak_Nmm": 3.8,
+        "rms_Nmm": 3.6,
+        "peak_pct_stall": 1.7,
+        "rms_pct_spec20": 8.0,
+        "peak_dps": 1.5,
+        "max_err_deg": 0.05,
         "pass": true
       },
       "eyelid": {
@@ -281,7 +281,7 @@
         "servo": "SCS0009(6V)",
         "peak_Nmm": 14.8,
         "rms_Nmm": 10.3,
-        "peak_pct_stall": 6.5,
+        "peak_pct_stall": 6.6,
         "rms_pct_spec20": 22.8,
         "peak_dps": 5.5,
         "max_err_deg": 0.17,
